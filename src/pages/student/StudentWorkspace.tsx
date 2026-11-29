@@ -25,6 +25,7 @@ import {
   X,
 } from 'lucide-react';
 import BrandEmblem from '../../components/common/BrandEmblem.tsx';
+import PWAInstallButton from '../../components/common/PWAInstallButton.tsx';
 import SampleCbtPreview, { SampleSubject } from '../../components/exam/SampleCbtPreview.tsx';
 import { apiFetch, setSessionToken } from '../../lib/api.ts';
 import { AuthUser, ExamResultItem, SubjectItem, UserPreferences } from '../../types/index.ts';
@@ -403,7 +404,7 @@ export default function StudentWorkspace({
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F2F4F7] text-[#111827] dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-[100dvh] bg-[#F2F4F7] text-[#111827] lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
       {/* Deep Green Institutional Navigation Sidebar */}
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#094D25] bg-[#0B5E2E] text-emerald-50 lg:flex">
         <div className="flex h-16 items-center gap-2.5 border-b border-white/15 px-4">
@@ -540,9 +541,9 @@ export default function StudentWorkspace({
       )}
 
       {/* Main Content Shell */}
-      <div className="flex min-w-0 flex-1 flex-col pb-20 lg:pb-0">
+      <div className="flex min-w-0 flex-1 flex-col pb-20 lg:overflow-hidden lg:pb-0">
         {/* Top Portal Header */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#CBD5E1] bg-white px-4 sm:px-6 lg:h-16 dark:border-slate-800 dark:bg-slate-900">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#CBD5E1] bg-white px-4 sm:px-6 lg:h-16 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex min-w-0 items-center gap-2.5">
             {tab !== 'dashboard' ? (
               <button
@@ -571,6 +572,7 @@ export default function StudentWorkspace({
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+            <PWAInstallButton variant="header-light" />
             <button
               type="button"
               onClick={() => selectTab('notifications')}
@@ -604,7 +606,8 @@ export default function StudentWorkspace({
           </div>
         </header>
 
-        <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-4 sm:px-6 sm:py-6">
+        <div className="flex-1 lg:overflow-y-auto">
+          <div className="mx-auto w-full max-w-6xl px-4 py-4 sm:px-6 sm:py-6">
           {tab === 'dashboard' && (
             <div className="space-y-5">
               {/* Candidate Welcome & Selected Subjects Card */}
@@ -1345,6 +1348,7 @@ export default function StudentWorkspace({
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
 

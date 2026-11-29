@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GraduationCap } from 'lucide-react';
+import OfflineIndicator from './components/common/OfflineIndicator.tsx';
 import ExamHall from './components/exam/ExamHall.tsx';
 import { apiFetch, clearSessionToken } from './lib/api.ts';
 import AdminWorkspace from './pages/admin/AdminWorkspace.tsx';
@@ -149,7 +150,12 @@ export default function App() {
   if (user?.actorType === 'admin') {
     const isAuthEntry = pathname === '/login' || pathname === '/register' || pathname === '/forgot-password';
     if (!isPublicRoute(pathname) || isAuthEntry) {
-      return <AdminWorkspace admin={user} onLogout={handleLogout} />;
+      return (
+        <>
+          <OfflineIndicator />
+          <AdminWorkspace admin={user} onLogout={handleLogout} />
+        </>
+      );
     }
   }
 
@@ -158,13 +164,16 @@ export default function App() {
     const sessionId = pathname.replace('/exam/', '').split('/')[0]?.trim();
     if (sessionId) {
       return (
-        <ExamHall
-          sessionId={sessionId}
-          candidate={user}
-          preferences={user.preferences}
-          onExitToDashboard={() => navigate('/dashboard', true)}
-          onCompleted={handleExamCompleted}
-        />
+        <>
+          <OfflineIndicator />
+          <ExamHall
+            sessionId={sessionId}
+            candidate={user}
+            preferences={user.preferences}
+            onExitToDashboard={() => navigate('/dashboard', true)}
+            onCompleted={handleExamCompleted}
+          />
+        </>
       );
     }
   }
@@ -175,20 +184,23 @@ export default function App() {
     if (isAuthEntry || pathname === '/admin' || !isPublicRoute(pathname)) {
       const resolvedTab: StudentTab = STUDENT_PATH_TO_TAB[pathname] || 'dashboard';
       return (
-        <StudentWorkspace
-          key={resultSessionToOpen ? `results-${resultSessionToOpen}` : 'student-workspace'}
-          user={user}
-          onUserUpdated={setUser}
-          onEnterExam={handleEnterExam}
-          onLogout={handleLogout}
-          initialTab={resultSessionToOpen ? 'results' : resolvedTab}
-          initialResultSessionId={resultSessionToOpen}
-        />
+        <>
+          <OfflineIndicator />
+          <StudentWorkspace
+            key={resultSessionToOpen ? `results-${resultSessionToOpen}` : 'student-workspace'}
+            user={user}
+            onUserUpdated={setUser}
+            onEnterExam={handleEnterExam}
+            onLogout={handleLogout}
+            initialTab={resultSessionToOpen ? 'results' : resolvedTab}
+            initialResultSessionId={resultSessionToOpen}
+          />
+        </>
       );
     }
   }
 
-  // Public Website & Auth Pages (including unauthenticated fallback to /login)
+  // Public CBT App Shell & Auth Pages
   const resolvedPublicRoute: PublicRoute = isPublicRoute(pathname)
     ? pathname
     : pathname === '/'
@@ -196,10 +208,13 @@ export default function App() {
     : '/login';
 
   return (
-    <PublicSite
-      route={resolvedPublicRoute}
-      onNavigate={(path) => navigate(path)}
-      onAuthenticated={handleAuthenticated}
-    />
+    <>
+      <OfflineIndicator />
+      <PublicSite
+        route={resolvedPublicRoute}
+        onNavigate={(path) => navigate(path)}
+        onAuthenticated={handleAuthenticated}
+      />
+    </>
   );
 }

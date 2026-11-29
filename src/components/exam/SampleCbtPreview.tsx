@@ -5,6 +5,8 @@ import {
   CheckCircle2,
   Grid,
   LogOut,
+  Maximize2,
+  Minimize2,
   RotateCcw,
   X,
   XCircle,
@@ -427,6 +429,25 @@ export default function SampleCbtPreview({
   const [showGridDrawer, setShowGridDrawer] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Ignore fullscreen denial
+    }
+  };
 
   useEffect(() => {
     if (submitted) return;
@@ -631,9 +652,9 @@ export default function SampleCbtPreview({
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F2F4F7] text-[#111827] dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F2F4F7] text-[#111827] lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
       {/* Deep Green Official CBT Header */}
-      <header className="sticky top-0 z-30 border-b border-[#CBD5E1] bg-white dark:border-slate-800 dark:bg-slate-900">
+      <header className="sticky top-0 z-30 shrink-0 border-b border-[#CBD5E1] bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="bg-[#0B5E2E] text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
@@ -686,6 +707,20 @@ export default function SampleCbtPreview({
 
               <button
                 type="button"
+                onClick={() => void toggleFullscreen()}
+                title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+                aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+                className="hidden h-9 items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+              >
+                {isFullscreen ? (
+                  <Minimize2 className="h-3.5 w-3.5 text-[#0B5E2E]" />
+                ) : (
+                  <Maximize2 className="h-3.5 w-3.5 text-[#0B5E2E]" />
+                )}
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setShowConfirmModal(true)}
                 className="inline-flex h-9 items-center justify-center rounded-md bg-[#0B5E2E] px-3.5 text-xs font-bold text-white hover:bg-[#084722]"
               >
@@ -727,11 +762,11 @@ export default function SampleCbtPreview({
       </header>
 
       {/* Main Two-Column CBT Stage */}
-      <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-4 px-4 py-4 pb-24 sm:px-5 lg:grid-cols-12 lg:py-5 lg:pb-6">
-        <section className="lg:col-span-8">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-4 px-4 py-4 pb-24 sm:px-5 lg:min-h-0 lg:grid-cols-12 lg:overflow-hidden lg:py-4 lg:pb-4">
+        <section className="lg:col-span-8 lg:min-h-0">
           {currentQuestion && (
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-md border border-[#CBD5E1] bg-white dark:border-slate-800 dark:bg-slate-900">
-              <div>
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-md border border-[#CBD5E1] bg-white lg:min-h-0 dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex-1 lg:overflow-y-auto">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CBD5E1] bg-[#DCEAFB] px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800">
                   <div className="flex flex-wrap items-center gap-2">
                     <h1 className="font-display text-sm font-bold text-[#111827] sm:text-base dark:text-white">
@@ -852,8 +887,8 @@ export default function SampleCbtPreview({
         </section>
 
         {/* Question Palette (Desktop right column + Mobile/Tablet inline below question) */}
-        <aside className="lg:col-span-4">
-          <div className="overflow-hidden rounded-md border border-[#CBD5E1] bg-white lg:sticky lg:top-28 dark:border-slate-800 dark:bg-slate-900">
+        <aside className="lg:col-span-4 lg:min-h-0">
+          <div className="flex h-full flex-col overflow-hidden rounded-md border border-[#CBD5E1] bg-white dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between bg-[#0B5E2E] px-4 py-2.5 text-white">
               <h2 className="font-display text-sm font-bold">Question Palette</h2>
               <span className="font-mono text-xs font-semibold text-emerald-100 tabular-nums">
@@ -918,7 +953,7 @@ export default function SampleCbtPreview({
         </aside>
       </main>
 
-      <footer className="hidden border-t border-[#CBD5E1] bg-[#E5E7EB] px-5 py-2.5 text-xs text-[#374151] lg:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <footer className="hidden shrink-0 border-t border-[#CBD5E1] bg-[#E5E7EB] px-5 py-1.5 text-xs text-[#374151] lg:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <span className="font-semibold">JAMB UTME CBT Examination</span>
           <span className="font-semibold text-[#0B5E2E] dark:text-emerald-400">Pre-JAMB Academy CBT</span>

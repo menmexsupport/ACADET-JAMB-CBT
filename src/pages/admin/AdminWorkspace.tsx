@@ -171,7 +171,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
   };
 
   return (
-    <div className="flex min-h-screen bg-[#F4F6F8] text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="flex min-h-[100dvh] bg-[#F2F4F7] text-slate-900 lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
       {/* Admin Deep Green Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-[#094D25] bg-[#0B5E2E] text-emerald-50 lg:flex">
         <div className="flex h-14 items-center gap-2.5 border-b border-white/15 px-4">
@@ -256,8 +256,8 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
       )}
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-300 bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="flex min-w-0 flex-1 flex-col lg:overflow-hidden">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-slate-300 bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -267,7 +267,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="font-display text-base font-bold text-[#0F2447] dark:text-white">
+            <h1 className="font-display text-base font-bold text-[#0B5E2E] dark:text-emerald-400">
               {navItems.find((n) => n.id === section)?.label}
             </h1>
           </div>
@@ -277,7 +277,8 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6">
+        <div className="flex-1 lg:overflow-y-auto">
+          <main className="mx-auto w-full max-w-6xl p-4 sm:p-6">
           {section === 'overview' && overview && (
             <div className="space-y-5">
               <div className="grid grid-cols-2 divide-y divide-slate-200 rounded-lg border border-slate-300 bg-white sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
@@ -753,7 +754,8 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
               <button type="submit" className="min-h-[42px] rounded-md bg-[#0F2447] px-5 text-sm font-semibold text-white">Save Settings</button>
             </form>
           )}
-        </main>
+          </main>
+        </div>
       </div>
     </div>
   );
