@@ -377,26 +377,26 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
     ['/register', '/how-it-works', '/features', '/faq', '/about', '/contact', '/forgot-password'].includes(route);
 
   return (
-    <div className="flex min-h-[100dvh] bg-[#F2F4F7] text-[#111827] lg:h-[100dvh] lg:overflow-hidden">
+    <div className="flex min-h-[100dvh] bg-[#F4F6F8] text-[#111827] lg:h-[100dvh] lg:overflow-hidden">
       {/* Deep Green Desktop CBT App Rail */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#094D25] bg-[#0B5E2E] text-emerald-50 lg:flex">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-[#084722] bg-[#0B5E2E] text-emerald-50 lg:flex">
         <button
           type="button"
           onClick={() => go('/')}
-          className="flex h-16 items-center gap-2.5 border-b border-white/15 px-4 text-left hover:bg-[#094D25]"
+          className="flex h-16 items-center gap-3 border-b border-white/15 px-4 text-left hover:bg-[#094D25]"
         >
           <BrandEmblem sizeClass="h-9 w-9" />
           <div className="min-w-0 leading-tight">
-            <span className="block truncate font-display text-sm font-bold text-white">
+            <span className="block truncate font-display text-[15px] font-bold text-white">
               Pre-JAMB Academy CBT
             </span>
-            <span className="block truncate text-[10px] text-emerald-100">
+            <span className="block truncate text-xs text-emerald-100/90">
               UTME Examination App
             </span>
           </div>
         </button>
 
-        <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3.5">
           {sidebarItems.map((item) => {
             const Icon = item.icon;
             const active = route === item.path;
@@ -405,23 +405,23 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 key={item.path}
                 type="button"
                 onClick={() => go(item.path)}
-                className={`flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-medium ${
+                className={`flex min-h-[42px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                   active
-                    ? 'bg-white font-bold text-[#0B5E2E]'
-                    : 'text-emerald-50 hover:bg-[#094D25] hover:text-white'
+                    ? 'bg-white font-semibold text-[#0B5E2E] shadow-xs'
+                    : 'font-medium text-emerald-50/95 hover:bg-[#094D25] hover:text-white'
                 }`}
               >
-                <Icon className="h-4 w-4 shrink-0" />
+                <Icon className="h-4 w-4 shrink-0" strokeWidth={active ? 2.1 : 1.8} />
                 <span className="truncate">{item.label}</span>
               </button>
             );
           })}
 
-          <div className="pt-2">
+          <div className="pt-2.5">
             <button
               type="button"
               onClick={() => setShowSampleCbt(true)}
-              className="flex min-h-[42px] w-full items-center gap-2.5 rounded-md border border-white/30 bg-[#094D25] px-3 py-2 text-left text-sm font-bold text-white hover:bg-[#084722]"
+              className="flex min-h-[44px] w-full items-center gap-2.5 rounded-lg border border-white/30 bg-[#094D25] px-3 py-2 text-left text-sm font-bold text-white hover:bg-[#084722]"
             >
               <Play className="h-4 w-4 shrink-0" />
               <span className="truncate">Launch Sample CBT</span>
@@ -429,12 +429,12 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           </div>
         </nav>
 
-        <div className="space-y-1.5 border-t border-white/15 p-3">
+        <div className="space-y-2 border-t border-white/15 p-3">
           <PWAInstallButton variant="sidebar" />
           <button
             type="button"
             onClick={() => go('/login')}
-            className={`flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-semibold ${
+            className={`flex min-h-[42px] w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-semibold ${
               route === '/login'
                 ? 'bg-white text-[#0B5E2E]'
                 : 'border border-white/30 bg-[#094D25] text-white hover:bg-[#084722]'
@@ -446,7 +446,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           <button
             type="button"
             onClick={() => go('/register')}
-            className={`flex min-h-[40px] w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm font-bold ${
+            className={`flex min-h-[42px] w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-bold ${
               route === '/register'
                 ? 'bg-emerald-100 text-[#0B5E2E]'
                 : 'bg-white text-[#0B5E2E] hover:bg-emerald-50'
@@ -461,7 +461,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
       {/* Mobile Secondary App Menu Bottom Sheet */}
       {mobileMoreOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-end bg-slate-950/50 lg:hidden"
+          className="fixed inset-0 z-50 flex items-end bg-slate-950/55 lg:hidden"
           onClick={() => setMobileMoreOpen(false)}
         >
           <div
@@ -469,28 +469,32 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
             aria-modal="true"
             aria-label="App navigation menu"
             onClick={(e) => e.stopPropagation()}
-            className="w-full rounded-t-lg border-t border-[#CBD5E1] bg-white pb-[env(safe-area-inset-bottom)]"
+            className="w-full rounded-t-xl border-t border-[#CBD5E1] bg-white pb-[env(safe-area-inset-bottom)] shadow-lg"
           >
-            <div className="flex items-center justify-between border-b border-[#E5E7EB] px-4 py-3">
-              <div className="flex items-center gap-2.5">
-                <BrandEmblem sizeClass="h-8 w-8" />
-                <div>
-                  <p className="font-display text-sm font-bold text-[#0B5E2E]">Pre-JAMB Academy CBT</p>
-                  <p className="text-[11px] text-[#4B5563]">UTME Examination Portal</p>
+            <div className="p-3.5 pb-2">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] p-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <BrandEmblem sizeClass="h-9 w-9" />
+                  <div className="min-w-0">
+                    <p className="truncate font-display text-[15px] font-bold text-[#0B5E2E]">
+                      Pre-JAMB Academy CBT
+                    </p>
+                    <p className="text-xs text-[#475569]">UTME Examination Portal</p>
+                  </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileMoreOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BBF7D0] bg-white text-[#374151] hover:bg-emerald-50"
+                >
+                  <X className="h-5 w-5" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setMobileMoreOpen(false)}
-                aria-label="Close menu"
-                className="flex h-10 w-10 items-center justify-center rounded-md text-[#4B5563] hover:bg-slate-100"
-              >
-                <X className="h-5 w-5" />
-              </button>
             </div>
 
-            <div className="max-h-[65vh] space-y-3 overflow-y-auto p-3">
-              <div className="grid grid-cols-2 gap-2">
+            <div className="max-h-[65vh] space-y-3 overflow-y-auto px-3.5 pt-1.5 pb-4">
+              <div className="grid grid-cols-2 gap-2.5">
                 {[
                   { label: 'Create Account', path: '/register', icon: UserPlus },
                   { label: 'How CBT Works', path: '/how-it-works', icon: ClipboardCheck },
@@ -506,20 +510,28 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       key={item.path}
                       type="button"
                       onClick={() => go(item.path)}
-                      className={`flex min-h-[46px] items-center gap-2 rounded-md border px-3 py-2 text-left text-xs font-semibold ${
+                      className={`flex min-h-[54px] items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[13px] transition-colors ${
                         active
-                          ? 'border-[#0B5E2E] bg-emerald-50 text-[#0B5E2E]'
-                          : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-slate-50'
+                          ? 'border-[#0B5E2E] bg-[#F0FDF4] font-bold text-[#0B5E2E]'
+                          : 'border-[#E2E8F0] bg-white font-semibold text-[#1E293B] hover:bg-[#F8FAFC]'
                       }`}
                     >
-                      <Icon className="h-4 w-4 shrink-0 text-[#0B5E2E]" />
+                      <span
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${
+                          active
+                            ? 'bg-[#0B5E2E] text-white'
+                            : 'border border-[#D1FAE5] bg-[#ECFDF5] text-[#0B5E2E]'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" strokeWidth={1.9} />
+                      </span>
                       <span className="truncate">{item.label}</span>
                     </button>
                   );
                 })}
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] pt-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
                 <div className="flex items-center gap-3 text-xs font-semibold text-[#0B5E2E]">
                   <button
                     type="button"
@@ -558,7 +570,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 type="button"
                 onClick={() => go('/')}
                 aria-label="Back to CBT Workstation"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-[#111827] hover:bg-slate-100 lg:hidden"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#111827] hover:bg-slate-100 lg:hidden"
               >
                 <ArrowLeft className="h-5 w-5" />
               </button>
@@ -568,7 +580,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               </div>
             )}
             <div className="min-w-0">
-              <h1 className="truncate font-display text-sm font-bold text-[#111827] sm:text-base">
+              <h1 className="truncate font-display text-[15px] font-bold text-[#111827] sm:text-base">
                 {route === '/' ? (
                   <>
                     <span className="lg:hidden">Pre-JAMB Academy CBT</span>
@@ -578,7 +590,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   ROUTE_TITLES[route]
                 )}
               </h1>
-              <p className="hidden truncate text-[11px] text-[#4B5563] sm:block">
+              <p className="hidden truncate text-xs text-[#475569] sm:block">
                 {overview?.stats.subjectsCount ?? 25} UTME Subjects · {overview?.stats.questionsCount ?? 100}+ Questions · Instant /400 Scoring
               </p>
             </div>
@@ -589,7 +601,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
             <button
               type="button"
               onClick={() => go('/login')}
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-[#0B5E2E] bg-white px-3 text-xs font-bold text-[#0B5E2E] whitespace-nowrap hover:bg-emerald-50"
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg border border-[#0B5E2E] bg-white px-3.5 text-xs sm:text-[13px] font-bold text-[#0B5E2E] whitespace-nowrap hover:bg-[#F0FDF4]"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Login</span>
@@ -597,7 +609,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
             <button
               type="button"
               onClick={() => go('/register')}
-              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-md bg-[#0B5E2E] px-3.5 text-xs font-bold text-white whitespace-nowrap hover:bg-[#084722] sm:inline-flex"
+              className="hidden h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#0B5E2E] px-3.5 text-xs sm:text-[13px] font-bold text-white whitespace-nowrap hover:bg-[#084722] sm:inline-flex"
             >
               <UserPlus className="h-3.5 w-3.5" />
               <span>Create Account</span>
@@ -608,18 +620,18 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
         {/* Scrollable Application Workspace */}
         <main className="flex-1 lg:overflow-y-auto">
           {route === '/' && (
-            <div className="mx-auto max-w-6xl space-y-5 px-4 py-4 sm:px-6 sm:py-5">
+            <div className="mx-auto max-w-6xl space-y-6 px-4 py-5 sm:px-6 sm:py-6">
               {/* CBT Workstation Banner Card */}
-              <section className="overflow-hidden rounded-md border border-[#CBD5E1] bg-white">
+              <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs">
                 <div className="grid grid-cols-1 items-center lg:grid-cols-12">
                   <div className="p-5 sm:p-6 lg:col-span-7">
-                    <p className="text-xs font-bold tracking-wide text-[#0B5E2E] uppercase">
+                    <p className="text-xs sm:text-[13px] font-bold tracking-wide text-[#0B5E2E] uppercase">
                       JAMB UTME Computer-Based Examination System
                     </p>
-                    <h2 className="mt-1 font-display text-xl font-bold tracking-tight text-[#111827] sm:text-2xl">
-                      PREPARE FOR JAMB UTME WITH CONFIDENCE.
+                    <h2 className="mt-1.5 font-display text-[22px] leading-snug font-bold tracking-tight text-[#111827] sm:text-[26px]">
+                      Prepare for JAMB UTME with Confidence
                     </h2>
-                    <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4B5563]">
+                    <p className="mt-2 max-w-2xl text-sm sm:text-[15px] leading-relaxed text-[#475569]">
                       Practise with realistic UTME-style questions, improve your examination speed, monitor your performance and prepare effectively for your upcoming JAMB examination.
                     </p>
 
@@ -627,7 +639,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       <button
                         type="button"
                         onClick={() => setShowSampleCbt(true)}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#0B5E2E] px-4 py-2 text-sm font-bold text-white hover:bg-[#084722]"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#0B5E2E] px-4.5 py-2 text-sm font-bold text-white shadow-xs hover:bg-[#084722]"
                       >
                         <Play className="h-4 w-4" />
                         <span>Launch Sample CBT</span>
@@ -635,7 +647,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       <button
                         type="button"
                         onClick={() => go('/register')}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#0B5E2E] bg-white px-4 py-2 text-sm font-bold text-[#0B5E2E] hover:bg-emerald-50"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#0B5E2E]/40 bg-[#F0FDF4] px-4 py-2 text-sm font-bold text-[#0B5E2E] hover:bg-[#DCFCE7]"
                       >
                         <UserPlus className="h-4 w-4" />
                         <span>Create Account</span>
@@ -643,7 +655,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       <button
                         type="button"
                         onClick={() => go('/login')}
-                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2 text-sm font-semibold text-[#111827] hover:bg-slate-100"
+                        className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2 text-sm font-semibold text-[#111827] hover:bg-slate-100"
                       >
                         <LogIn className="h-4 w-4 text-[#0B5E2E]" />
                         <span>Candidate Login</span>
@@ -652,7 +664,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   </div>
 
                   <div className="border-t border-[#CBD5E1] bg-[#F8FAFC] lg:col-span-5 lg:h-full lg:border-t-0 lg:border-l">
-                    <div className="relative aspect-[16/9] w-full lg:h-full lg:min-h-[210px] lg:aspect-auto">
+                    <div className="relative aspect-[16/9] w-full lg:h-full lg:min-h-[220px] lg:aspect-auto">
                       <img
                         src={cbtHallImg}
                         alt="Computer-based examination hall workstations"
@@ -664,36 +676,41 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               </section>
 
               {/* Interactive 4-Subject CBT Simulator Setup */}
-              <section className="rounded-md border border-[#CBD5E1] bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E7EB] bg-[#F9FAFB] px-5 py-3">
-                  <div>
-                    <h3 className="font-display text-sm font-bold tracking-wide text-[#0B5E2E] uppercase">
-                      Quick CBT Exam Configuration
-                    </h3>
-                    <p className="text-xs text-[#4B5563]">
-                      Use of English is compulsory. Choose a course preset or pick three elective subjects to preview the CBT screen.
-                    </p>
+              <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D1FAE5] bg-[#F0FDF4] px-5 py-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-white text-[#0B5E2E]">
+                      <Monitor className="h-4 w-4" strokeWidth={1.9} />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-[15px] sm:text-[17px] font-bold text-[#0B5E2E]">
+                        Quick CBT Exam Configuration
+                      </h3>
+                      <p className="text-xs sm:text-[13px] text-[#475569]">
+                        Use of English is compulsory. Choose a course preset or pick three elective subjects.
+                      </p>
+                    </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowSampleCbt(true)}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[#0B5E2E] px-3.5 text-xs font-bold text-white hover:bg-[#084722]"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0B5E2E] px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs hover:bg-[#084722]"
                   >
-                    <Monitor className="h-3.5 w-3.5" />
+                    <Monitor className="h-4 w-4" />
                     <span>Open Exam Hall ({resolvedSampleSubjects.length}/4)</span>
                   </button>
                 </div>
 
                 <div className="space-y-4 p-5">
                   {/* Active 4 Selected Subjects */}
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
                     {resolvedSampleSubjects.map((sub, idx) => (
                       <div
                         key={sub.code}
-                        className="flex min-h-[40px] items-center justify-between rounded-md border border-[#0B5E2E]/30 bg-emerald-50/60 px-3 py-1.5"
+                        className="flex min-h-[44px] items-center justify-between rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3.5 py-2"
                       >
-                        <span className="truncate text-xs font-bold text-[#111827]">{sub.name}</span>
-                        <span className="ml-2 shrink-0 font-mono text-[10px] font-bold text-[#0B5E2E]">
+                        <span className="truncate text-[13px] sm:text-sm font-semibold text-[#111827]">{sub.name}</span>
+                        <span className="ml-2 shrink-0 rounded border border-[#BBF7D0] bg-white px-1.5 py-0.5 font-mono text-xs font-bold text-[#0B5E2E]">
                           {idx === 0 ? 'COMP' : sub.code}
                         </span>
                       </div>
@@ -703,14 +720,14 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   {/* Course Presets */}
                   {(overview?.combinations || []).length > 0 && (
                     <div>
-                      <p className="mb-2 text-xs font-semibold text-[#374151]">Course Presets:</p>
-                      <div className="flex flex-wrap gap-1.5">
+                      <p className="mb-2 text-[13px] font-semibold text-[#374151]">Course Presets:</p>
+                      <div className="flex flex-wrap gap-2">
                         {overview!.combinations.slice(0, 6).map((combo) => (
                           <button
                             key={combo.id}
                             type="button"
                             onClick={() => applyCombination(combo.subjectCodes)}
-                            className="min-h-[34px] rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-2.5 text-xs font-semibold text-[#111827] hover:border-[#0B5E2E] hover:bg-emerald-50"
+                            className="min-h-[36px] rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs sm:text-[13px] font-semibold text-[#111827] transition-colors hover:border-[#0B5E2E] hover:bg-[#F0FDF4] hover:text-[#0B5E2E]"
                           >
                             {combo.name}
                           </button>
@@ -721,22 +738,22 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
                   {/* Subject Selector Grid */}
                   <div>
-                    <div className="mb-2 flex items-center justify-between">
-                      <p className="text-xs font-semibold text-[#374151]">
+                    <div className="mb-2.5 flex items-center justify-between">
+                      <p className="text-[13px] font-semibold text-[#374151]">
                         Available UTME Subjects ({overview?.subjects.length ?? 25}):
                       </p>
                       <button
                         type="button"
                         onClick={() => go('/subjects')}
-                        className="text-xs font-bold text-[#0B5E2E] hover:underline"
+                        className="text-xs sm:text-[13px] font-bold text-[#0B5E2E] hover:underline"
                       >
                         Full Subject Directory
                       </button>
                     </div>
                     {overviewLoading && (!overview || overview.subjects.length === 0) ? (
-                      <p className="text-xs text-[#4B5563]">Loading available JAMB subjects...</p>
+                      <p className="text-sm text-[#475569]">Loading available JAMB subjects...</p>
                     ) : (
-                      <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 md:grid-cols-5">
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
                         {(overview?.subjects || []).slice(0, 15).map((sub) => {
                           const selected = selectedSampleCodes.includes(sub.code);
                           const isEng = sub.code === 'ENG';
@@ -746,15 +763,15 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                               type="button"
                               disabled={isEng}
                               onClick={() => toggleSampleElective(sub.code)}
-                              className={`flex min-h-[38px] items-center justify-between rounded-md border px-2.5 py-1.5 text-left text-xs ${
+                              className={`flex min-h-[42px] items-center justify-between rounded-lg border px-3 py-2 text-left text-xs sm:text-[13px] transition-colors ${
                                 selected
                                   ? 'border-[#0B5E2E] bg-[#0B5E2E] font-bold text-white'
-                                  : 'border-[#E5E7EB] bg-[#F9FAFB] font-medium text-[#111827] hover:border-[#0B5E2E]'
+                                  : 'border-[#E2E8F0] bg-[#F8FAFC] font-medium text-[#111827] hover:border-[#0B5E2E]'
                               }`}
                             >
                               <span className="truncate">{sub.name}</span>
                               <span
-                                className={`ml-1.5 shrink-0 font-mono text-[10px] ${
+                                className={`ml-1.5 shrink-0 font-mono text-xs ${
                                   selected ? 'text-emerald-100' : 'text-[#0B5E2E]'
                                 }`}
                               >
@@ -771,66 +788,78 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
               {/* App Capabilities & Examination Guide Split */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                <section className="rounded-md border border-[#CBD5E1] bg-white lg:col-span-7">
-                  <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F9FAFB] px-5 py-3">
-                    <h3 className="font-display text-sm font-bold tracking-wide text-[#0B5E2E] uppercase">
-                      CBT Application Modules
-                    </h3>
+                <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs lg:col-span-7">
+                  <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3.5">
+                    <div className="flex items-center gap-2.5">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#D1FAE5] bg-[#ECFDF5] text-[#0B5E2E]">
+                        <Sliders className="h-4 w-4" strokeWidth={1.9} />
+                      </span>
+                      <h3 className="font-display text-base sm:text-[17px] font-bold text-[#111827]">
+                        CBT Application Modules
+                      </h3>
+                    </div>
                     <button
                       type="button"
                       onClick={() => go('/features')}
-                      className="text-xs font-bold text-[#0B5E2E] hover:underline"
+                      className="text-xs sm:text-[13px] font-bold text-[#0B5E2E] hover:underline"
                     >
                       View Details
                     </button>
                   </div>
-                  <div className="grid grid-cols-1 divide-y divide-[#E5E7EB] sm:grid-cols-2 sm:divide-x">
+                  <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] sm:grid-cols-2 sm:divide-x">
                     {CORE_FEATURES.map((feat) => {
                       const Icon = feat.icon;
                       return (
-                        <div key={feat.title} className="p-4">
-                          <div className="flex items-center gap-2">
-                            <Icon className="h-4 w-4 shrink-0 text-[#0B5E2E]" />
-                            <h4 className="text-xs font-bold text-[#111827]">{feat.title}</h4>
+                        <div key={feat.title} className="p-4 sm:p-5">
+                          <div className="flex items-center gap-2.5">
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#D1FAE5] bg-[#ECFDF5] text-[#0B5E2E]">
+                              <Icon className="h-4 w-4" strokeWidth={1.9} />
+                            </span>
+                            <h4 className="text-sm font-bold text-[#111827]">{feat.title}</h4>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#4B5563]">{feat.desc}</p>
+                          <p className="mt-2 text-[13px] leading-relaxed text-[#475569]">{feat.desc}</p>
                         </div>
                       );
                     })}
                   </div>
                 </section>
 
-                <section className="flex flex-col justify-between rounded-md border border-[#CBD5E1] bg-white lg:col-span-5">
+                <section className="flex flex-col justify-between overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs lg:col-span-5">
                   <div>
-                    <div className="flex items-center justify-between border-b border-[#E5E7EB] bg-[#F9FAFB] px-5 py-3">
-                      <h3 className="font-display text-sm font-bold tracking-wide text-[#0B5E2E] uppercase">
-                        Candidate Guide &amp; Support
-                      </h3>
+                    <div className="flex items-center justify-between border-b border-[#D1FAE5] bg-[#F0FDF4] px-5 py-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-white text-[#0B5E2E]">
+                          <HelpCircle className="h-4 w-4" strokeWidth={1.9} />
+                        </span>
+                        <h3 className="font-display text-base sm:text-[17px] font-bold text-[#0B5E2E]">
+                          Candidate Guide &amp; Support
+                        </h3>
+                      </div>
                       <button
                         type="button"
                         onClick={() => go('/faq')}
-                        className="text-xs font-bold text-[#0B5E2E] hover:underline"
+                        className="text-xs sm:text-[13px] font-bold text-[#0B5E2E] hover:underline"
                       >
                         All FAQs
                       </button>
                     </div>
-                    <div className="divide-y divide-[#E5E7EB]">
+                    <div className="divide-y divide-[#E2E8F0]">
                       {FAQ_ITEMS.slice(0, 3).map((item, idx) => (
                         <div key={item.q}>
                           <button
                             type="button"
                             onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                            className="flex min-h-[42px] w-full items-center justify-between gap-3 px-4 py-2.5 text-left text-xs font-bold text-[#111827] hover:bg-[#F9FAFB]"
+                            className="flex min-h-[46px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-[13px] sm:text-sm font-semibold text-[#111827] hover:bg-[#F8FAFC]"
                           >
                             <span>{item.q}</span>
                             <ChevronDown
-                              className={`h-4 w-4 shrink-0 text-[#4B5563] transition-transform ${
+                              className={`h-4 w-4 shrink-0 text-[#475569] transition-transform ${
                                 openFaq === idx ? 'rotate-180' : ''
                               }`}
                             />
                           </button>
                           {openFaq === idx && (
-                            <div className="border-t border-[#E5E7EB] bg-[#F9FAFB] px-4 py-2.5 text-xs leading-relaxed text-[#374151]">
+                            <div className="border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-[13px] leading-relaxed text-[#334155]">
                               {item.a}
                             </div>
                           )}
@@ -839,8 +868,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-xs">
-                    <span className="font-medium text-[#4B5563]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-xs sm:text-[13px]">
+                    <span className="font-medium text-[#475569]">
                       {overview?.settings.supportEmail || 'support@acadetjamb.com'}
                     </span>
                     <div className="flex items-center gap-3 font-bold text-[#0B5E2E]">
@@ -1410,13 +1439,13 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
       {/* Mobile Fixed CBT Application Bottom Tab Bar */}
       <nav
         aria-label="Mobile app navigation"
-        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#CBD5E1] bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#CBD5E1] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(15,23,42,0.05)] lg:hidden"
       >
         <button
           type="button"
           onClick={() => go('/')}
-          className={`flex min-h-[54px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-[11px] leading-none font-semibold ${
-            !mobileMoreOpen && route === '/' ? 'border-[#0B5E2E] text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
+          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
+            !mobileMoreOpen && route === '/' ? 'border-[#0B5E2E] bg-[#F0FDF4]/60 text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
           }`}
         >
           <Home className="h-5 w-5 shrink-0" />
@@ -1426,8 +1455,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
         <button
           type="button"
           onClick={() => go('/subjects')}
-          className={`flex min-h-[54px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-[11px] leading-none font-semibold ${
-            !mobileMoreOpen && route === '/subjects' ? 'border-[#0B5E2E] text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
+          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
+            !mobileMoreOpen && route === '/subjects' ? 'border-[#0B5E2E] bg-[#F0FDF4]/60 text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
           }`}
         >
           <BookOpen className="h-5 w-5 shrink-0" />
@@ -1437,7 +1466,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
         <button
           type="button"
           onClick={() => setShowSampleCbt(true)}
-          className="flex min-h-[54px] flex-col items-center justify-center gap-1 border-t-2 border-transparent px-1 text-[11px] leading-none font-bold text-[#0B5E2E]"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 border-transparent px-1 text-xs leading-none font-bold text-[#0B5E2E]"
         >
           <Play className="h-5 w-5 shrink-0" />
           <span>Try CBT</span>
@@ -1446,8 +1475,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
         <button
           type="button"
           onClick={() => go('/login')}
-          className={`flex min-h-[54px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-[11px] leading-none font-semibold ${
-            !mobileMoreOpen && route === '/login' ? 'border-[#0B5E2E] text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
+          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
+            !mobileMoreOpen && route === '/login' ? 'border-[#0B5E2E] bg-[#F0FDF4]/60 text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
           }`}
         >
           <LogIn className="h-5 w-5 shrink-0" />
@@ -1458,8 +1487,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           type="button"
           onClick={() => setMobileMoreOpen((prev) => !prev)}
           aria-expanded={mobileMoreOpen}
-          className={`flex min-h-[54px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-[11px] leading-none font-semibold ${
-            isMoreActive ? 'border-[#0B5E2E] text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
+          className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
+            isMoreActive ? 'border-[#0B5E2E] bg-[#F0FDF4]/60 text-[#0B5E2E]' : 'border-transparent text-[#4B5563]'
           }`}
         >
           <LayoutGrid className="h-5 w-5 shrink-0" />
