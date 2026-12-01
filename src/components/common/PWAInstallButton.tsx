@@ -16,10 +16,10 @@ export default function PWAInstallButton({ variant = 'header-light' }: PWAInstal
 
   const buttonClass =
     variant === 'header-green'
-      ? 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-white/40 bg-[#094D25] px-3 text-xs font-bold text-white whitespace-nowrap hover:bg-[#084722]'
+      ? 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 text-xs font-semibold text-white whitespace-nowrap hover:bg-white/20'
       : variant === 'sidebar'
-      ? 'flex min-h-[40px] w-full items-center gap-2.5 rounded-md border border-white/25 bg-[#094D25] px-3 py-2 text-left text-xs font-bold text-white hover:bg-[#084722]'
-      : 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs font-bold text-[#0B5E2E] whitespace-nowrap hover:bg-emerald-50 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400';
+      ? 'flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-left text-xs font-semibold text-white hover:bg-white/20'
+      : 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B3578] whitespace-nowrap hover:bg-[#EEF4FF] dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400';
 
   if (isInstallable) {
     return (
@@ -48,8 +48,8 @@ export default function PWAInstallButton({ variant = 'header-light' }: PWAInstal
               className="w-full max-w-sm rounded-md border border-[#CBD5E1] bg-white p-5 text-[#111827] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3 dark:border-slate-800">
-                <h3 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-emerald-400">
-                  Install Pre-JAMB Academy CBT
+                <h3 className="font-display text-sm font-bold text-[#0B3578] dark:text-blue-400">
+                  Install Acadet CBT
                 </h3>
                 <button
                   type="button"
@@ -74,7 +74,7 @@ export default function PWAInstallButton({ variant = 'header-light' }: PWAInstal
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-4 min-h-[40px] w-full rounded-md bg-[#0B5E2E] text-xs font-bold text-white hover:bg-[#084722]"
+                className="mt-4 min-h-[40px] w-full rounded-lg bg-[#0A58ED] text-xs font-bold text-white hover:bg-[#0847C4]"
               >
                 Got It
               </button>

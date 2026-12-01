@@ -171,14 +171,14 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
   };
 
   return (
-    <div className="flex min-h-[100dvh] bg-[#F2F4F7] text-slate-900 lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
-      {/* Admin Deep Green Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-[#094D25] bg-[#0B5E2E] text-emerald-50 lg:flex">
+    <div className="flex min-h-[100dvh] bg-[#F1F5F9] text-slate-900 lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
+      {/* Admin Deep Royal Navy Sidebar */}
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-[#07275B] bg-[#0B3578] text-blue-50 lg:flex">
         <div className="flex h-14 items-center gap-2.5 border-b border-white/15 px-4">
-          <span className="flex h-8 w-8 items-center justify-center rounded-md bg-white text-[#0B5E2E]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0B3578]">
             <GraduationCap className="h-4 w-4" />
           </span>
-          <span className="font-display text-sm font-bold text-white">Pre-JAMB Admin</span>
+          <span className="font-display text-sm font-bold text-white">Acadet CBT Admin</span>
         </div>
 
         <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
@@ -191,8 +191,8 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                   key={item.id}
                   type="button"
                   onClick={() => selectSection(item.id)}
-                  className={`flex min-h-[38px] w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-left text-xs font-semibold ${
-                    section === item.id ? 'bg-white text-[#0B5E2E]' : 'text-emerald-100 hover:bg-[#094D25] hover:text-white'
+                  className={`flex min-h-[38px] w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
+                    section === item.id ? 'bg-white text-[#0B3578] shadow-xs' : 'text-blue-100 hover:bg-[#082B62] hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -206,7 +206,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
           <button
             type="button"
             onClick={onLogout}
-            className="flex min-h-[38px] w-full items-center gap-2.5 rounded-md px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#094D25]"
+            className="flex min-h-[38px] w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#082B62]"
           >
             <LogOut className="h-4 w-4" />
             <span>Log Out</span>
@@ -217,13 +217,13 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="flex w-72 flex-col bg-[#0B5E2E] text-emerald-50">
+          <div className="flex w-72 flex-col bg-[#0B3578] text-blue-50">
             <div className="flex h-14 items-center justify-between border-b border-white/15 px-4">
-              <span className="font-display text-sm font-bold text-white">Pre-JAMB Admin</span>
+              <span className="font-display text-sm font-bold text-white">Acadet CBT Admin</span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-md text-emerald-100"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-blue-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -236,8 +236,8 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                     key={item.id}
                     type="button"
                     onClick={() => selectSection(item.id)}
-                    className={`flex min-h-[42px] w-full items-center gap-2.5 rounded-md px-3 text-left text-xs font-semibold ${
-                      section === item.id ? 'bg-white text-[#0B5E2E]' : 'text-emerald-100'
+                    className={`flex min-h-[42px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-xs font-semibold ${
+                      section === item.id ? 'bg-white text-[#0B3578]' : 'text-blue-100'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -257,23 +257,23 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col lg:overflow-hidden">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-slate-300 bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#DCE5F2] bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="flex h-10 w-10 items-center justify-center rounded-md text-slate-700 lg:hidden dark:text-slate-300"
+              className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 lg:hidden dark:text-slate-300"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="font-display text-base font-bold text-[#0B5E2E] dark:text-emerald-400">
+            <h1 className="font-display text-base font-bold text-[#0B3578] dark:text-blue-300">
               {navItems.find((n) => n.id === section)?.label}
             </h1>
           </div>
           <div className="text-right">
             <p className="text-xs font-bold text-slate-900 dark:text-white">{admin.fullName}</p>
-            <p className="text-[11px] text-emerald-700 dark:text-emerald-400">{admin.role}</p>
+            <p className="text-[11px] font-medium text-[#0A58ED] dark:text-blue-400">{admin.role}</p>
           </div>
         </header>
 
@@ -458,7 +458,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
               <div className="flex justify-end">
                 <a
                   href="/api/admin/results/export"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-emerald-700 px-4 text-xs font-semibold text-white hover:bg-emerald-800"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0A58ED] px-4 text-xs font-semibold text-white hover:bg-[#0847C4]"
                 >
                   <Download className="h-4 w-4" /> Export CSV Report
                 </a>

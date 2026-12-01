@@ -324,7 +324,7 @@ export default function ExamHall({
           <button
             type="button"
             onClick={onExitToDashboard}
-            className="mt-4 min-h-[44px] rounded-md bg-[#0B5E2E] px-4 py-2 text-sm font-bold text-white hover:bg-[#084722]"
+            className="mt-4 min-h-[44px] rounded-lg bg-[#0A58ED] px-4 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
           >
             Back to Dashboard
           </button>
@@ -338,18 +338,18 @@ export default function ExamHall({
   const showPaletteDefault = preferences?.showQuestionPalette !== false;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#F2F4F7] text-[#111827] lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
-      {/* Official Deep Green CBT Header */}
-      <header className="sticky top-0 z-30 shrink-0 border-b border-[#CBD5E1] bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="bg-[#0B5E2E] text-white">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F1F5F9] text-[#0F172A] lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
+      {/* Official Deep Royal Navy CBT Header */}
+      <header className="sticky top-0 z-30 shrink-0 border-b border-[#DCE5F2] bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="bg-[#0B3578] text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <BrandEmblem sizeClass="h-9 w-9" />
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-bold text-white sm:text-base">
-                  Pre-JAMB Academy CBT
+                  Acadet CBT
                 </p>
-                <p className="truncate text-[11px] font-medium text-emerald-100">
+                <p className="truncate text-[11px] font-medium text-blue-100">
                   {session.examTitle}
                 </p>
               </div>
@@ -361,15 +361,15 @@ export default function ExamHall({
                   <p className="text-xs font-bold text-white uppercase">
                     Candidate: {candidate.fullName}
                   </p>
-                  <p className="font-mono text-[11px] text-emerald-100 tabular-nums">
-                    Reg. No: {candidate.registrationNumber}
+                  <p className="font-mono text-[11px] text-blue-100 tabular-nums">
+                    Reg. Code: {candidate.registrationNumber}
                   </p>
                 </div>
               )}
               <button
                 type="button"
                 onClick={onExitToDashboard}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-md border border-white/40 bg-[#094D25] px-3 text-xs font-bold text-white hover:bg-[#084722]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/25 bg-[#082B62] px-3 text-xs font-bold text-white hover:bg-[#06214D]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Exit</span>
@@ -378,14 +378,14 @@ export default function ExamHall({
           </div>
         </div>
 
-        {/* Light Grey Sub-Header: Active Subject, Countdown Clock, Tools */}
-        <div className="border-b border-[#CBD5E1] bg-[#F3F4F6] dark:border-slate-800 dark:bg-slate-900">
+        {/* Light Sub-Header: Active Subject, Countdown Clock, Tools */}
+        <div className="border-b border-[#DCE5F2] bg-[#F8FAFC] dark:border-slate-800 dark:bg-slate-900">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-5">
             <div className="flex min-w-0 flex-wrap items-center gap-2">
-              <span className="font-display text-sm font-bold text-[#111827] sm:text-base dark:text-white">
+              <span className="font-display text-sm font-bold text-[#0F172A] sm:text-base dark:text-white">
                 {currentQuestion.subjectName}
               </span>
-              <span className="text-xs text-[#4B5563] dark:text-slate-400">
+              <span className="text-xs text-[#475569] dark:text-slate-400">
                 ({counts.answered}/{counts.total} Answered ·{' '}
                 {savingStatus === 'saving'
                   ? 'Saving...'
@@ -400,9 +400,9 @@ export default function ExamHall({
               {session.examMode === 'timed' ? (
                 <div
                   aria-label="Time Remaining"
-                  className="flex h-9 items-center gap-2 rounded-md border border-[#CBD5E1] bg-white px-3 dark:border-slate-700 dark:bg-slate-800"
+                  className="flex h-9 items-center gap-2 rounded-lg border border-[#DCE5F2] bg-white px-3 dark:border-slate-700 dark:bg-slate-800"
                 >
-                  <span className="hidden text-xs font-semibold text-[#374151] sm:inline dark:text-slate-300">
+                  <span className="hidden text-xs font-semibold text-[#334155] sm:inline dark:text-slate-300">
                     Time Remaining:
                   </span>
                   <span className="font-mono text-sm font-bold text-[#DC2626] tabular-nums sm:text-base dark:text-rose-400">
@@ -410,7 +410,7 @@ export default function ExamHall({
                   </span>
                 </div>
               ) : (
-                <div className="flex h-9 items-center rounded-md border border-emerald-300 bg-emerald-50 px-3 text-xs font-bold text-[#0B5E2E] dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <div className="flex h-9 items-center rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3 text-xs font-bold text-[#0B3578] dark:border-blue-800 dark:bg-blue-950/60 dark:text-blue-300">
                   Study Mode
                 </div>
               )}
@@ -419,7 +419,7 @@ export default function ExamHall({
                 type="button"
                 onClick={() => setLargeFont((v) => !v)}
                 title="Change text size"
-                className="hidden h-9 items-center justify-center rounded-md border border-[#CBD5E1] bg-white px-2.5 font-mono text-xs font-bold text-[#111827] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="hidden h-9 items-center justify-center rounded-lg border border-[#DCE5F2] bg-white px-2.5 font-mono text-xs font-bold text-[#0F172A] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {largeFont ? 'A-' : 'A+'}
               </button>
@@ -428,9 +428,9 @@ export default function ExamHall({
                 type="button"
                 onClick={() => setShowInstructions(true)}
                 title="Exam Help"
-                className="hidden h-9 items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 md:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="hidden h-9 items-center gap-1 rounded-lg border border-[#DCE5F2] bg-white px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 md:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
-                <HelpCircle className="h-3.5 w-3.5 text-[#0B5E2E]" />
+                <HelpCircle className="h-3.5 w-3.5 text-[#0A58ED]" />
                 <span>Help</span>
               </button>
 
@@ -438,9 +438,9 @@ export default function ExamHall({
                 type="button"
                 onClick={() => setShowCalculator(true)}
                 aria-label="Open Calculator"
-                className="inline-flex h-9 items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="inline-flex h-9 items-center gap-1 rounded-lg border border-[#DCE5F2] bg-white px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
-                <Calculator className="h-3.5 w-3.5 text-[#0B5E2E]" />
+                <Calculator className="h-3.5 w-3.5 text-[#0A58ED]" />
                 <span className="hidden sm:inline">Calculator</span>
               </button>
 
@@ -449,19 +449,19 @@ export default function ExamHall({
                 onClick={() => void toggleFullscreen()}
                 title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
                 aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-                className="hidden h-9 items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="hidden h-9 items-center gap-1 rounded-lg border border-[#DCE5F2] bg-white px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#0B5E2E]" />
+                  <Minimize2 className="h-3.5 w-3.5 text-[#0A58ED]" />
                 ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#0B5E2E]" />
+                  <Maximize2 className="h-3.5 w-3.5 text-[#0A58ED]" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowConfirmSubmit(true)}
-                className="inline-flex h-9 items-center justify-center rounded-md bg-[#0B5E2E] px-3 text-xs font-bold text-white hover:bg-[#084722]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#0A58ED] px-3 text-xs font-bold text-white hover:bg-[#0847C4]"
               >
                 Submit
               </button>
@@ -480,16 +480,16 @@ export default function ExamHall({
                     key={sub.id}
                     type="button"
                     onClick={() => jumpToSubject(sub.id)}
-                    className={`flex min-h-[34px] shrink-0 items-center gap-2 rounded-md border px-3 py-1 text-xs font-bold whitespace-nowrap ${
+                    className={`flex min-h-[34px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1 text-xs font-bold whitespace-nowrap ${
                       isCurrentSub
-                        ? 'border-[#0B5E2E] bg-[#0B5E2E] text-white'
-                        : 'border-[#CBD5E1] bg-[#F8FAFC] text-[#111827] hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
+                        ? 'border-[#0A58ED] bg-[#0A58ED] text-white'
+                        : 'border-[#DCE5F2] bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
                     }`}
                   >
                     <span>{sub.name}</span>
                     <span
                       className={`font-mono text-[11px] tabular-nums ${
-                        isCurrentSub ? 'text-emerald-100' : 'text-[#4B5563] dark:text-slate-400'
+                        isCurrentSub ? 'text-blue-100' : 'text-[#475569] dark:text-slate-400'
                       }`}
                     >
                       {sub.answered}/{sub.total}
@@ -504,7 +504,7 @@ export default function ExamHall({
 
       {error && (
         <div className="mx-auto mt-3 w-full max-w-7xl px-4">
-          <div className="flex items-center justify-between rounded-md border border-rose-300 bg-rose-50 px-4 py-2 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-200">
+          <div className="flex items-center justify-between rounded-lg border border-rose-300 bg-rose-50 px-4 py-2 text-xs text-rose-800 dark:border-rose-900 dark:bg-rose-950/50 dark:text-rose-200">
             <span>{error}</span>
             <button type="button" onClick={() => setError(null)} className="font-semibold underline">
               Dismiss
@@ -517,15 +517,15 @@ export default function ExamHall({
       <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-4 px-4 py-4 pb-24 sm:px-5 lg:min-h-0 lg:grid-cols-12 lg:overflow-hidden lg:py-4 lg:pb-4">
         {/* Left: Question Area */}
         <section className={`lg:min-h-0 ${showPaletteDefault ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
-          <div className="flex h-full flex-col justify-between overflow-hidden rounded-md border border-[#CBD5E1] bg-white lg:min-h-0 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:min-h-0 dark:border-slate-800 dark:bg-slate-900">
             <div className="flex-1 lg:overflow-y-auto">
-              {/* Light Blue Question Number Banner (Authentic JAMB CBT Style) */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CBD5E1] bg-[#DCEAFB] px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800">
+              {/* Light Blue Question Number Banner */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CFE0FA] bg-[#EBF2FF] px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <h1 className="font-display text-sm font-bold text-[#111827] sm:text-base dark:text-white">
+                  <h1 className="font-display text-sm font-bold text-[#0B3578] sm:text-base dark:text-white">
                     Question {subjectPosition.indexInSubject} of {subjectPosition.totalInSubject}
                   </h1>
-                  <span className="text-xs font-medium text-[#374151] dark:text-slate-300">
+                  <span className="text-xs font-medium text-[#334155] dark:text-slate-300">
                     ({currentQuestion.topicName} ·{' '}
                     {currentQuestion.questionSource === 'verified_past_question'
                       ? `UTME ${currentQuestion.examYear || 'Past Question'}`
@@ -533,7 +533,7 @@ export default function ExamHall({
                     )
                   </span>
                   {currentQuestion.isMarkedForReview && (
-                    <span className="inline-flex items-center gap-1 rounded-sm bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                    <span className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 dark:bg-amber-950 dark:text-amber-300">
                       <Bookmark className="h-3 w-3 fill-current" />
                       Marked
                     </span>
@@ -544,7 +544,7 @@ export default function ExamHall({
                   <button
                     type="button"
                     onClick={() => handleSelectOption(null)}
-                    className="min-h-[30px] rounded-md border border-[#94A3B8] bg-white px-2.5 text-xs font-semibold text-[#111827] hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
+                    className="min-h-[30px] rounded-lg border border-[#94A3B8] bg-white px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200"
                   >
                     Clear Answer
                   </button>
@@ -554,7 +554,7 @@ export default function ExamHall({
               <div className="p-4 sm:p-6">
                 {/* Question Stem */}
                 <div
-                  className={`mb-5 leading-[1.65] font-medium whitespace-pre-line text-[#111827] dark:text-slate-100 ${
+                  className={`mb-5 leading-[1.65] font-medium whitespace-pre-line text-[#0F172A] dark:text-slate-100 ${
                     largeFont ? 'text-lg sm:text-xl' : 'text-base sm:text-[17px]'
                   }`}
                 >
@@ -562,7 +562,7 @@ export default function ExamHall({
                 </div>
 
                 {currentQuestion.questionImageUrl && (
-                  <div className="mb-5 rounded-md border border-[#CBD5E1] bg-[#F8FAFC] p-3 dark:border-slate-700 dark:bg-slate-950">
+                  <div className="mb-5 rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-3 dark:border-slate-700 dark:bg-slate-950">
                     <img
                       src={currentQuestion.questionImageUrl}
                       alt={`Diagram for question ${currentIndex + 1}`}
@@ -579,10 +579,10 @@ export default function ExamHall({
                     return (
                       <label
                         key={opt.label}
-                        className={`flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-md border px-3.5 py-2.5 ${
+                        className={`flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 ${
                           isSelected
-                            ? 'border-[#0B5E2E] bg-emerald-50 text-[#111827] dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-white'
-                            : 'border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                            ? 'border-[#0A58ED] bg-[#EEF4FF] text-[#0F172A] dark:border-blue-500 dark:bg-blue-950/50 dark:text-white'
+                            : 'border-[#DCE5F2] bg-white text-[#0F172A] hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
                         }`}
                       >
                         <input
@@ -590,9 +590,9 @@ export default function ExamHall({
                           name={`question-${currentQuestion.questionId}`}
                           checked={isSelected}
                           onChange={() => handleSelectOption(opt.label as 'A' | 'B' | 'C' | 'D')}
-                          className="h-4 w-4 shrink-0 accent-[#0B5E2E]"
+                          className="h-4 w-4 shrink-0 accent-[#0A58ED]"
                         />
-                        <span className="font-mono text-sm font-bold text-[#111827] dark:text-white">
+                        <span className="font-mono text-sm font-bold text-[#0F172A] dark:text-white">
                           {opt.label}.
                         </span>
                         <span className={`whitespace-pre-line ${largeFont ? 'text-base sm:text-lg' : 'text-sm sm:text-base'}`}>
@@ -606,14 +606,14 @@ export default function ExamHall({
             </div>
 
             {/* Desktop Examination Controls */}
-            <div className="hidden border-t border-[#E5E7EB] bg-[#F9FAFB] px-6 py-4 lg:block dark:border-slate-800 dark:bg-slate-950">
+            <div className="hidden border-t border-[#E2E8F0] bg-[#F8FAFC] px-6 py-4 lg:block dark:border-slate-800 dark:bg-slate-950">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     disabled={currentIndex === 0}
                     onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-md bg-[#0B5E2E] px-5 py-2 text-sm font-bold text-white hover:bg-[#084722] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0B3578] px-5 py-2 text-sm font-bold text-white hover:bg-[#082B62] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     &lt;&lt; Previous
                   </button>
@@ -621,10 +621,10 @@ export default function ExamHall({
                   <button
                     type="button"
                     onClick={handleToggleMark}
-                    className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-md border px-4 py-2 text-sm font-semibold ${
+                    className={`inline-flex min-h-[42px] items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-semibold ${
                       currentQuestion.isMarkedForReview
                         ? 'border-amber-600 bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'border-[#CBD5E1] bg-white text-[#111827] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                        : 'border-[#DCE5F2] bg-white text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                     }`}
                   >
                     <Bookmark className="h-4 w-4" />
@@ -637,7 +637,7 @@ export default function ExamHall({
                     <button
                       type="button"
                       onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-md bg-[#0B5E2E] px-6 py-2 text-sm font-bold text-white hover:bg-[#084722]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0A58ED] px-6 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
                     >
                       Next &gt;&gt;
                     </button>
@@ -645,7 +645,7 @@ export default function ExamHall({
                     <button
                       type="button"
                       onClick={() => setShowConfirmSubmit(true)}
-                      className="inline-flex min-h-[42px] items-center justify-center rounded-md bg-[#0B5E2E] px-6 py-2 text-sm font-bold text-white hover:bg-[#084722]"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0A58ED] px-6 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
                     >
                       Submit Examination
                     </button>
@@ -653,26 +653,26 @@ export default function ExamHall({
                 </div>
               </div>
 
-              <p className="mt-2.5 text-[11px] text-[#4B5563] dark:text-slate-400">
+              <p className="mt-2.5 text-[11px] text-[#475569] dark:text-slate-400">
                 Shortcuts: A–D select answer · N / → next · P / ← previous · M mark · C calculator · S submit
               </p>
             </div>
           </div>
         </section>
 
-        {/* Right: Question Palette Panel (Desktop right rail + Mobile/Tablet inline below question) */}
+        {/* Right: Question Palette Panel */}
         {showPaletteDefault && (
           <aside className="lg:col-span-4 lg:min-h-0">
-            <div className="flex h-full flex-col overflow-hidden rounded-md border border-[#CBD5E1] bg-white dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-center justify-between bg-[#0B5E2E] px-4 py-2.5 text-white">
+            <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center justify-between bg-[#0B3578] px-4 py-2.5 text-white">
                 <h2 className="font-display text-sm font-bold">Question Palette</h2>
-                <span className="font-mono text-xs font-semibold text-emerald-100 tabular-nums">
+                <span className="font-mono text-xs font-semibold text-blue-100 tabular-nums">
                   {counts.answered}/{counts.total}
                 </span>
               </div>
 
               <div className="p-4">
-                <div className="mb-3 grid grid-cols-4 gap-1 rounded-md border border-[#CBD5E1] bg-[#F2F4F7] p-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800">
+                <div className="mb-3 grid grid-cols-4 gap-1 rounded-lg border border-[#DCE5F2] bg-[#F1F5F9] p-1 text-[11px] font-bold dark:border-slate-700 dark:bg-slate-800">
                   {(
                     [
                       ['subject', 'Subject'],
@@ -685,10 +685,10 @@ export default function ExamHall({
                       key={scopeKey}
                       type="button"
                       onClick={() => setPaletteScope(scopeKey)}
-                      className={`rounded-sm py-1 ${
+                      className={`rounded-md py-1 ${
                         paletteScope === scopeKey
-                          ? 'bg-white text-[#0B5E2E] dark:bg-slate-900 dark:text-emerald-400'
-                          : 'text-[#4B5563] hover:text-[#111827] dark:text-slate-300'
+                          ? 'bg-white text-[#0B3578] shadow-xs dark:bg-slate-900 dark:text-blue-400'
+                          : 'text-[#475569] hover:text-[#0F172A] dark:text-slate-300'
                       }`}
                     >
                       {label}
@@ -697,7 +697,7 @@ export default function ExamHall({
                 </div>
 
                 {visiblePaletteEntries.length === 0 ? (
-                  <p className="py-6 text-center text-xs text-[#4B5563] dark:text-slate-400">
+                  <p className="py-6 text-center text-xs text-[#475569] dark:text-slate-400">
                     No questions in this view.
                   </p>
                 ) : (
@@ -705,9 +705,9 @@ export default function ExamHall({
                     {visiblePaletteEntries.map(({ q, globalIndex, displayNumber }) => {
                       const isCurrent = globalIndex === currentIndex;
                       let cls =
-                        'border-[#CBD5E1] bg-white text-[#111827] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
+                        'border-[#CBD5E1] bg-white text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
                       if (isCurrent) {
-                        cls = 'border-[#2563EB] bg-[#2563EB] text-white';
+                        cls = 'border-[#0A58ED] bg-[#0A58ED] text-white';
                       } else if (q.isMarkedForReview) {
                         cls = 'border-[#D97706] bg-[#D97706] text-white';
                       } else if (q.selectedOption) {
@@ -718,7 +718,7 @@ export default function ExamHall({
                           key={q.questionId}
                           type="button"
                           onClick={() => setCurrentIndex(globalIndex)}
-                          className={`flex h-9 items-center justify-center rounded-sm border font-mono text-xs font-bold tabular-nums ${cls}`}
+                          className={`flex h-9 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums ${cls}`}
                         >
                           {displayNumber}
                         </button>
@@ -728,23 +728,23 @@ export default function ExamHall({
                 )}
 
                 {/* Legend */}
-                <div className="mt-4 space-y-1.5 border-t border-[#E5E7EB] pt-3 text-xs dark:border-slate-800">
+                <div className="mt-4 space-y-1.5 border-t border-[#E2E8F0] pt-3 text-xs dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <span className="h-3.5 w-3.5 rounded-xs bg-[#2563EB]" />
-                    <span className="text-[#374151] dark:text-slate-300">Current</span>
+                    <span className="h-3.5 w-3.5 rounded-xs bg-[#0A58ED]" />
+                    <span className="text-[#334155] dark:text-slate-300">Current</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-3.5 w-3.5 rounded-xs bg-[#16A34A]" />
-                    <span className="text-[#374151] dark:text-slate-300">Answered ({counts.answered})</span>
+                    <span className="text-[#334155] dark:text-slate-300">Answered ({counts.answered})</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="h-3.5 w-3.5 rounded-xs border border-[#94A3B8] bg-white dark:bg-slate-800" />
-                    <span className="text-[#374151] dark:text-slate-300">Not Answered ({counts.unanswered})</span>
+                    <span className="text-[#334155] dark:text-slate-300">Not Answered ({counts.unanswered})</span>
                   </div>
                   {counts.marked > 0 && (
                     <div className="flex items-center gap-2">
                       <span className="h-3.5 w-3.5 rounded-xs bg-[#D97706]" />
-                      <span className="text-[#374151] dark:text-slate-300">Marked ({counts.marked})</span>
+                      <span className="text-[#334155] dark:text-slate-300">Marked ({counts.marked})</span>
                     </div>
                   )}
                 </div>
@@ -752,7 +752,7 @@ export default function ExamHall({
                 <button
                   type="button"
                   onClick={() => setShowConfirmSubmit(true)}
-                  className="mt-4 min-h-[42px] w-full rounded-md bg-[#0B5E2E] py-2 text-sm font-bold text-white hover:bg-[#084722]"
+                  className="mt-4 min-h-[42px] w-full rounded-lg bg-[#0A58ED] py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
                 >
                   Submit Examination
                 </button>
@@ -762,22 +762,22 @@ export default function ExamHall({
         )}
       </main>
 
-      {/* Clean Institutional Desktop CBT Status Bar */}
-      <footer className="hidden shrink-0 border-t border-[#CBD5E1] bg-[#E5E7EB] px-5 py-1.5 text-xs text-[#374151] lg:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      {/* Clean Deep Navy Desktop CBT Status Bar */}
+      <footer className="hidden shrink-0 border-t border-[#07275B] bg-[#0B3578] px-5 py-2 text-xs text-blue-100 lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <span className="font-semibold">JAMB UTME CBT Examination</span>
-          <span className="font-semibold text-[#0B5E2E] dark:text-emerald-400">Pre-JAMB Academy CBT</span>
+          <span className="font-semibold text-white">Acadet CBT</span>
         </div>
       </footer>
 
       {/* Mobile Fixed Exam Bottom Controls */}
-      <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#CBD5E1] bg-white px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden dark:border-slate-800 dark:bg-slate-900">
+      <nav className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#DCE5F2] bg-white px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto grid max-w-lg grid-cols-4 gap-2">
           <button
             type="button"
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-            className="flex min-h-[44px] items-center justify-center rounded-md border border-[#CBD5E1] bg-white text-xs font-bold text-[#111827] disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="flex min-h-[44px] items-center justify-center rounded-lg border border-[#DCE5F2] bg-white text-xs font-bold text-[#0F172A] disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             &lt;&lt; Prev
           </button>
@@ -785,10 +785,10 @@ export default function ExamHall({
           <button
             type="button"
             onClick={handleToggleMark}
-            className={`flex min-h-[44px] items-center justify-center gap-1 rounded-md border text-xs font-bold ${
+            className={`flex min-h-[44px] items-center justify-center gap-1 rounded-lg border text-xs font-bold ${
               currentQuestion.isMarkedForReview
                 ? 'border-[#D97706] bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-300'
-                : 'border-[#CBD5E1] bg-white text-[#111827] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                : 'border-[#DCE5F2] bg-white text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" />
@@ -798,9 +798,9 @@ export default function ExamHall({
           <button
             type="button"
             onClick={() => setShowMobilePalette(true)}
-            className="flex min-h-[44px] items-center justify-center gap-1 rounded-md border border-[#CBD5E1] bg-[#F2F4F7] text-xs font-bold text-[#111827] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[#DCE5F2] bg-[#F8FAFC] text-xs font-bold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            <Grid className="h-3.5 w-3.5 text-[#0B5E2E]" />
+            <Grid className="h-3.5 w-3.5 text-[#0A58ED]" />
             <span>Palette</span>
           </button>
 
@@ -808,7 +808,7 @@ export default function ExamHall({
             <button
               type="button"
               onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-              className="flex min-h-[44px] items-center justify-center rounded-md bg-[#0B5E2E] text-xs font-bold text-white hover:bg-[#084722]"
+              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A58ED] text-xs font-bold text-white hover:bg-[#0847C4]"
             >
               Next &gt;&gt;
             </button>
@@ -816,7 +816,7 @@ export default function ExamHall({
             <button
               type="button"
               onClick={() => setShowConfirmSubmit(true)}
-              className="flex min-h-[44px] items-center justify-center rounded-md bg-[#0B5E2E] text-xs font-bold text-white hover:bg-[#084722]"
+              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A58ED] text-xs font-bold text-white hover:bg-[#0847C4]"
             >
               Submit
             </button>
@@ -832,17 +832,17 @@ export default function ExamHall({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full rounded-t-lg border-t border-[#CBD5E1] bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900"
+            className="w-full rounded-t-2xl border-t border-[#DCE5F2] bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900"
           >
-            <div className="mb-3 flex items-center justify-between border-b border-[#E5E7EB] pb-2.5 dark:border-slate-800">
-              <h3 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-emerald-400">
+            <div className="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-2.5 dark:border-slate-800">
+              <h3 className="font-display text-sm font-bold text-[#0B3578] dark:text-blue-400">
                 Question Palette ({counts.answered}/{counts.total} Answered)
               </h3>
               <button
                 type="button"
                 onClick={() => setShowMobilePalette(false)}
                 aria-label="Close question palette"
-                className="flex h-10 w-10 items-center justify-center rounded-md text-[#4B5563] hover:bg-slate-100 dark:text-slate-300"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-[#475569] hover:bg-slate-100 dark:text-slate-300"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -851,8 +851,8 @@ export default function ExamHall({
               {questions.map((q, idx) => {
                 const isCurrent = idx === currentIndex;
                 let cls =
-                  'border-[#CBD5E1] bg-white text-[#111827] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
-                if (isCurrent) cls = 'border-[#2563EB] bg-[#2563EB] text-white';
+                  'border-[#CBD5E1] bg-white text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
+                if (isCurrent) cls = 'border-[#0A58ED] bg-[#0A58ED] text-white';
                 else if (q.isMarkedForReview) cls = 'border-[#D97706] bg-[#D97706] text-white';
                 else if (q.selectedOption) cls = 'border-[#16A34A] bg-[#16A34A] text-white';
                 return (
@@ -863,15 +863,15 @@ export default function ExamHall({
                       setCurrentIndex(idx);
                       setShowMobilePalette(false);
                     }}
-                    className={`flex h-11 items-center justify-center rounded-sm border font-mono text-xs font-bold tabular-nums ${cls}`}
+                    className={`flex h-11 items-center justify-center rounded-md border font-mono text-xs font-bold tabular-nums ${cls}`}
                   >
                     {idx + 1}
                   </button>
                 );
               })}
             </div>
-            <div className="mt-3 flex flex-wrap gap-3 border-t border-[#E5E7EB] pt-2.5 text-xs text-[#374151] dark:border-slate-800 dark:text-slate-400">
-              <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-xs bg-[#2563EB]" /> Current</span>
+            <div className="mt-3 flex flex-wrap gap-3 border-t border-[#E2E8F0] pt-2.5 text-xs text-[#334155] dark:border-slate-800 dark:text-slate-400">
+              <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-xs bg-[#0A58ED]" /> Current</span>
               <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-xs bg-[#16A34A]" /> Answered</span>
               <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-xs border border-[#94A3B8] bg-white dark:bg-slate-800" /> Not Answered</span>
               <span className="flex items-center gap-1.5"><span className="h-3 w-3 rounded-xs bg-[#D97706]" /> Marked</span>
@@ -883,11 +883,11 @@ export default function ExamHall({
       {/* Help Modal */}
       {showInstructions && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-md rounded-md border border-[#CBD5E1] bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-            <h3 className="font-display text-base font-bold text-[#0B5E2E] dark:text-emerald-400">
+          <div className="w-full max-w-md rounded-xl border border-[#DCE5F2] bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+            <h3 className="font-display text-base font-bold text-[#0B3578] dark:text-blue-400">
               CBT Examination Guide
             </h3>
-            <ul className="mt-3 space-y-2 text-sm text-[#374151] dark:text-slate-300">
+            <ul className="mt-3 space-y-2 text-sm text-[#334155] dark:text-slate-300">
               <li>1. Select an option or press keys <strong>A, B, C, or D</strong> to choose your answer.</li>
               <li>2. Use <strong>&lt;&lt; Previous</strong> and <strong>Next &gt;&gt;</strong> (or arrow keys) to move between questions.</li>
               <li>3. Click <strong>Mark</strong> (or press <strong>M</strong>) to flag a question to review later.</li>
@@ -898,7 +898,7 @@ export default function ExamHall({
               <button
                 type="button"
                 onClick={() => setShowInstructions(false)}
-                className="min-h-[42px] rounded-md bg-[#0B5E2E] px-4 py-2 text-sm font-bold text-white hover:bg-[#084722]"
+                className="min-h-[42px] rounded-lg bg-[#0A58ED] px-4 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
               >
                 Continue Examination
               </button>

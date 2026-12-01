@@ -183,11 +183,11 @@ export function StartCbtView({
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
           <Play className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div>
-          <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-white">
+          <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-white">
             Select Your Four UTME Subjects
           </h1>
           <p className="mt-1 text-sm sm:text-[15px] text-[#475569] dark:text-slate-400">
@@ -197,17 +197,15 @@ export function StartCbtView({
       </div>
 
       {/* Course Combination Shortcuts */}
-      <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5 sm:px-5 dark:border-slate-800 dark:bg-slate-950">
+      <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0B3578] px-4 py-3 text-white sm:px-5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#D1FAE5] bg-[#ECFDF5] text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
-              <Layers className="h-4 w-4" strokeWidth={1.9} />
-            </span>
+            <Layers className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
             <div>
-              <h2 className="font-display text-[15px] sm:text-base font-bold text-[#111827] dark:text-white">
+              <h2 className="font-display text-[15px] font-bold">
                 Course Combinations
               </h2>
-              <p className="text-xs text-[#475569] dark:text-slate-400">
+              <p className="text-[11px] text-blue-100">
                 Quick-fill recommended 4-subject UTME combinations
               </p>
             </div>
@@ -229,21 +227,21 @@ export function StartCbtView({
                 key={c.id}
                 type="button"
                 onClick={() => applyCombination(c)}
-                className={`min-h-[60px] rounded-lg border p-3 text-left transition-colors ${
+                className={`min-h-[60px] rounded-xl border p-3 text-left transition-colors ${
                   isComboActive
-                    ? 'border-[#0B5E2E] bg-[#F0FDF4] ring-1 ring-[#0B5E2E]/20 dark:border-emerald-500 dark:bg-emerald-950/50'
-                    : 'border-[#E2E8F0] bg-white hover:border-[#0B5E2E]/50 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
+                    ? 'border-[#0A58ED] bg-[#EEF4FF] ring-1 ring-[#0A58ED]/20 dark:border-blue-500 dark:bg-blue-950/50'
+                    : 'border-[#DCE5F2] bg-white hover:border-[#0A58ED]/50 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p className={`truncate text-[13px] sm:text-sm font-bold ${isComboActive ? 'text-[#0B5E2E] dark:text-emerald-300' : 'text-[#111827] dark:text-white'}`}>
+                  <p className={`truncate text-[13px] sm:text-sm font-bold ${isComboActive ? 'text-[#0B3578] dark:text-blue-300' : 'text-[#0F172A] dark:text-white'}`}>
                     {c.name}
                   </p>
                   {isComboActive && (
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B5E2E] dark:text-emerald-400" strokeWidth={2.2} />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0A58ED] dark:text-blue-400" strokeWidth={2.2} />
                   )}
                 </div>
-                <p className="mt-1 font-mono text-xs font-semibold text-[#0B5E2E] dark:text-emerald-400">
+                <p className="mt-1 font-mono text-xs font-semibold text-[#0A58ED] dark:text-blue-400">
                   {c.subjectCodes.join(' · ')}
                 </p>
               </button>
@@ -254,18 +252,16 @@ export function StartCbtView({
 
       {/* Subject Selection & Start Summary */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D1FAE5] bg-[#F0FDF4] px-4 py-3.5 sm:px-5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+        <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#0B3578] px-4 py-3 text-white sm:px-5">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-white text-[#0B5E2E] dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-400">
-                <BookOpen className="h-4 w-4" strokeWidth={1.9} />
-              </span>
-              <h2 className="font-display text-base sm:text-[17px] font-bold text-[#0B5E2E] dark:text-white">
+              <BookOpen className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+              <h2 className="font-display text-[15px] font-bold">
                 Choose 3 Subjects ({selectedElectiveIds.length}/3 selected)
               </h2>
             </div>
             {englishSubject && (
-              <span className="rounded-md border border-[#BBF7D0] bg-white px-2.5 py-1 text-xs font-semibold text-[#0B5E2E] dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-400">
+              <span className="rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white">
                 + {englishSubject.name} (Compulsory)
               </span>
             )}
@@ -273,16 +269,16 @@ export function StartCbtView({
 
           <div className="p-4 sm:p-5">
             {subjectsLoading ? (
-              <div className="rounded-lg border border-[#E2E8F0] p-6 text-center text-sm text-[#475569] dark:border-slate-800">
+              <div className="rounded-xl border border-[#E2E8F0] p-6 text-center text-sm text-[#475569] dark:border-slate-800">
                 Loading subjects...
               </div>
             ) : electives.length === 0 ? (
-              <div className="rounded-lg border border-[#E2E8F0] p-6 text-center dark:border-slate-800">
+              <div className="rounded-xl border border-[#E2E8F0] p-6 text-center dark:border-slate-800">
                 <p className="text-sm text-[#475569]">No subjects loaded.</p>
                 <button
                   type="button"
                   onClick={loadSubjects}
-                  className="mt-3 rounded-lg bg-[#0B5E2E] px-4 py-2 text-xs font-semibold text-white"
+                  className="mt-3 rounded-lg bg-[#0A58ED] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0847C4]"
                 >
                   Try Again
                 </button>
@@ -296,14 +292,14 @@ export function StartCbtView({
                       key={sub.id}
                       type="button"
                       onClick={() => toggleElective(sub.id)}
-                      className={`flex min-h-[56px] items-center justify-between gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
+                      className={`flex min-h-[56px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
                         selected
-                          ? 'border-[#0B5E2E] bg-[#F0FDF4] text-[#111827] ring-1 ring-[#0B5E2E]/15 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-white'
-                          : 'border-[#E2E8F0] bg-white text-[#1E293B] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                          ? 'border-[#0A58ED] bg-[#EEF4FF] text-[#0F172A] ring-1 ring-[#0A58ED]/15 dark:border-blue-500 dark:bg-blue-950/60 dark:text-white'
+                          : 'border-[#DCE5F2] bg-white text-[#1E293B] hover:border-[#0A58ED]/40 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
                       }`}
                     >
                       <div className="min-w-0">
-                        <p className={`truncate text-sm sm:text-[15px] font-semibold ${selected ? 'text-[#0B5E2E] dark:text-emerald-300' : ''}`}>
+                        <p className={`truncate text-sm sm:text-[15px] font-semibold ${selected ? 'text-[#0B3578] dark:text-blue-300' : ''}`}>
                           {sub.name}
                         </p>
                         <p className="mt-0.5 text-xs sm:text-[13px] text-[#475569] dark:text-slate-400">
@@ -313,7 +309,7 @@ export function StartCbtView({
                       <span
                         className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${
                           selected
-                            ? 'bg-[#0B5E2E] text-white dark:bg-emerald-500'
+                            ? 'bg-[#0A58ED] text-white dark:bg-blue-500'
                             : 'border border-[#CBD5E1] bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-800'
                         }`}
                       >
@@ -327,19 +323,17 @@ export function StartCbtView({
           </div>
         </section>
 
-        <section className="h-fit overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs lg:sticky lg:top-20 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2.5 border-b border-[#D1FAE5] bg-[#F0FDF4] px-4 py-3.5 sm:px-5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-white text-[#0B5E2E] dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-400">
-              <ClipboardCheck className="h-4 w-4" strokeWidth={1.9} />
-            </span>
+        <section className="h-fit overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:sticky lg:top-20 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-2.5 bg-[#0B3578] px-4 py-3 text-white sm:px-5">
+            <ClipboardCheck className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
             <div className="min-w-0">
-              <h2 className="font-display text-base sm:text-[17px] font-bold text-[#0B5E2E] dark:text-white">
+              <h2 className="font-display text-[15px] font-bold">
                 Examination Summary
               </h2>
               {student && (
-                <p className="truncate text-xs text-[#475569] dark:text-slate-400">
+                <p className="truncate text-[11px] text-blue-100">
                   {student.fullName} ·{' '}
-                  <span className="font-mono font-semibold text-[#111827] tabular-nums dark:text-white">
+                  <span className="font-mono font-semibold text-white tabular-nums">
                     {student.registrationNumber}
                   </span>
                 </p>
@@ -348,20 +342,20 @@ export function StartCbtView({
           </div>
 
           <div className="space-y-4 p-4 sm:p-5">
-            <div className="rounded-lg border border-[#D1FAE5] bg-[#F0FDF4]/60 p-3.5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
-              <p className="text-xs font-semibold tracking-wide text-[#0B5E2E] uppercase dark:text-emerald-400">
+            <div className="rounded-xl border border-[#CFE0FA] bg-[#EEF4FF]/70 p-3.5 dark:border-blue-900/50 dark:bg-blue-950/20">
+              <p className="text-xs font-semibold tracking-wide text-[#0B3578] uppercase dark:text-blue-400">
                 Selected Subjects ({selectedSubjectsList.length}/4)
               </p>
               <div className="mt-2.5 space-y-1.5">
                 {selectedSubjectsList.map((sub, idx) => (
                   <div
                     key={sub.id}
-                    className="flex items-center justify-between gap-2 rounded-md border border-[#E2E8F0] bg-white px-3 py-1.5 text-[13px] dark:border-slate-800 dark:bg-slate-900"
+                    className="flex items-center justify-between gap-2 rounded-lg border border-[#DCE5F2] bg-white px-3 py-1.5 text-[13px] dark:border-slate-800 dark:bg-slate-900"
                   >
-                    <span className="font-semibold text-[#111827] dark:text-white">
+                    <span className="font-semibold text-[#0F172A] dark:text-white">
                       {idx + 1}. {sub.name}
                     </span>
-                    <span className="shrink-0 font-mono text-xs font-bold text-[#0B5E2E] dark:text-emerald-400">
+                    <span className="shrink-0 font-mono text-xs font-bold text-[#0A58ED] dark:text-blue-400">
                       {idx === 0 ? 'COMP' : sub.code}
                     </span>
                   </div>
@@ -370,17 +364,17 @@ export function StartCbtView({
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">
                 Test Mode
               </label>
-              <div className="grid grid-cols-2 gap-1.5 rounded-lg border border-[#CBD5E1] bg-[#F1F5F9] p-1 dark:border-slate-700 dark:bg-slate-800">
+              <div className="grid grid-cols-2 gap-1.5 rounded-xl border border-[#DCE5F2] bg-[#F1F5F9] p-1 dark:border-slate-700 dark:bg-slate-800">
                 <button
                   type="button"
                   onClick={() => setExamMode('timed')}
-                  className={`min-h-[40px] rounded-md text-[13px] font-semibold transition-colors ${
+                  className={`min-h-[40px] rounded-lg text-[13px] font-semibold transition-colors ${
                     examMode === 'timed'
-                      ? 'bg-[#0B5E2E] text-white shadow-xs'
-                      : 'text-[#475569] hover:text-[#111827] dark:text-slate-300'
+                      ? 'bg-[#0A58ED] text-white shadow-xs'
+                      : 'text-[#475569] hover:text-[#0F172A] dark:text-slate-300'
                   }`}
                 >
                   Timed Test
@@ -388,10 +382,10 @@ export function StartCbtView({
                 <button
                   type="button"
                   onClick={() => setExamMode('revision')}
-                  className={`min-h-[40px] rounded-md text-[13px] font-semibold transition-colors ${
+                  className={`min-h-[40px] rounded-lg text-[13px] font-semibold transition-colors ${
                     examMode === 'revision'
-                      ? 'bg-[#0B5E2E] text-white shadow-xs'
-                      : 'text-[#475569] hover:text-[#111827] dark:text-slate-300'
+                      ? 'bg-[#0A58ED] text-white shadow-xs'
+                      : 'text-[#475569] hover:text-[#0F172A] dark:text-slate-300'
                   }`}
                 >
                   Study Mode (Untimed)
@@ -401,13 +395,13 @@ export function StartCbtView({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">
+                <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">
                   Total Questions
                 </label>
                 <select
                   value={questionCount}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-medium focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                  className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-medium focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                 >
                   <option value={20}>20 Questions</option>
                   <option value={40}>40 Questions</option>
@@ -417,14 +411,14 @@ export function StartCbtView({
                 </select>
               </div>
               <div>
-                <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">
+                <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">
                   Duration
                 </label>
                 <select
                   disabled={examMode === 'revision'}
                   value={durationMinutes}
                   onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                  className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-medium focus:border-[#0B5E2E] focus:outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800"
+                  className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm font-medium focus:border-[#0A58ED] focus:outline-none disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800"
                 >
                   <option value={20}>20 Minutes</option>
                   <option value={45}>45 Minutes</option>
@@ -445,7 +439,7 @@ export function StartCbtView({
               type="button"
               disabled={launching || selectedElectiveIds.length !== 3}
               onClick={launchUtme}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-[#0B5E2E] text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#084722] disabled:opacity-50"
+              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0A58ED] text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#0847C4] disabled:opacity-50"
             >
               <Play className="h-4 w-4" strokeWidth={2.2} />
               <span>{launching ? 'Starting Examination...' : 'Start Examination'}</span>
@@ -537,11 +531,11 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
           <Sliders className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div>
-          <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-white">
+          <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-white">
             Practice Tests
           </h1>
           <p className="mt-1 text-sm sm:text-[15px] text-[#475569] dark:text-slate-400">
@@ -550,12 +544,10 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
         </div>
       </div>
 
-      <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-2.5 border-b border-[#D1FAE5] bg-[#F0FDF4] px-5 py-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-white text-[#0B5E2E] dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-400">
-            <Sliders className="h-4 w-4" strokeWidth={1.9} />
-          </span>
-          <h2 className="font-display text-base sm:text-[17px] font-bold text-[#0B5E2E] dark:text-white">
+      <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2.5 bg-[#0B3578] px-5 py-3 text-white">
+          <Sliders className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+          <h2 className="font-display text-[15px] font-bold">
             Set Up Single-Subject Practice
           </h2>
         </div>
@@ -563,14 +555,14 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
         <div className="p-5">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">Subject</label>
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">Subject</label>
               <select
                 value={subjectId}
                 onChange={(e) => {
                   setSubjectId(e.target.value);
                   setTopicId('');
                 }}
-                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
               >
                 {subjects.map((s) => (
                   <option key={s.id} value={s.id}>
@@ -581,11 +573,11 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">Topic</label>
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">Topic</label>
               <select
                 value={topicId}
                 onChange={(e) => setTopicId(e.target.value)}
-                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="">All Topics</option>
                 {(currentSubject?.topics || []).map((t) => (
@@ -595,11 +587,11 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">Mode</label>
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">Mode</label>
               <select
                 value={examMode}
                 onChange={(e) => setExamMode(e.target.value as 'timed' | 'revision')}
-                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="timed">Timed Test</option>
                 <option value="revision">Study Mode (Untimed)</option>
@@ -607,11 +599,11 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">Difficulty</label>
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">Difficulty</label>
               <select
                 value={difficulty}
                 onChange={(e) => setDifficulty(e.target.value as 'All' | 'Easy' | 'Medium' | 'Hard')}
-                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="All">All Levels</option>
                 <option value="Easy">Easy</option>
@@ -621,37 +613,37 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">Number of Questions</label>
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">Number of Questions</label>
               <input
                 type="number"
                 min={5}
                 max={60}
                 value={questionCount}
                 onChange={(e) => setQuestionCount(Number(e.target.value))}
-                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[13px] font-semibold text-[#374151] dark:text-slate-300">Time (Minutes)</label>
+              <label className="mb-1.5 block text-[13px] font-semibold text-[#334155] dark:text-slate-300">Time (Minutes)</label>
               <input
                 type="number"
                 min={5}
                 max={120}
                 value={durationMinutes}
                 onChange={(e) => setDurationMinutes(Number(e.target.value))}
-                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0B5E2E] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
               />
             </div>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
-            <label className="flex items-center gap-2.5 text-[13px] font-medium text-[#374151] dark:text-slate-300">
+            <label className="flex items-center gap-2.5 text-[13px] font-medium text-[#334155] dark:text-slate-300">
               <input
                 type="checkbox"
                 checked={randomize}
                 onChange={(e) => setRandomize(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#0B5E2E]"
+                className="h-4 w-4 rounded accent-[#0A58ED]"
               />
               Mix question order
             </label>
@@ -660,7 +652,7 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
               type="button"
               disabled={launching}
               onClick={startCustomPractice}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B5E2E] px-5 text-sm font-bold text-white shadow-xs hover:bg-[#084722] disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0A58ED] px-5 text-sm font-bold text-white shadow-xs hover:bg-[#0847C4] disabled:opacity-50"
             >
               <Play className="h-4 w-4" />
               <span>{launching ? 'Starting...' : 'Start Practice Test'}</span>
@@ -672,24 +664,24 @@ export function PracticeExamsView({ onSessionStarted }: { onSessionStarted: (ses
       </section>
 
       <div className="space-y-3">
-        <h2 className="font-display text-base sm:text-[17px] font-bold text-[#111827] dark:text-white">
+        <h2 className="font-display text-base sm:text-[17px] font-bold text-[#0F172A] dark:text-white">
           Ready-Made Practice Papers
         </h2>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {blueprints.map((bp) => (
-            <div key={bp.id} className="flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div key={bp.id} className="flex flex-col justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <div>
-                <span className="inline-block rounded-md border border-[#D1FAE5] bg-[#F0FDF4] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
+                <span className="inline-block rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0B3578] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300">
                   {bp.questionCount} Questions · {bp.durationMinutes} Mins
                 </span>
-                <h3 className="mt-2.5 font-display text-base sm:text-[17px] font-bold text-[#111827] dark:text-white">{bp.title}</h3>
+                <h3 className="mt-2.5 font-display text-base sm:text-[17px] font-bold text-[#0F172A] dark:text-white">{bp.title}</h3>
                 <p className="mt-1 text-[13px] leading-relaxed text-[#475569] dark:text-slate-400">{bp.description}</p>
               </div>
               <button
                 type="button"
                 disabled={launching}
                 onClick={() => launchBlueprint(bp)}
-                className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0B5E2E] px-4 text-[13px] font-bold text-white hover:bg-[#084722]"
+                className="mt-4 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0A58ED] px-4 text-[13px] font-bold text-white hover:bg-[#0847C4]"
               >
                 <Play className="h-4 w-4" />
                 <span>Start Examination</span>
@@ -750,11 +742,11 @@ export function MockExamsView({
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
           <Award className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div>
-          <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-white">
+          <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-white">
             Mock Examinations
           </h1>
           <p className="mt-1 text-sm sm:text-[15px] text-[#475569] dark:text-slate-400">
@@ -763,46 +755,46 @@ export function MockExamsView({
         </div>
       </div>
 
-      {error && <p className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-[13px] text-rose-800">{error}</p>}
+      {error && <p className="rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-[13px] text-rose-800">{error}</p>}
 
       {loading ? (
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
           Loading mock examinations...
         </div>
       ) : mocks.length === 0 ? (
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <p className="text-sm font-semibold text-[#334155] dark:text-slate-300">No mock examinations scheduled right now.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {mocks.map((m) => (
-            <div key={m.id} className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-3 dark:border-slate-800 dark:bg-slate-950">
+            <div key={m.id} className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center justify-between gap-2 bg-[#0B3578] px-5 py-3 text-white">
                 <span
                   className={`rounded-md px-2.5 py-0.5 text-xs font-bold ${
                     m.windowStatus === 'active'
-                      ? 'border border-[#BBF7D0] bg-[#F0FDF4] text-[#0B5E2E]'
+                      ? 'bg-[#0A58ED] text-white'
                       : m.windowStatus === 'upcoming'
-                      ? 'border border-amber-200 bg-amber-50 text-amber-800'
-                      : 'border border-slate-200 bg-slate-100 text-slate-600'
+                      ? 'bg-amber-400/90 text-slate-950'
+                      : 'bg-white/15 text-blue-100'
                   }`}
                 >
                   {m.windowStatus === 'active' ? 'Open Now' : m.windowStatus === 'upcoming' ? 'Upcoming' : 'Closed'}
                 </span>
-                <span className="font-mono text-xs font-semibold text-[#475569] tabular-nums dark:text-slate-400">
+                <span className="font-mono text-xs font-semibold text-blue-100 tabular-nums">
                   {m.durationMinutes} mins · {m.questionCount} Qs
                 </span>
               </div>
 
               <div className="p-5">
-                <h2 className="font-display text-base sm:text-lg font-bold text-[#111827] dark:text-white">{m.title}</h2>
+                <h2 className="font-display text-base sm:text-lg font-bold text-[#0F172A] dark:text-white">{m.title}</h2>
                 <p className="mt-1.5 text-[13px] sm:text-sm leading-relaxed text-[#475569] dark:text-slate-400">{m.description}</p>
 
                 <p className="mt-3 text-xs sm:text-[13px] text-[#475569] tabular-nums dark:text-slate-400">
                   Opens: {new Date(m.startAt).toLocaleDateString()} · Closes: {new Date(m.endAt).toLocaleDateString()}
                 </p>
 
-                <p className="mt-1.5 text-xs sm:text-[13px] font-semibold text-[#0B5E2E] dark:text-emerald-400">
+                <p className="mt-1.5 text-xs sm:text-[13px] font-semibold text-[#0A58ED] dark:text-blue-400">
                   Subjects: {m.subjects.map((s) => s.name).join(', ')}
                 </p>
 
@@ -811,7 +803,7 @@ export function MockExamsView({
                     <button
                       type="button"
                       onClick={() => onViewResult(m.sessionId!)}
-                      className="min-h-[42px] rounded-lg border border-[#0B5E2E] px-4 text-[13px] font-semibold text-[#0B5E2E] hover:bg-[#F0FDF4] dark:text-emerald-400"
+                      className="min-h-[42px] rounded-lg border border-[#0A58ED] px-4 text-[13px] font-semibold text-[#0A58ED] hover:bg-[#EEF4FF] dark:text-blue-400"
                     >
                       View Result
                     </button>
@@ -819,7 +811,7 @@ export function MockExamsView({
                     <button
                       type="button"
                       onClick={() => startMock(m.id)}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0B5E2E] px-4 text-[13px] font-bold text-white hover:bg-[#084722]"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A58ED] px-4 text-[13px] font-bold text-white hover:bg-[#0847C4]"
                     >
                       <Play className="h-4 w-4" />
                       <span>{m.sessionStatus === 'in_progress' ? 'Continue Mock' : 'Start Examination'}</span>
@@ -828,7 +820,7 @@ export function MockExamsView({
                     <button
                       type="button"
                       onClick={() => registerMock(m.id)}
-                      className="min-h-[42px] rounded-lg bg-[#0B5E2E] px-4 text-[13px] font-bold text-white hover:bg-[#084722]"
+                      className="min-h-[42px] rounded-lg bg-[#0A58ED] px-4 text-[13px] font-bold text-white hover:bg-[#0847C4]"
                     >
                       Register for Mock
                     </button>
@@ -901,11 +893,11 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
             <FileQuestion className="h-5 w-5" strokeWidth={1.9} />
           </span>
           <div>
-            <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-white">
+            <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-white">
               Past Questions
             </h1>
             <p className="mt-1 text-sm sm:text-[15px] text-[#475569] dark:text-slate-400">
@@ -916,18 +908,18 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
         <button
           type="button"
           onClick={startFilteredCbt}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0B5E2E] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#084722]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#0A58ED] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#0847C4]"
         >
           <Play className="h-4 w-4" />
           <span>Practise as Timed Test</span>
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-lg border border-[#CBD5E1] bg-white p-4 shadow-xs sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900">
+      <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#DCE5F2] bg-white p-4 shadow-xs sm:grid-cols-3 dark:border-slate-800 dark:bg-slate-900">
         <select
           value={subjectId}
           onChange={(e) => setSubjectId(e.target.value)}
-          className="h-11 rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+          className="h-11 rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
         >
           <option value="">All Subjects</option>
           {subjects.map((s) => (
@@ -938,7 +930,7 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
         <select
           value={source}
           onChange={(e) => setSource(e.target.value)}
-          className="h-11 rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+          className="h-11 rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
         >
           <option value="All">All Question Types</option>
           <option value="sample_practice">Practice Questions</option>
@@ -948,7 +940,7 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
         <select
           value={difficulty}
           onChange={(e) => setDifficulty(e.target.value)}
-          className="h-11 rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+          className="h-11 rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
         >
           <option value="All">All Levels</option>
           <option value="Easy">Easy</option>
@@ -958,11 +950,11 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
       </div>
 
       {loading ? (
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
           Loading questions...
         </div>
       ) : questions.length === 0 ? (
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
           <FileQuestion className="mx-auto mb-2 h-8 w-8 text-slate-400" />
           No questions found for these filters.
         </div>
@@ -971,9 +963,9 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
           {questions.map((q, idx) => {
             const revealed = Boolean(revealedIds[q.id]);
             return (
-              <div key={q.id} className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <div key={q.id} className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 sm:px-5 dark:border-slate-800 dark:bg-slate-950">
-                  <span className="text-xs sm:text-[13px] font-semibold text-[#0B5E2E] dark:text-emerald-400">
+                  <span className="text-xs sm:text-[13px] font-semibold text-[#0B3578] dark:text-blue-400">
                     Question {idx + 1} · {q.subjectName} · {q.topicName} ·{' '}
                     {q.questionSource === 'verified_past_question'
                       ? `Past Question${q.examYear ? ` (${q.examYear})` : ''}`
@@ -982,7 +974,7 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
                   <button
                     type="button"
                     onClick={() => setRevealedIds((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#334155] hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#DCE5F2] bg-white px-3 text-xs font-semibold text-[#334155] hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                   >
                     {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                     <span>{revealed ? 'Hide Answer' : 'Show Answer'}</span>
@@ -990,7 +982,7 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
                 </div>
 
                 <div className="p-4 sm:p-5">
-                  <p className="text-sm sm:text-[15px] leading-relaxed font-medium text-[#111827] dark:text-slate-100">
+                  <p className="text-sm sm:text-[15px] leading-relaxed font-medium text-[#0F172A] dark:text-slate-100">
                     {q.questionText}
                   </p>
                   <div className="mt-3.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -999,7 +991,7 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
                         key={opt.label}
                         className={`rounded-lg border px-3.5 py-2.5 text-[13px] ${
                           revealed && opt.isCorrect
-                            ? 'border-[#0B5E2E] bg-[#F0FDF4] font-semibold text-[#14532D] dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
+                            ? 'border-[#15803D] bg-[#ECFDF5] font-semibold text-[#14532D] dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-200'
                             : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#1E293B] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300'
                         }`}
                       >
@@ -1008,8 +1000,8 @@ export function PastQuestionsView({ onSessionStarted }: { onSessionStarted: (ses
                     ))}
                   </div>
                   {revealed && q.explanation && (
-                    <p className="mt-3.5 rounded-lg border border-[#D1FAE5] bg-[#F0FDF4] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#1E293B] dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-slate-300">
-                      <span className="font-bold text-[#0B5E2E] dark:text-emerald-400">Explanation:</span> {q.explanation}
+                    <p className="mt-3.5 rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#1E293B] dark:border-blue-900 dark:bg-blue-950/40 dark:text-slate-300">
+                      <span className="font-bold text-[#0B3578] dark:text-blue-300">Explanation:</span> {q.explanation}
                     </p>
                   )}
                 </div>
@@ -1063,11 +1055,11 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-3">
-          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
+          <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
             <BookOpen className="h-5 w-5" strokeWidth={1.9} />
           </span>
           <div>
-            <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#111827] dark:text-white">
+            <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-white">
               JAMB Subjects ({subjects.length})
             </h1>
             <p className="mt-1 text-sm sm:text-[15px] text-[#475569] dark:text-slate-400">
@@ -1080,7 +1072,7 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search subjects..."
-          className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm shadow-xs focus:border-[#0B5E2E] focus:outline-none sm:w-64 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+          className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 text-sm shadow-xs focus:border-[#0A58ED] focus:outline-none sm:w-64 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
         />
       </div>
 
@@ -1092,8 +1084,8 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
             onClick={() => setCategoryFilter(cat)}
             className={`min-h-[40px] rounded-lg border px-3.5 text-[13px] font-semibold whitespace-nowrap transition-colors ${
               categoryFilter === cat
-                ? 'border-[#0B5E2E] bg-[#0B5E2E] text-white'
-                : 'border-[#CBD5E1] bg-white text-[#334155] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                ? 'border-[#0A58ED] bg-[#0A58ED] text-white'
+                : 'border-[#DCE5F2] bg-white text-[#334155] hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
             }`}
           >
             {cat}
@@ -1102,16 +1094,16 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
       </div>
 
       {loading ? (
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
           Loading subjects...
         </div>
       ) : loadError ? (
-        <div className="rounded-lg border border-[#CBD5E1] bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <p className="text-sm text-rose-700">{loadError}</p>
           <button
             type="button"
             onClick={loadSubjects}
-            className="mt-3 rounded-lg bg-[#0B5E2E] px-4 py-2 text-xs font-semibold text-white"
+            className="mt-3 rounded-lg bg-[#0A58ED] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0847C4]"
           >
             Try Again
           </button>
@@ -1119,12 +1111,12 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredSubjects.map((sub) => (
-            <div key={sub.id} className="flex flex-col justify-between rounded-lg border border-[#CBD5E1] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div key={sub.id} className="flex flex-col justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
               <div>
-                <p className="font-mono text-xs font-semibold text-[#0B5E2E] dark:text-emerald-400">
+                <p className="font-mono text-xs font-semibold text-[#0A58ED] dark:text-blue-400">
                   {sub.code} · {sub.isCompulsory ? 'Compulsory' : sub.category} · {sub.questionCount || 0} Qs
                 </p>
-                <h2 className="mt-1.5 font-display text-base sm:text-[17px] font-bold text-[#111827] dark:text-white">{sub.name}</h2>
+                <h2 className="mt-1.5 font-display text-base sm:text-[17px] font-bold text-[#0F172A] dark:text-white">{sub.name}</h2>
                 <p className="mt-1 text-[13px] leading-relaxed text-[#475569] dark:text-slate-400">{sub.description}</p>
                 {sub.topics && sub.topics.length > 0 && (
                   <p className="mt-3 text-xs text-[#64748B] dark:text-slate-400">
@@ -1135,7 +1127,7 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
               <button
                 type="button"
                 onClick={() => onLaunchSubject(sub.id)}
-                className="mt-4 min-h-[42px] rounded-lg border border-[#0B5E2E]/50 bg-[#F0FDF4] px-3.5 text-[13px] font-bold text-[#0B5E2E] transition-colors hover:bg-[#0B5E2E] hover:text-white dark:border-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+                className="mt-4 min-h-[42px] rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3.5 text-[13px] font-bold text-[#0B3578] transition-colors hover:bg-[#0A58ED] hover:text-white dark:border-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
               >
                 Practise {sub.name}
               </button>
@@ -1144,21 +1136,19 @@ export function SubjectsView({ onLaunchSubject }: { onLaunchSubject: (subjectId:
         </div>
       )}
 
-      <section className="overflow-hidden rounded-lg border border-[#CBD5E1] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex items-center gap-2.5 border-b border-[#D1FAE5] bg-[#F0FDF4] px-5 py-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#BBF7D0] bg-white text-[#0B5E2E] dark:border-emerald-800 dark:bg-slate-900 dark:text-emerald-400">
-            <Layers className="h-4 w-4" strokeWidth={1.9} />
-          </span>
-          <h2 className="font-display text-base sm:text-[17px] font-bold text-[#0B5E2E] dark:text-white">
+      <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2.5 bg-[#0B3578] px-5 py-3 text-white">
+          <Layers className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+          <h2 className="font-display text-[15px] font-bold">
             Common Course Combinations
           </h2>
         </div>
         <div className="grid grid-cols-1 gap-3.5 p-5 md:grid-cols-2">
           {combinations.map((c) => (
-            <div key={c.id} className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 dark:border-slate-800 dark:bg-slate-950">
-              <p className="text-xs font-semibold text-[#0B5E2E] dark:text-emerald-400">{c.faculty}</p>
-              <h3 className="mt-1 text-[15px] font-bold text-[#111827] dark:text-white">{c.name}</h3>
-              <p className="mt-1 font-mono text-xs font-bold text-[#0B5E2E] dark:text-emerald-400">{c.subjectCodes.join(' · ')}</p>
+            <div key={c.id} className="rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-4 dark:border-slate-800 dark:bg-slate-950">
+              <p className="text-xs font-semibold text-[#0A58ED] dark:text-blue-400">{c.faculty}</p>
+              <h3 className="mt-1 text-[15px] font-bold text-[#0F172A] dark:text-white">{c.name}</h3>
+              <p className="mt-1 font-mono text-xs font-bold text-[#0B3578] dark:text-blue-300">{c.subjectCodes.join(' · ')}</p>
               <p className="mt-1.5 text-[13px] text-[#475569] dark:text-slate-400">{c.description}</p>
             </div>
           ))}

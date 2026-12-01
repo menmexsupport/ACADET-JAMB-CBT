@@ -123,8 +123,13 @@ export async function executeRawSql(sqlText: string): Promise<void> {
 
 export async function ensureDatabaseReady(): Promise<void> {
   if (process.env.RENDER === 'true' && !isRenderPostgresConfigured()) {
-    throw new Error(
-      'DATABASE_URL environment variable is required when running on Render. Connect a Render PostgreSQL database and set DATABASE_URL.'
+    if (process.env.REQUIRE_DATABASE_URL === 'true') {
+      throw new Error(
+        'DATABASE_URL environment variable is required when REQUIRE_DATABASE_URL=true. Connect a Render PostgreSQL database and set DATABASE_URL.'
+      );
+    }
+    console.warn(
+      '[db] WARNING: DATABASE_URL is not set on Render. Falling back to local embedded PostgreSQL (ephemeral across redeploys). Attach a Render PostgreSQL database for persistent storage.'
     );
   }
 
@@ -141,12 +146,17 @@ export async function ensureDatabaseReady(): Promise<void> {
         return;
       } catch (err) {
         lastError = err;
-        const msg = err instanceof Error ? err.message : String(err);
+        const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
         const isSslMismatch =
-          msg.includes('does not support SSL') ||
-          msg.includes('SSL/TLS required') ||
+          msg.includes('does not support ssl') ||
+          msg.includes('ssl/tls required') ||
+          msg.includes('ssl connection is required') ||
           msg.includes('no pg_hba.conf entry') ||
-          msg.includes('self-signed');
+          msg.includes('no encryption') ||
+          msg.includes('self-signed') ||
+          msg.includes('self signed') ||
+          msg.includes('tlsv1') ||
+          msg.includes('econnreset');
         if (isSslMismatch) {
           const nextSsl = !Boolean(global._acadetPgSslActive);
           console.warn(`[db] Retrying PostgreSQL connection with ssl=${nextSsl} after TLS mismatch: ${msg}`);

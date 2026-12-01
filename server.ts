@@ -75,8 +75,12 @@ async function bootstrap() {
 
   const distDir = path.resolve(process.cwd(), 'dist');
   const indexHtml = path.join(distDir, 'index.html');
+  const isRunningBundled =
+    process.argv[1]?.endsWith('server.cjs') ||
+    (typeof __filename !== 'undefined' && __filename.endsWith('.cjs'));
   const isProd =
     process.env.NODE_ENV === 'production' ||
+    isRunningBundled ||
     (process.env.RENDER === 'true' && fs.existsSync(indexHtml));
 
   if (isProd && (!process.env.JWT_SECRET || process.env.JWT_SECRET.trim().length < 16)) {
