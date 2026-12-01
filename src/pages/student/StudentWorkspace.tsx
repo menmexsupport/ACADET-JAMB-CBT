@@ -414,9 +414,9 @@ export default function StudentWorkspace({
   const featuredMock = dashboard?.upcomingMocks?.[0] || null;
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#F1F5F9] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100">
-      {/* Deep Royal Navy Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#07275B] bg-[#0B3578] text-white shadow-xs">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F3F6F4] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100">
+      {/* Deep Institutional Green Top Navigation Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#073B1C] bg-[#0B5E2E] text-white shadow-xs">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-16">
           <div className="flex min-w-0 items-center gap-3">
             {tab !== 'dashboard' ? (
@@ -445,9 +445,9 @@ export default function StudentWorkspace({
             >
               <div className="leading-tight">
                 <span className="block font-display text-[17px] font-bold tracking-tight text-white whitespace-nowrap">
-                  Acadet CBT
+                  ACADET PRE JAMB CBT
                 </span>
-                <span className="block text-[11px] italic text-blue-200 whitespace-nowrap">
+                <span className="block text-[11px] italic text-emerald-200 whitespace-nowrap">
                   ...Learn, Practice, Excel
                 </span>
               </div>
@@ -459,7 +459,7 @@ export default function StudentWorkspace({
               <p className="truncate font-display text-[14px] font-semibold text-white sm:text-[15px]">
                 {tab === 'dashboard' ? 'JAMB UTME Practice Portal' : navItems.find((n) => n.id === tab)?.label}
               </p>
-              <p className="hidden truncate text-xs text-blue-200 sm:block">
+              <p className="hidden truncate text-xs text-emerald-200 sm:block">
                 Subjects: {selectedFourSubjects.map((s) => s.code).join(' · ')}
               </p>
             </div>
@@ -492,7 +492,7 @@ export default function StudentWorkspace({
               </span>
               <div className="hidden leading-tight sm:block">
                 <p className="text-xs font-semibold text-white whitespace-nowrap">Hello, {firstName}</p>
-                <p className="text-[11px] italic text-blue-200 whitespace-nowrap">Good luck!</p>
+                <p className="text-[11px] italic text-emerald-200 whitespace-nowrap">Good luck!</p>
               </div>
             </button>
 
@@ -500,7 +500,7 @@ export default function StudentWorkspace({
               type="button"
               onClick={onLogout}
               aria-label="Logout"
-              className="hidden h-10 items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3 text-xs font-semibold text-blue-100 transition-colors hover:bg-white/15 hover:text-white lg:inline-flex"
+              className="hidden h-10 items-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-3 text-xs font-semibold text-emerald-100 transition-colors hover:bg-white/15 hover:text-white lg:inline-flex"
             >
               <LogOut className="h-4 w-4" strokeWidth={1.9} />
               <span>Logout</span>
@@ -511,7 +511,7 @@ export default function StudentWorkspace({
         {/* Desktop Sub-Navigation Bar */}
         <nav
           aria-label="Portal sections"
-          className="hidden border-t border-[#DCE5F2] bg-white text-[#475569] lg:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
+          className="hidden border-t border-[#DCE5DF] bg-white text-[#475569] lg:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"
         >
           <div className="mx-auto flex max-w-6xl items-center gap-1 overflow-x-auto px-6">
             {navItems
@@ -526,8 +526,8 @@ export default function StudentWorkspace({
                     onClick={() => selectTab(item.id)}
                     className={`inline-flex h-11 shrink-0 items-center gap-1.5 border-b-2 px-3 text-[13px] whitespace-nowrap transition-colors ${
                       active
-                        ? 'border-[#0A58ED] font-bold text-[#0A58ED] dark:border-blue-400 dark:text-blue-400'
-                        : 'border-transparent font-medium text-[#475569] hover:text-[#0B3578] dark:text-slate-400 dark:hover:text-white'
+                        ? 'border-[#15803D] font-bold text-[#15803D] dark:border-emerald-400 dark:text-emerald-400'
+                        : 'border-transparent font-medium text-[#475569] hover:text-[#0B5E2E] dark:text-slate-400 dark:hover:text-white'
                     }`}
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={active ? 2.2 : 1.8} />
@@ -553,16 +553,16 @@ export default function StudentWorkspace({
             className="w-full rounded-t-2xl border-t border-[#CBD5E1] bg-white pb-[env(safe-area-inset-bottom)] shadow-lg dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="p-3.5 pb-2">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] p-3.5 dark:border-blue-900/70 dark:bg-blue-950/40">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] p-3.5 dark:border-emerald-900/70 dark:bg-emerald-950/40">
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B3578] font-display text-sm font-bold text-white">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0B5E2E] font-display text-sm font-bold text-white">
                     {user.fullName.charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0">
                     <p className="truncate font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
                       {user.fullName}
                     </p>
-                    <p className="mt-0.5 font-mono text-xs font-semibold text-[#0A58ED] tabular-nums dark:text-blue-400">
+                    <p className="mt-0.5 font-mono text-xs font-semibold text-[#15803D] tabular-nums dark:text-emerald-400">
                       {user.registrationNumber}
                     </p>
                   </div>
@@ -571,7 +571,7 @@ export default function StudentWorkspace({
                   type="button"
                   onClick={() => setMobileNavOpen(false)}
                   aria-label="Close menu"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#CFE0FA] bg-white text-[#334155] hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#C5E5D1] bg-white text-[#334155] hover:bg-emerald-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -593,15 +593,15 @@ export default function StudentWorkspace({
                       onClick={() => selectTab(item.id)}
                       className={`flex min-h-[56px] items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-[13px] transition-colors ${
                         active
-                          ? 'border-[#0A58ED] bg-[#EEF4FF] font-bold text-[#0A58ED] dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-300'
+                          ? 'border-[#15803D] bg-[#ECFDF5] font-bold text-[#15803D] dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300'
                           : 'border-[#E2E8F0] bg-white font-semibold text-[#1E293B] hover:border-[#CBD5E1] hover:bg-[#F8FAFC] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
                       }`}
                     >
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           active
-                            ? 'bg-[#0A58ED] text-white'
-                            : 'border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900/60 dark:bg-blue-950/60 dark:text-blue-400'
+                            ? 'bg-[#15803D] text-white'
+                            : 'border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-emerald-900/60 dark:bg-emerald-950/60 dark:text-emerald-400'
                         }`}
                       >
                         <Icon className="h-4 w-4" strokeWidth={1.9} />
@@ -640,14 +640,14 @@ export default function StudentWorkspace({
         <div className="mx-auto w-full max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
           {tab === 'dashboard' && (
             <div className="space-y-5">
-              {/* Soft Sky-Blue Welcome Hero Banner */}
-              <section className="overflow-hidden rounded-xl border border-[#CFE0FA] bg-gradient-to-r from-[#EBF2FF] via-[#F4F8FF] to-[#E5EEFE] px-5 py-5 shadow-xs sm:px-7 sm:py-6 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
+              {/* Soft Institutional Green Welcome Hero Banner */}
+              <section className="overflow-hidden rounded-xl border border-[#C5E5D1] bg-gradient-to-r from-[#EAF7EF] via-[#F3FBF6] to-[#E2F4E9] px-5 py-5 shadow-xs sm:px-7 sm:py-6 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
                 <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2.5">
                       <BrandEmblem sizeClass="h-8 w-8" />
                       <h1 className="font-display text-[22px] leading-snug font-bold tracking-tight text-[#0F172A] sm:text-[26px] dark:text-white">
-                        Welcome to Acadet CBT, {firstName}
+                        Welcome to ACADET PRE JAMB CBT, {firstName}
                       </h1>
                     </div>
                     <p className="mt-1.5 text-sm sm:text-[15px] text-[#334155] dark:text-slate-300">
@@ -656,14 +656,14 @@ export default function StudentWorkspace({
                     <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
                       <div className="inline-flex items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs sm:text-[13px] shadow-2xs dark:border-slate-700 dark:bg-slate-900">
                         <span className="font-medium text-[#475569] dark:text-slate-400">Student Reg Code:</span>
-                        <span className="font-mono font-bold text-[#0B3578] tabular-nums dark:text-blue-400">
+                        <span className="font-mono font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                           {user.registrationNumber}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => setShowSampleCbt(true)}
-                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#CFE0FA] bg-white px-3 text-xs font-semibold text-[#0A58ED] transition-colors hover:bg-[#EEF4FF] dark:border-slate-700 dark:bg-slate-900 dark:text-blue-400"
+                        className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border border-[#C5E5D1] bg-white px-3 text-xs font-semibold text-[#15803D] transition-colors hover:bg-[#ECFDF5] dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-400"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>Preview CBT Screen</span>
@@ -678,15 +678,15 @@ export default function StudentWorkspace({
               </section>
 
               {/* Featured Exam / Active Session / Mock Strip */}
-              <section className="rounded-xl border border-[#DCE5F2] bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+              <section className="rounded-xl border border-[#DCE5DF] bg-white p-4 shadow-xs sm:p-5 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div className="flex min-w-0 items-start gap-3.5">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B3578] text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B5E2E] text-white">
                       <Trophy className="h-5 w-5" strokeWidth={1.9} />
                     </span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                        <span className="tracking-wide text-[#0A58ED] uppercase dark:text-blue-400">
+                        <span className="tracking-wide text-[#15803D] uppercase dark:text-emerald-400">
                           {dashboard?.activeSession
                             ? 'Paused CBT Session'
                             : featuredMock
@@ -731,7 +731,7 @@ export default function StudentWorkspace({
                           selectTab('start-cbt');
                         }
                       }}
-                      className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A58ED] px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-colors hover:bg-[#0847C4]"
+                      className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#15803D] px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-colors hover:bg-[#166534]"
                     >
                       <Play className="h-4 w-4 shrink-0" strokeWidth={2.1} />
                       <span>
@@ -747,7 +747,7 @@ export default function StudentWorkspace({
                       onClick={() => selectTab('leaderboard')}
                       className="inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 text-xs sm:text-[13px] font-semibold text-[#0F172A] transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700"
                     >
-                      <BarChart3 className="h-4 w-4 text-[#0B3578] dark:text-blue-400" strokeWidth={2} />
+                      <BarChart3 className="h-4 w-4 text-[#0B5E2E] dark:text-emerald-400" strokeWidth={2} />
                       <span>Leaderboard</span>
                     </button>
                   </div>
@@ -759,16 +759,16 @@ export default function StudentWorkspace({
                 <button
                   type="button"
                   onClick={() => selectTab('start-cbt')}
-                  className="group flex flex-col items-center justify-between rounded-xl bg-[#0A58ED] p-5 text-center text-white shadow-xs transition-colors hover:bg-[#0847C4]"
+                  className="group flex flex-col items-center justify-between rounded-xl bg-[#15803D] p-5 text-center text-white shadow-xs transition-colors hover:bg-[#166534]"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white">
                     <Play className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <div className="mt-3.5">
                     <h2 className="font-display text-base font-bold text-white">Start Exam</h2>
-                    <p className="mt-1 text-xs sm:text-[13px] text-blue-100">Begin a 4-subject UTME CBT test</p>
+                    <p className="mt-1 text-xs sm:text-[13px] text-emerald-100">Begin a 4-subject UTME CBT test</p>
                   </div>
-                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0A58ED] transition-transform group-hover:translate-x-0.5">
+                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#15803D] transition-transform group-hover:translate-x-0.5">
                     <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                   </span>
                 </button>
@@ -776,16 +776,16 @@ export default function StudentWorkspace({
                 <button
                   type="button"
                   onClick={() => selectTab('results')}
-                  className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#0A58ED]/50 hover:bg-[#F8FAFF] dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+                  className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#15803D]/50 hover:bg-[#F3FBF6] dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0A58ED] dark:bg-blue-950/60 dark:text-blue-400">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D] dark:bg-emerald-950/60 dark:text-emerald-400">
                     <BarChart3 className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <div className="mt-3.5">
                     <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">Course Results</h2>
                     <p className="mt-1 text-xs sm:text-[13px] text-[#475569] dark:text-slate-400">Check your performance</p>
                   </div>
-                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B3578] text-white transition-transform group-hover:translate-x-0.5 dark:bg-blue-600">
+                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B5E2E] text-white transition-transform group-hover:translate-x-0.5 dark:bg-emerald-600">
                     <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                   </span>
                 </button>
@@ -793,16 +793,16 @@ export default function StudentWorkspace({
                 <button
                   type="button"
                   onClick={() => selectTab('materials')}
-                  className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#0A58ED]/50 hover:bg-[#F8FAFF] dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+                  className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#15803D]/50 hover:bg-[#F3FBF6] dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0A58ED] dark:bg-blue-950/60 dark:text-blue-400">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D] dark:bg-emerald-950/60 dark:text-emerald-400">
                     <BookOpen className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <div className="mt-3.5">
                     <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">Study Materials</h2>
                     <p className="mt-1 text-xs sm:text-[13px] text-[#475569] dark:text-slate-400">Access subject tutorials &amp; notes</p>
                   </div>
-                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B3578] text-white transition-transform group-hover:translate-x-0.5 dark:bg-blue-600">
+                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B5E2E] text-white transition-transform group-hover:translate-x-0.5 dark:bg-emerald-600">
                     <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                   </span>
                 </button>
@@ -810,34 +810,34 @@ export default function StudentWorkspace({
                 <button
                   type="button"
                   onClick={() => selectTab('settings')}
-                  className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#0A58ED]/50 hover:bg-[#F8FAFF] dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
+                  className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#15803D]/50 hover:bg-[#F3FBF6] dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800"
                 >
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0A58ED] dark:bg-blue-950/60 dark:text-blue-400">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D] dark:bg-emerald-950/60 dark:text-emerald-400">
                     <SettingsIcon className="h-5 w-5" strokeWidth={2} />
                   </span>
                   <div className="mt-3.5">
                     <h2 className="font-display text-base font-bold text-[#0F172A] dark:text-white">Settings</h2>
                     <p className="mt-1 text-xs sm:text-[13px] text-[#475569] dark:text-slate-400">Adjust your preferences</p>
                   </div>
-                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B3578] text-white transition-transform group-hover:translate-x-0.5 dark:bg-blue-600">
+                  <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B5E2E] text-white transition-transform group-hover:translate-x-0.5 dark:bg-emerald-600">
                     <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                   </span>
                 </button>
               </section>
 
-              {/* 2-Column Deep Navy Header Cards: Important Notice & Your Activity */}
+              {/* 2-Column Deep Institutional Green Header Cards: Important Notice & Your Activity */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
                 {/* Important Notice Card */}
-                <section className="flex flex-col overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex items-center justify-between bg-[#0B3578] px-5 py-3 text-white">
+                <section className="flex flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex items-center justify-between bg-[#0B5E2E] px-5 py-3 text-white">
                     <div className="flex items-center gap-2.5">
-                      <Megaphone className="h-4 w-4 text-blue-200" strokeWidth={2} />
+                      <Megaphone className="h-4 w-4 text-emerald-200" strokeWidth={2} />
                       <h2 className="font-display text-[15px] font-bold">Important Notice</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => selectTab('notifications')}
-                      className="text-xs font-semibold text-blue-200 hover:text-white hover:underline"
+                      className="text-xs font-semibold text-emerald-200 hover:text-white hover:underline"
                     >
                       Messages
                     </button>
@@ -856,7 +856,7 @@ export default function StudentWorkspace({
                       <button
                         type="button"
                         onClick={() => selectTab('practice')}
-                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3 text-xs font-semibold text-[#0B3578] hover:bg-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] px-3 text-xs font-semibold text-[#0B5E2E] hover:bg-emerald-100 dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400"
                       >
                         <Sliders className="h-3.5 w-3.5" />
                         <span>Practice by Subject</span>
@@ -866,7 +866,7 @@ export default function StudentWorkspace({
                         onClick={() => selectTab('past-questions')}
                         className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#334155] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       >
-                        <FileQuestion className="h-3.5 w-3.5 text-[#0A58ED]" />
+                        <FileQuestion className="h-3.5 w-3.5 text-[#15803D]" />
                         <span>Past Questions</span>
                       </button>
                       <button
@@ -875,27 +875,27 @@ export default function StudentWorkspace({
                         onClick={handleStartRandomPractice}
                         className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#334155] hover:bg-slate-50 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       >
-                        <Shuffle className="h-3.5 w-3.5 text-[#0A58ED]" />
+                        <Shuffle className="h-3.5 w-3.5 text-[#15803D]" />
                         <span>{randomLaunching ? 'Starting...' : 'Random Practice'}</span>
                       </button>
                     </div>
                     {quickLaunchMsg && (
-                      <p className="mt-2.5 text-xs font-medium text-[#0B3578] dark:text-blue-400">{quickLaunchMsg}</p>
+                      <p className="mt-2.5 text-xs font-medium text-[#0B5E2E] dark:text-emerald-400">{quickLaunchMsg}</p>
                     )}
                   </div>
                 </section>
 
                 {/* Your Activity Card */}
-                <section className="flex flex-col overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
-                  <div className="flex items-center justify-between bg-[#0B3578] px-5 py-3 text-white">
+                <section className="flex flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex items-center justify-between bg-[#0B5E2E] px-5 py-3 text-white">
                     <div className="flex items-center gap-2.5">
-                      <BarChart3 className="h-4 w-4 text-blue-200" strokeWidth={2} />
+                      <BarChart3 className="h-4 w-4 text-emerald-200" strokeWidth={2} />
                       <h2 className="font-display text-[15px] font-bold">Your Activity</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => selectTab('analytics')}
-                      className="text-xs font-semibold text-blue-200 hover:text-white hover:underline"
+                      className="text-xs font-semibold text-emerald-200 hover:text-white hover:underline"
                     >
                       Performance
                     </button>
@@ -903,7 +903,7 @@ export default function StudentWorkspace({
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div className="grid grid-cols-1 divide-y divide-[#E2E8F0] sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-slate-800">
                       <div className="flex items-center gap-3 pb-4 sm:pr-4 sm:pb-0">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400">
                           <Calendar className="h-5 w-5" strokeWidth={1.8} />
                         </span>
                         <div className="min-w-0">
@@ -915,7 +915,7 @@ export default function StudentWorkspace({
                                 setResultSessionToOpen(latestResult.sessionId);
                                 selectTab('results');
                               }}
-                              className="mt-0.5 truncate text-left font-display text-sm sm:text-[15px] font-bold text-[#0B3578] tabular-nums hover:underline dark:text-blue-400"
+                              className="mt-0.5 truncate text-left font-display text-sm sm:text-[15px] font-bold text-[#0B5E2E] tabular-nums hover:underline dark:text-emerald-400"
                             >
                               {latestResult.scoreOutOf400}/400 ({Number(latestResult.percentage).toFixed(0)}%)
                             </button>
@@ -926,12 +926,12 @@ export default function StudentWorkspace({
                       </div>
 
                       <div className="flex items-center gap-3 pt-4 sm:pt-0 sm:pl-4">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400">
                           <Trophy className="h-5 w-5" strokeWidth={1.8} />
                         </span>
                         <div className="min-w-0">
                           <p className="text-xs text-[#475569] dark:text-slate-400">Best Score:</p>
-                          <p className="mt-0.5 font-mono text-lg font-bold text-[#0B3578] tabular-nums dark:text-blue-400">
+                          <p className="mt-0.5 font-mono text-lg font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                             {dashboard?.stats.highestScoreOutOf400 ?? 0}/400
                             <span className="ml-1.5 text-xs font-semibold text-[#475569] dark:text-slate-400">
                               ({dashboard?.stats.highestPercentage ?? 0}%)
@@ -944,13 +944,13 @@ export default function StudentWorkspace({
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3.5 text-xs sm:text-[13px] text-[#475569] tabular-nums dark:border-slate-800 dark:text-slate-400">
                       <span>
                         Exams Taken: <strong className="text-[#0F172A] dark:text-white">{dashboard?.stats.totalAttempted ?? 0}</strong> ·{' '}
-                        Avg: <strong className="text-[#0A58ED] dark:text-blue-400">{dashboard?.stats.averagePercentage ?? 0}%</strong> ·{' '}
+                        Avg: <strong className="text-[#15803D] dark:text-emerald-400">{dashboard?.stats.averagePercentage ?? 0}%</strong> ·{' '}
                         Questions: <strong className="text-[#0F172A] dark:text-white">{dashboard?.stats.totalQuestionsAttempted ?? 0}</strong>
                       </span>
                       <button
                         type="button"
                         onClick={() => selectTab('results')}
-                        className="font-bold text-[#0A58ED] hover:underline dark:text-blue-400"
+                        className="font-bold text-[#15803D] hover:underline dark:text-emerald-400"
                       >
                         All Results
                       </button>
@@ -961,10 +961,10 @@ export default function StudentWorkspace({
 
               {/* Registered 4 Subjects + Recent History + Leaderboard Row */}
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-                <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+                <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5 dark:border-slate-800 dark:bg-slate-950">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] text-[#0A58ED] dark:bg-blue-950/60 dark:text-blue-400">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#15803D] dark:bg-emerald-950/60 dark:text-emerald-400">
                         <BookOpen className="h-4 w-4" strokeWidth={1.9} />
                       </span>
                       <h2 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
@@ -974,7 +974,7 @@ export default function StudentWorkspace({
                     <button
                       type="button"
                       onClick={() => selectTab('start-cbt')}
-                      className="text-xs font-bold text-[#0A58ED] hover:underline dark:text-blue-400"
+                      className="text-xs font-bold text-[#15803D] hover:underline dark:text-emerald-400"
                     >
                       Change
                     </button>
@@ -988,7 +988,7 @@ export default function StudentWorkspace({
                         <span className="truncate text-[13px] font-semibold text-[#0F172A] dark:text-slate-200">
                           {sub.name}
                         </span>
-                        <span className="shrink-0 rounded border border-[#CFE0FA] bg-[#EEF4FF] px-1.5 py-0.5 font-mono text-xs font-bold text-[#0B3578] dark:border-blue-900 dark:bg-blue-950 dark:text-blue-400">
+                        <span className="shrink-0 rounded border border-[#C5E5D1] bg-[#ECFDF5] px-1.5 py-0.5 font-mono text-xs font-bold text-[#0B5E2E] dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-400">
                           {idx === 0 ? 'COMP' : sub.code}
                         </span>
                       </div>
@@ -996,10 +996,10 @@ export default function StudentWorkspace({
                   </div>
                 </section>
 
-                <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
+                <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5 dark:border-slate-800 dark:bg-slate-950">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] text-[#0A58ED] dark:bg-blue-950/60 dark:text-blue-400">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#15803D] dark:bg-emerald-950/60 dark:text-emerald-400">
                         <ClipboardCheck className="h-4 w-4" strokeWidth={1.9} />
                       </span>
                       <h2 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
@@ -1009,7 +1009,7 @@ export default function StudentWorkspace({
                     <button
                       type="button"
                       onClick={() => selectTab('results')}
-                      className="text-xs font-bold text-[#0A58ED] hover:underline dark:text-blue-400"
+                      className="text-xs font-bold text-[#15803D] hover:underline dark:text-emerald-400"
                     >
                       View All
                     </button>
@@ -1036,7 +1036,7 @@ export default function StudentWorkspace({
                               setResultSessionToOpen(r.sessionId);
                               selectTab('results');
                             }}
-                            className="shrink-0 rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-2.5 py-1 font-mono text-xs font-bold text-[#0B3578] tabular-nums hover:bg-blue-100 dark:border-blue-800 dark:bg-blue-950 dark:text-blue-300"
+                            className="shrink-0 rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] px-2.5 py-1 font-mono text-xs font-bold text-[#0B5E2E] tabular-nums hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
                           >
                             {r.scoreOutOf400}/400
                           </button>
@@ -1046,10 +1046,10 @@ export default function StudentWorkspace({
                   </div>
                 </section>
 
-                <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
+                <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-3 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3.5 dark:border-slate-800 dark:bg-slate-950">
                     <div className="flex items-center gap-2.5">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] text-[#0A58ED] dark:bg-blue-950/60 dark:text-blue-400">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#15803D] dark:bg-emerald-950/60 dark:text-emerald-400">
                         <Trophy className="h-4 w-4" strokeWidth={1.9} />
                       </span>
                       <h2 className="font-display text-[15px] font-bold text-[#0F172A] dark:text-white">
@@ -1059,7 +1059,7 @@ export default function StudentWorkspace({
                     <button
                       type="button"
                       onClick={() => selectTab('leaderboard')}
-                      className="text-xs font-bold text-[#0A58ED] hover:underline dark:text-blue-400"
+                      className="text-xs font-bold text-[#15803D] hover:underline dark:text-emerald-400"
                     >
                       All
                     </button>
@@ -1072,15 +1072,15 @@ export default function StudentWorkspace({
                         <div
                           key={entry.userId}
                           className={`flex items-center justify-between gap-2 px-4 py-3 ${
-                            entry.isCurrentUser ? 'bg-[#EEF4FF] dark:bg-blue-950/35' : ''
+                            entry.isCurrentUser ? 'bg-[#ECFDF5] dark:bg-emerald-950/35' : ''
                           }`}
                         >
                           <div className="flex min-w-0 items-center gap-2">
                             <span
                               className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold tabular-nums ${
                                 entry.rank === 1
-                                  ? 'bg-[#0B3578] text-white'
-                                  : 'border border-[#CFE0FA] bg-[#EEF4FF] text-[#0B3578]'
+                                  ? 'bg-[#0B5E2E] text-white'
+                                  : 'border border-[#C5E5D1] bg-[#ECFDF5] text-[#0B5E2E]'
                               }`}
                             >
                               #{entry.rank}
@@ -1089,7 +1089,7 @@ export default function StudentWorkspace({
                               {entry.fullName} {entry.isCurrentUser ? '(You)' : ''}
                             </p>
                           </div>
-                          <span className="shrink-0 font-mono text-xs font-bold text-[#0A58ED] tabular-nums dark:text-blue-400">
+                          <span className="shrink-0 font-mono text-xs font-bold text-[#15803D] tabular-nums dark:text-emerald-400">
                             {entry.bestScoreOutOf400}
                           </span>
                         </div>
@@ -1132,7 +1132,7 @@ export default function StudentWorkspace({
           {tab === 'leaderboard' && (
             <div className="space-y-5">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
                   <Trophy className="h-5 w-5" strokeWidth={1.9} />
                 </span>
                 <div>
@@ -1145,7 +1145,7 @@ export default function StudentWorkspace({
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
                 {leaderboardLoading ? (
                   <p className="p-6 text-center text-sm text-[#475569]">Loading leaderboard...</p>
                 ) : leaderboardRows.length === 0 ? (
@@ -1155,7 +1155,7 @@ export default function StudentWorkspace({
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="bg-[#0B3578] text-xs sm:text-[13px] font-bold text-white">
+                      <thead className="bg-[#0B5E2E] text-xs sm:text-[13px] font-bold text-white">
                         <tr>
                           <th className="px-4 py-3.5">Rank</th>
                           <th className="px-4 py-3.5">Candidate</th>
@@ -1169,15 +1169,15 @@ export default function StudentWorkspace({
                         {leaderboardRows.map((row) => (
                           <tr
                             key={row.userId}
-                            className={row.isCurrentUser ? 'bg-[#EEF4FF] dark:bg-blue-950/35' : 'hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40'}
+                            className={row.isCurrentUser ? 'bg-[#ECFDF5] dark:bg-emerald-950/35' : 'hover:bg-[#F8FAFC] dark:hover:bg-slate-800/40'}
                           >
-                            <td className="px-4 py-3.5 font-mono text-[13px] font-bold text-[#0B3578] tabular-nums dark:text-blue-400">
+                            <td className="px-4 py-3.5 font-mono text-[13px] font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                               #{row.rank}
                             </td>
                             <td className="px-4 py-3.5 font-semibold text-[#0F172A] dark:text-white">
                               {row.fullName}{' '}
                               {row.isCurrentUser && (
-                                <span className="font-bold text-[#0A58ED] dark:text-blue-400">(You)</span>
+                                <span className="font-bold text-[#15803D] dark:text-emerald-400">(You)</span>
                               )}
                             </td>
                             <td className="px-4 py-3.5 text-[13px] text-[#475569] dark:text-slate-400">
@@ -1189,7 +1189,7 @@ export default function StudentWorkspace({
                             <td className="px-4 py-3.5 text-right font-mono text-[13px] tabular-nums">
                               {row.averagePercentage}%
                             </td>
-                            <td className="px-4 py-3.5 text-right font-mono text-[13px] font-bold text-[#0B3578] tabular-nums dark:text-blue-400">
+                            <td className="px-4 py-3.5 text-right font-mono text-[13px] font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                               {row.bestScoreOutOf400}/400
                             </td>
                           </tr>
@@ -1205,7 +1205,7 @@ export default function StudentWorkspace({
           {tab === 'materials' && (
             <div className="space-y-5">
               <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
+                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
                   <FileText className="h-5 w-5" strokeWidth={1.9} />
                 </span>
                 <div>
@@ -1218,7 +1218,7 @@ export default function StudentWorkspace({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#DCE5F2] bg-white p-4 shadow-xs sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">
+              <div className="grid grid-cols-1 gap-3 rounded-xl border border-[#DCE5DF] bg-white p-4 shadow-xs sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">
                 <select
                   value={matSubjectId}
                   onChange={(e) => setMatSubjectId(e.target.value)}
@@ -1242,14 +1242,14 @@ export default function StudentWorkspace({
                 </select>
               </div>
 
-              <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+              <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
                 {materials.length === 0 ? (
                   <p className="p-6 text-center text-sm text-[#475569]">No study materials found.</p>
                 ) : (
                   materials.map((m) => (
                     <div key={m.id} className="flex flex-wrap items-center justify-between gap-4 p-4 sm:p-5">
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs sm:text-[13px] font-semibold text-[#0A58ED] dark:text-blue-400">
+                        <p className="text-xs sm:text-[13px] font-semibold text-[#15803D] dark:text-emerald-400">
                           {m.subjectName} · {m.category} · {(m.fileSizeBytes / 1024).toFixed(1)} KB
                         </p>
                         <h3 className="mt-0.5 text-base font-bold text-[#0F172A] dark:text-white">{m.title}</h3>
@@ -1257,7 +1257,7 @@ export default function StudentWorkspace({
                       </div>
                       <a
                         href={`/api/student/materials/${m.id}/download`}
-                        className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A58ED] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[#0847C4]"
+                        className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#15803D] px-4 py-2 text-[13px] font-bold text-white transition-colors hover:bg-[#166534]"
                       >
                         <Download className="h-4 w-4" />
                         <span>Download</span>
@@ -1273,7 +1273,7 @@ export default function StudentWorkspace({
             <div className="space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
                     <Bell className="h-5 w-5" strokeWidth={1.9} />
                   </span>
                   <h1 className="font-display text-[22px] sm:text-[26px] font-bold tracking-tight text-[#0F172A] dark:text-white">
@@ -1296,7 +1296,7 @@ export default function StudentWorkspace({
                   Mark All Read
                 </button>
               </div>
-              <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+              <div className="divide-y divide-[#E2E8F0] overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
                 {notifications.length === 0 ? (
                   <p className="p-6 text-center text-sm text-[#475569]">No messages yet.</p>
                 ) : (
@@ -1315,7 +1315,7 @@ export default function StudentWorkspace({
                           }
                         }
                       }}
-                      className={`cursor-pointer p-4 sm:p-5 ${n.isRead ? '' : 'bg-[#EEF4FF] dark:bg-blue-950/30'}`}
+                      className={`cursor-pointer p-4 sm:p-5 ${n.isRead ? '' : 'bg-[#ECFDF5] dark:bg-emerald-950/30'}`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="text-[15px] font-bold text-[#0F172A] dark:text-white">{n.title}</h3>
@@ -1331,17 +1331,17 @@ export default function StudentWorkspace({
 
           {tab === 'profile' && (
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex items-center gap-2.5 bg-[#0B3578] px-5 py-3.5 text-white">
-                  <UserIcon className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center gap-2.5 bg-[#0B5E2E] px-5 py-3.5 text-white">
+                  <UserIcon className="h-4 w-4 text-emerald-200" strokeWidth={1.9} />
                   <h1 className="font-display text-base sm:text-lg font-bold">Candidate Profile</h1>
                 </div>
 
                 <div className="p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] p-3.5 dark:border-blue-900 dark:bg-blue-950/30">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] p-3.5 dark:border-emerald-900 dark:bg-emerald-950/30">
                     <div>
                       <p className="text-xs font-medium text-[#475569] dark:text-slate-400">Registration Number</p>
-                      <p className="mt-0.5 font-mono text-base font-bold text-[#0B3578] tabular-nums dark:text-blue-400">
+                      <p className="mt-0.5 font-mono text-base font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                         {user.registrationNumber}
                       </p>
                     </div>
@@ -1367,7 +1367,7 @@ export default function StudentWorkspace({
                       <input
                         value={profileForm.fullName}
                         onChange={(e) => setProfileForm((f) => ({ ...f, fullName: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                       />
                     </div>
                     <div>
@@ -1375,7 +1375,7 @@ export default function StudentWorkspace({
                       <input
                         value={profileForm.phoneNumber}
                         onChange={(e) => setProfileForm((f) => ({ ...f, phoneNumber: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                       />
                     </div>
                     <div>
@@ -1384,7 +1384,7 @@ export default function StudentWorkspace({
                         type="number"
                         value={profileForm.jambYear}
                         onChange={(e) => setProfileForm((f) => ({ ...f, jambYear: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                       />
                     </div>
                     <div>
@@ -1392,7 +1392,7 @@ export default function StudentWorkspace({
                       <input
                         value={profileForm.intendedCourse}
                         onChange={(e) => setProfileForm((f) => ({ ...f, intendedCourse: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                       />
                     </div>
                     <div>
@@ -1400,12 +1400,12 @@ export default function StudentWorkspace({
                       <input
                         value={profileForm.preferredInstitution}
                         onChange={(e) => setProfileForm((f) => ({ ...f, preferredInstitution: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                       />
                     </div>
                     {profileMsg && <p className="sm:col-span-2 text-[13px] font-semibold text-[#15803D]">{profileMsg}</p>}
                     <div className="sm:col-span-2">
-                      <button type="submit" className="min-h-[44px] rounded-lg bg-[#0A58ED] px-5 text-sm font-bold text-white hover:bg-[#0847C4]">
+                      <button type="submit" className="min-h-[44px] rounded-lg bg-[#15803D] px-5 text-sm font-bold text-white hover:bg-[#166534]">
                         Save Profile
                       </button>
                     </div>
@@ -1413,9 +1413,9 @@ export default function StudentWorkspace({
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-                <div className="flex items-center gap-2.5 bg-[#0B3578] px-5 py-3.5 text-white">
-                  <ShieldCheck className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center gap-2.5 bg-[#0B5E2E] px-5 py-3.5 text-white">
+                  <ShieldCheck className="h-4 w-4 text-emerald-200" strokeWidth={1.9} />
                   <h2 className="font-display text-base sm:text-lg font-bold">Change Password</h2>
                 </div>
                 <form onSubmit={handleChangePassword} className="space-y-4 p-5">
@@ -1426,7 +1426,7 @@ export default function StudentWorkspace({
                       required
                       value={pwForm.currentPassword}
                       onChange={(e) => setPwForm((f) => ({ ...f, currentPassword: e.target.value }))}
-                      className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                      className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                     />
                   </div>
                   <div>
@@ -1437,11 +1437,11 @@ export default function StudentWorkspace({
                       minLength={8}
                       value={pwForm.newPassword}
                       onChange={(e) => setPwForm((f) => ({ ...f, newPassword: e.target.value }))}
-                      className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
+                      className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none dark:border-slate-700 dark:bg-slate-800"
                     />
                   </div>
-                  {pwMsg && <p className="text-[13px] font-semibold text-[#0B3578]">{pwMsg}</p>}
-                  <button type="submit" className="min-h-[44px] rounded-lg bg-[#0A58ED] px-5 text-sm font-bold text-white hover:bg-[#0847C4]">
+                  {pwMsg && <p className="text-[13px] font-semibold text-[#0B5E2E]">{pwMsg}</p>}
+                  <button type="submit" className="min-h-[44px] rounded-lg bg-[#15803D] px-5 text-sm font-bold text-white hover:bg-[#166534]">
                     Update Password
                   </button>
                 </form>
@@ -1450,12 +1450,12 @@ export default function StudentWorkspace({
           )}
 
           {tab === 'settings' && (
-            <div className="max-w-2xl overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-              <div className="flex items-center gap-3 bg-[#0B3578] px-5 py-4 text-white">
-                <SettingsIcon className="h-5 w-5 text-blue-200" strokeWidth={1.9} />
+            <div className="max-w-2xl overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+              <div className="flex items-center gap-3 bg-[#0B5E2E] px-5 py-4 text-white">
+                <SettingsIcon className="h-5 w-5 text-emerald-200" strokeWidth={1.9} />
                 <div>
                   <h1 className="font-display text-lg sm:text-xl font-bold">Examination Settings</h1>
-                  <p className="text-xs text-blue-200">Changes are saved automatically to your account.</p>
+                  <p className="text-xs text-emerald-200">Changes are saved automatically to your account.</p>
                 </div>
               </div>
 
@@ -1472,7 +1472,7 @@ export default function StudentWorkspace({
                     }
                     className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3.5 text-[13px] font-semibold hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800"
                   >
-                    {user.preferences?.theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[#0B3578]" />}
+                    {user.preferences?.theme === 'dark' ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[#0B5E2E]" />}
                     <span>{user.preferences?.theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
                   </button>
                 </div>
@@ -1501,7 +1501,7 @@ export default function StudentWorkspace({
                     type="checkbox"
                     checked={user.preferences?.showQuestionPalette !== false}
                     onChange={(e) => updatePreference({ showQuestionPalette: e.target.checked })}
-                    className="h-5 w-5 rounded accent-[#0A58ED]"
+                    className="h-5 w-5 rounded accent-[#15803D]"
                   />
                 </label>
 
@@ -1514,7 +1514,7 @@ export default function StudentWorkspace({
                     type="checkbox"
                     checked={Boolean(user.preferences?.autoNextQuestion)}
                     onChange={(e) => updatePreference({ autoNextQuestion: e.target.checked })}
-                    className="h-5 w-5 rounded accent-[#0A58ED]"
+                    className="h-5 w-5 rounded accent-[#15803D]"
                   />
                 </label>
               </div>
@@ -1523,16 +1523,16 @@ export default function StudentWorkspace({
         </div>
       </main>
 
-      {/* Deep Royal Navy Footer Bar (Desktop & Tablet) */}
-      <footer className="hidden border-t border-[#07275B] bg-[#0B3578] text-white lg:block">
+      {/* Deep Institutional Green Footer Bar (Desktop & Tablet) */}
+      <footer className="hidden border-t border-[#073B1C] bg-[#0B5E2E] text-white lg:block">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4 text-xs">
           <div className="flex items-center gap-2.5">
             <BrandEmblem sizeClass="h-7 w-7" />
-            <span className="text-blue-100">
-              &copy; {new Date().getFullYear()} Acadet CBT · Pre-JAMB Academy. All rights reserved.
+            <span className="text-emerald-100">
+              &copy; {new Date().getFullYear()} ACADET PRE JAMB CBT. All rights reserved.
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-blue-100">
+          <div className="flex flex-wrap items-center gap-4 text-emerald-100">
             <button type="button" onClick={() => selectTab('subjects')} className="hover:text-white hover:underline">
               Subjects
             </button>
@@ -1546,7 +1546,7 @@ export default function StudentWorkspace({
               Leaderboard
             </button>
             <span className="text-white/30" aria-hidden="true">|</span>
-            <span className="font-medium text-blue-200">Powered by Acadet Learning Hub</span>
+            <span className="font-medium text-emerald-200">Powered by Acadet Learning Hub</span>
           </div>
         </div>
       </footer>
@@ -1554,7 +1554,7 @@ export default function StudentWorkspace({
       {/* Mobile Bottom Tab Bar */}
       <nav
         aria-label="Primary mobile navigation"
-        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#DCE5F2] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(15,23,42,0.05)] lg:hidden dark:border-slate-800 dark:bg-slate-900"
+        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#DCE5DF] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(15,23,42,0.05)] lg:hidden dark:border-slate-800 dark:bg-slate-900"
       >
         {primaryMobileTabs.map((item) => {
           const Icon = item.icon;
@@ -1567,7 +1567,7 @@ export default function StudentWorkspace({
               aria-current={active ? 'page' : undefined}
               className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
                 active
-                  ? 'border-[#0A58ED] bg-[#EEF4FF]/70 text-[#0A58ED] dark:border-blue-400 dark:bg-blue-950/30 dark:text-blue-400'
+                  ? 'border-[#15803D] bg-[#ECFDF5]/70 text-[#15803D] dark:border-emerald-400 dark:bg-emerald-950/30 dark:text-emerald-400'
                   : 'border-transparent text-[#475569] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-slate-200'
               }`}
             >
@@ -1582,7 +1582,7 @@ export default function StudentWorkspace({
           aria-expanded={mobileNavOpen}
           className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
             isMoreTabActive
-              ? 'border-[#0A58ED] bg-[#EEF4FF]/70 text-[#0A58ED] dark:border-blue-400 dark:bg-blue-950/30 dark:text-blue-400'
+              ? 'border-[#15803D] bg-[#ECFDF5]/70 text-[#15803D] dark:border-emerald-400 dark:bg-emerald-950/30 dark:text-emerald-400'
               : 'border-transparent text-[#475569] hover:text-[#0F172A] dark:text-slate-400 dark:hover:text-slate-200'
           }`}
         >

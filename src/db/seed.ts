@@ -28,7 +28,7 @@ function generateSamplePdfBuffer(title: string, bodyLines: string[]): Buffer {
     'BT',
     '/F1 16 Tf',
     '50 760 Td',
-    `(${esc('Acadet JAMB CBT - Study Material')}) Tj`,
+    `(${esc('ACADET PRE JAMB CBT - Study Material')}) Tj`,
     '0 -26 Td',
     '/F1 13 Tf',
     `(${esc(title)}) Tj`,
@@ -74,7 +74,7 @@ export async function runSeed(): Promise<void> {
   if (existingSettings.length === 0) {
     await db.insert(platformSettings).values({
       id: 'default',
-      siteName: 'Acadet JAMB CBT',
+      siteName: 'ACADET PRE JAMB CBT',
       tagline: 'Prepare, Practice and Pass JAMB UTME with Confidence',
       supportEmail: 'support@acadetjamb.com',
       supportPhone: '+234 800 222 3380',
@@ -83,6 +83,13 @@ export async function runSeed(): Promise<void> {
       allowStudentRegistration: true,
       defaultAllowReview: true,
     });
+  } else if (
+    ['Acadet JAMB CBT', 'Acadet Pre-JAMB CBT'].includes(existingSettings[0].siteName)
+  ) {
+    await db
+      .update(platformSettings)
+      .set({ siteName: 'ACADET PRE JAMB CBT', updatedAt: new Date() })
+      .where(eq(platformSettings.id, 'default'));
   }
 
   // 2. Super Admin Bootstrap
@@ -508,7 +515,7 @@ export async function runSeed(): Promise<void> {
     await db.insert(notifications).values([
       {
         targetUserId: null,
-        title: 'Welcome to Acadet JAMB CBT',
+        title: 'Welcome to ACADET PRE JAMB CBT',
         message: 'Configure your preferred 4-subject UTME combination in Practice Exams or attempt an active Mock Examination to benchmark your readiness.',
         type: 'system',
       },

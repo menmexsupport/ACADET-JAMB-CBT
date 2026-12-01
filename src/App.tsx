@@ -137,11 +137,11 @@ export default function App() {
 
   if (!authChecked) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F1F5F9] text-[#0F172A]">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B3578] text-white shadow-sm">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#F3F6F4] text-[#0F172A]">
+        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B5E2E] text-white shadow-sm">
           <GraduationCap className="h-6 w-6" />
         </div>
-        <p className="mt-3 text-sm font-semibold text-[#334155]">Loading Acadet CBT Portal...</p>
+        <p className="mt-3 text-sm font-semibold text-[#334155]">Loading ACADET PRE JAMB CBT Portal...</p>
       </div>
     );
   }

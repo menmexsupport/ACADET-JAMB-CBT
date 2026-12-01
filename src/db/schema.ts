@@ -444,7 +444,7 @@ export const auditLogs = pgTable('audit_logs', {
 // 23. Platform Settings (Singleton)
 export const platformSettings = pgTable('platform_settings', {
   id: text('id').primaryKey().default('default'),
-  siteName: text('site_name').notNull().default('Acadet JAMB CBT'),
+  siteName: text('site_name').notNull().default('ACADET PRE JAMB CBT'),
   tagline: text('tagline').notNull().default('Prepare, Practice and Pass JAMB UTME with Confidence'),
   supportEmail: text('support_email').notNull().default('support@acadetjamb.com'),
   supportPhone: text('support_phone').notNull().default('+234 800 222 3380'),

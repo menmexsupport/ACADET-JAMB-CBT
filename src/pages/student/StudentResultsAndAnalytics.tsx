@@ -117,7 +117,7 @@ export function ResultsView({
           <button
             type="button"
             onClick={() => downloadResultPdf(r, student)}
-            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#0A58ED] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#0847C4]"
+            className="inline-flex min-h-[42px] items-center gap-2 rounded-lg bg-[#15803D] px-4 text-sm font-bold text-white shadow-xs hover:bg-[#166534]"
           >
             <Download className="h-4 w-4" />
             <span>Download Result Slip (PDF)</span>
@@ -125,15 +125,15 @@ export function ResultsView({
         </div>
 
         {/* Examination Result Slip */}
-        <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="border-b border-[#CFE0FA] bg-[#0B3578] px-5 py-4 text-white">
-            <p className="text-xs sm:text-[13px] font-bold tracking-wide text-blue-200 uppercase">
-              Acadet CBT — Examination Result
+        <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+          <div className="border-b border-[#C5E5D1] bg-[#0B5E2E] px-5 py-4 text-white">
+            <p className="text-xs sm:text-[13px] font-bold tracking-wide text-emerald-200 uppercase">
+              ACADET PRE JAMB CBT — Examination Result
             </p>
             <h1 className="mt-1 font-display text-[22px] sm:text-2xl font-bold tracking-tight text-white">
               {r.examTitle}
             </h1>
-            <div className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1.5 text-xs sm:text-[13px] text-blue-100">
+            <div className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1.5 text-xs sm:text-[13px] text-emerald-100">
               <span>
                 <strong className="text-white">Candidate Name:</strong> {student.fullName}
               </span>
@@ -158,15 +158,15 @@ export function ResultsView({
 
           {/* Score Summary Row */}
           <div className="grid grid-cols-2 divide-y divide-[#E2E8F0] border-b border-[#E2E8F0] sm:grid-cols-5 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800">
-            <div className="bg-[#EEF4FF] p-4 sm:p-5 dark:bg-blue-950/30">
-              <p className="text-xs sm:text-[13px] font-medium text-[#0B3578] dark:text-blue-300">Total Score</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-[#0A58ED] tabular-nums dark:text-blue-300">
+            <div className="bg-[#ECFDF5] p-4 sm:p-5 dark:bg-emerald-950/30">
+              <p className="text-xs sm:text-[13px] font-medium text-[#0B5E2E] dark:text-emerald-300">Total Score</p>
+              <p className="mt-1 font-mono text-2xl font-bold text-[#15803D] tabular-nums dark:text-emerald-300">
                 {r.scoreOutOf400}/400
               </p>
             </div>
             <div className="p-4 sm:p-5">
               <p className="text-xs sm:text-[13px] font-medium text-[#475569] dark:text-slate-400">Percentage</p>
-              <p className="mt-1 font-mono text-2xl font-bold text-[#0B3578] tabular-nums dark:text-blue-400">
+              <p className="mt-1 font-mono text-2xl font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                 {Number(r.percentage).toFixed(1)}%
               </p>
             </div>
@@ -217,7 +217,7 @@ export function ResultsView({
                       <td className="px-4 py-3 text-right font-mono text-[13px] font-semibold text-[#15803D] tabular-nums dark:text-emerald-400">
                         {b.correctCount}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono text-[13px] font-bold text-[#0A58ED] tabular-nums dark:text-white">
+                      <td className="px-4 py-3 text-right font-mono text-[13px] font-bold text-[#0B5E2E] tabular-nums dark:text-white">
                         {Number(b.percentage).toFixed(1)}%
                       </td>
                     </tr>
@@ -237,7 +237,7 @@ export function ResultsView({
             {selectedDetail.reviewItems.map((item) => (
               <div
                 key={item.questionId}
-                className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 sm:px-5 dark:border-slate-800 dark:bg-slate-950">
                   <span className="text-xs sm:text-[13px] font-semibold text-[#475569] dark:text-slate-400">
@@ -292,8 +292,8 @@ export function ResultsView({
                   </div>
 
                   {item.explanation && (
-                    <p className="mt-3.5 rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#1E293B] dark:border-blue-900 dark:bg-blue-950/40 dark:text-slate-300">
-                      <span className="font-bold text-[#0B3578] dark:text-blue-300">Explanation: </span>
+                    <p className="mt-3.5 rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#1E293B] dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-slate-300">
+                      <span className="font-bold text-[#0B5E2E] dark:text-emerald-300">Explanation: </span>
                       {item.explanation}
                     </p>
                   )}
@@ -302,7 +302,7 @@ export function ResultsView({
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-[#DCE5F2] bg-white p-5 text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+          <div className="rounded-xl border border-[#DCE5DF] bg-white p-5 text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
             Answer review is turned off for this examination.
           </div>
         )}
@@ -313,7 +313,7 @@ export function ResultsView({
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
           <ClipboardCheck className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div>
@@ -327,21 +327,21 @@ export function ResultsView({
       </div>
 
       {loading || detailLoading ? (
-        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
           Loading results...
         </div>
       ) : results.length === 0 ? (
-        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <p className="font-display text-base font-bold text-[#0F172A] dark:text-white">No Results Yet</p>
           <p className="mt-1 text-sm text-[#475569] dark:text-slate-400">
             Complete a practice test or mock examination to view your score here.
           </p>
         </div>
       ) : (
-        <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-[#0B3578] text-xs sm:text-[13px] font-bold text-white">
+              <thead className="bg-[#0B5E2E] text-xs sm:text-[13px] font-bold text-white">
                 <tr>
                   <th className="px-4 py-3.5">Examination</th>
                   <th className="px-4 py-3.5">Date</th>
@@ -361,7 +361,7 @@ export function ResultsView({
                     <td className="px-4 py-3.5 text-right font-mono text-[13px] tabular-nums">
                       {r.correctCount}/{r.totalQuestions}
                     </td>
-                    <td className="px-4 py-3.5 text-right font-mono font-bold text-[#0A58ED] tabular-nums dark:text-blue-400">
+                    <td className="px-4 py-3.5 text-right font-mono font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                       {r.scoreOutOf400}
                     </td>
                     <td className="px-4 py-3.5 text-right font-mono font-bold text-[#15803D] tabular-nums dark:text-emerald-400">
@@ -372,7 +372,7 @@ export function ResultsView({
                         <button
                           type="button"
                           onClick={() => openDetail(r.sessionId)}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#DCE5F2] bg-white px-3 text-xs font-semibold text-[#1E293B] hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#DCE5DF] bg-white px-3 text-xs font-semibold text-[#1E293B] hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View</span>
@@ -380,7 +380,7 @@ export function ResultsView({
                         <button
                           type="button"
                           onClick={() => downloadResultPdf(r, student)}
-                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#0A58ED] px-3 text-xs font-semibold text-white hover:bg-[#0847C4]"
+                          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg bg-[#15803D] px-3 text-xs font-semibold text-white hover:bg-[#166534]"
                         >
                           <Download className="h-3.5 w-3.5" />
                           <span>PDF</span>
@@ -411,7 +411,7 @@ export function AnalyticsView() {
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-xl border border-[#DCE5DF] bg-white p-8 text-center text-sm text-[#475569] dark:border-slate-800 dark:bg-slate-900">
         Loading performance summary...
       </div>
     );
@@ -423,7 +423,7 @@ export function AnalyticsView() {
   return (
     <div className="space-y-6">
       <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED] dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-400">
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D] dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-400">
           <BarChart3 className="h-5 w-5" strokeWidth={1.9} />
         </span>
         <div>
@@ -437,7 +437,7 @@ export function AnalyticsView() {
       </div>
 
       {trend.length === 0 ? (
-        <div className="rounded-xl border border-[#DCE5F2] bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="rounded-xl border border-[#DCE5DF] bg-white p-8 text-center shadow-xs dark:border-slate-800 dark:bg-slate-900">
           <p className="font-display text-base font-bold text-[#0F172A] dark:text-white">No Examination History Yet</p>
           <p className="mt-1 text-sm text-[#475569] dark:text-slate-400">
             Finish at least one test to see your subject-by-subject scores here.
@@ -446,9 +446,9 @@ export function AnalyticsView() {
       ) : (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {/* Subject Accuracy Table */}
-          <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-2.5 bg-[#0B3578] px-4 py-3 text-white">
-              <BarChart3 className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+          <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center gap-2.5 bg-[#0B5E2E] px-4 py-3 text-white">
+              <BarChart3 className="h-4 w-4 text-emerald-200" strokeWidth={1.9} />
               <h2 className="font-display text-[15px] font-bold">
                 Performance by Subject
               </h2>
@@ -476,7 +476,7 @@ export function AnalyticsView() {
                           s.accuracy >= 70
                             ? 'text-[#15803D] dark:text-emerald-400'
                             : s.accuracy >= 50
-                            ? 'text-[#0A58ED] dark:text-blue-400'
+                            ? 'text-[#0B5E2E] dark:text-emerald-300'
                             : 'text-amber-700 dark:text-amber-400'
                         }`}
                       >
@@ -490,9 +490,9 @@ export function AnalyticsView() {
           </div>
 
           {/* Attempt History Table */}
-          <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-2.5 bg-[#0B3578] px-4 py-3 text-white">
-              <ClipboardCheck className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+          <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center gap-2.5 bg-[#0B5E2E] px-4 py-3 text-white">
+              <ClipboardCheck className="h-4 w-4 text-emerald-200" strokeWidth={1.9} />
               <h2 className="font-display text-[15px] font-bold">
                 Recent Attempts
               </h2>
@@ -512,7 +512,7 @@ export function AnalyticsView() {
                     <tr key={pt.attemptNumber}>
                       <td className="px-4 py-3 font-mono text-[13px] text-[#475569]">#{pt.attemptNumber}</td>
                       <td className="px-4 py-3 font-medium text-[#0F172A] dark:text-white">{pt.examTitle}</td>
-                      <td className="px-4 py-3 text-right font-mono text-[13px] font-bold text-[#0A58ED] tabular-nums dark:text-blue-400">
+                      <td className="px-4 py-3 text-right font-mono text-[13px] font-bold text-[#0B5E2E] tabular-nums dark:text-emerald-400">
                         {pt.scoreOutOf400}
                       </td>
                       <td className="px-4 py-3 text-right font-mono text-[13px] font-bold text-[#15803D] tabular-nums dark:text-emerald-400">

@@ -64,7 +64,7 @@ router.get('/public/overview', async (_req, res) => {
 
     res.json({
       settings: settingsRow || {
-        siteName: 'Acadet JAMB CBT',
+        siteName: 'ACADET PRE JAMB CBT',
         tagline: 'Prepare, Practice and Pass JAMB UTME with Confidence',
         supportEmail: 'support@acadetjamb.com',
         supportPhone: '+234 800 222 3380',
@@ -117,7 +117,7 @@ router.post('/public/contact', async (req, res) => {
   });
 
   res.status(201).json({
-    message: 'Your inquiry has been received by the Acadet JAMB CBT support team.',
+    message: 'Your inquiry has been received by the ACADET PRE JAMB CBT support team.',
   });
 });
 

@@ -19,7 +19,7 @@ export default function PWAInstallButton({ variant = 'header-light' }: PWAInstal
       ? 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 text-xs font-semibold text-white whitespace-nowrap hover:bg-white/20'
       : variant === 'sidebar'
       ? 'flex min-h-[40px] w-full items-center gap-2.5 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-left text-xs font-semibold text-white hover:bg-white/20'
-      : 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B3578] whitespace-nowrap hover:bg-[#EEF4FF] dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400';
+      : 'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 text-xs font-semibold text-[#0B5E2E] whitespace-nowrap hover:bg-[#ECFDF5] dark:border-slate-700 dark:bg-slate-800 dark:text-emerald-400';
 
   if (isInstallable) {
     return (
@@ -48,8 +48,8 @@ export default function PWAInstallButton({ variant = 'header-light' }: PWAInstal
               className="w-full max-w-sm rounded-md border border-[#CBD5E1] bg-white p-5 text-[#111827] dark:border-slate-800 dark:bg-slate-900 dark:text-white"
             >
               <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-3 dark:border-slate-800">
-                <h3 className="font-display text-sm font-bold text-[#0B3578] dark:text-blue-400">
-                  Install Acadet CBT
+                <h3 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-emerald-400">
+                  Install ACADET PRE JAMB CBT
                 </h3>
                 <button
                   type="button"
@@ -68,13 +68,13 @@ export default function PWAInstallButton({ variant = 'header-light' }: PWAInstal
                   2. Scroll down and select <strong>Add to Home Screen</strong>.
                 </li>
                 <li>
-                  3. Open <strong>PreJAMB CBT</strong> from your home screen for full-screen CBT mode.
+                  3. Open <strong>ACADET PRE JAMB CBT</strong> from your home screen for full-screen CBT mode.
                 </li>
               </ol>
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-4 min-h-[40px] w-full rounded-lg bg-[#0A58ED] text-xs font-bold text-white hover:bg-[#0847C4]"
+                className="mt-4 min-h-[40px] w-full rounded-lg bg-[#15803D] text-xs font-bold text-white hover:bg-[#166534]"
               >
                 Got It
               </button>

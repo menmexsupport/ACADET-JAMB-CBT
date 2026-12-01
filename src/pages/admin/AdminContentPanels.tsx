@@ -73,7 +73,7 @@ export function AdminSubjectsPanel() {
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <form onSubmit={createSubject} className="rounded-lg border border-slate-300 bg-white p-5 lg:col-span-7 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">Add Subject</h2>
+          <h2 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">Add Subject</h2>
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <input
               required
@@ -107,13 +107,13 @@ export function AdminSubjectsPanel() {
             />
           </div>
           {msg && <p className="mt-2 text-xs text-emerald-700">{msg}</p>}
-          <button type="submit" className="mt-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white">
+          <button type="submit" className="mt-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">
             <Plus className="h-4 w-4" /> Create Subject
           </button>
         </form>
 
         <form onSubmit={addTopic} className="rounded-lg border border-slate-300 bg-white p-5 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900">
-          <h2 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">Add Syllabus Topic</h2>
+          <h2 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">Add Syllabus Topic</h2>
           <div className="mt-3 space-y-3">
             <select
               value={topicForm.subjectId}
@@ -131,7 +131,7 @@ export function AdminSubjectsPanel() {
               onChange={(e) => setTopicForm((f) => ({ ...f, name: e.target.value }))}
               className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
             />
-            <button type="submit" className="min-h-[38px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white">
+            <button type="submit" className="min-h-[38px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">
               Add Topic
             </button>
           </div>
@@ -176,14 +176,14 @@ export function AdminSubjectsPanel() {
       </div>
 
       <div className="rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">
+        <h3 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">
           Subject Combinations ({combinations.length})
         </h3>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {combinations.map((c) => (
             <div key={c.id} className="rounded-md border border-slate-200 p-3 text-xs dark:border-slate-800">
               <p className="font-bold text-slate-900 dark:text-white">{c.name}</p>
-              <p className="font-mono text-[#1D4ED8] dark:text-blue-400">{c.subjectCodes.join(' · ')}</p>
+              <p className="font-mono text-[#15803D] dark:text-emerald-400">{c.subjectCodes.join(' · ')}</p>
             </div>
           ))}
         </div>
@@ -277,7 +277,7 @@ export function AdminQuestionsPanel() {
   return (
     <div className="space-y-5">
       <form onSubmit={createQuestion} className="rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">Add Question</h2>
+        <h2 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">Add Question</h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-4">
           <select
             value={form.subjectId}
@@ -372,7 +372,7 @@ export function AdminQuestionsPanel() {
           </label>
         </div>
         {msg && <p className="mt-2 text-xs font-semibold text-emerald-700">{msg}</p>}
-        <button type="submit" className="mt-4 min-h-[40px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white hover:bg-[#173566]">
+        <button type="submit" className="mt-4 min-h-[40px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">
           Save Question
         </button>
       </form>
@@ -404,7 +404,7 @@ export function AdminQuestionsPanel() {
           {questions.map((q) => (
             <div key={q.id} className="flex items-start justify-between gap-4 p-4">
               <div className="min-w-0 flex-1">
-                <p className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                <p className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">
                   {q.subjectCode} · {q.difficulty} · {q.questionSource === 'verified_past_question' ? `Past Question (${q.examYear || 'N/A'})` : 'Practice Question'}
                 </p>
                 <p className="mt-1 text-sm font-medium text-slate-900 dark:text-white">{q.questionText}</p>
@@ -455,7 +455,7 @@ export function AdminBulkUploadPanel() {
   return (
     <div className="space-y-4 rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
       <div>
-        <h2 className="font-display text-base font-bold text-[#0F2447] dark:text-white">Bulk Question Upload (CSV / JSON)</h2>
+        <h2 className="font-display text-base font-bold text-[#0B5E2E] dark:text-white">Bulk Question Upload (CSV / JSON)</h2>
         <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
           Import multiple questions at once. Use <code className="font-mono">sample_practice</code> or <code className="font-mono">verified_past_question</code> in <code className="font-mono">questionSource</code>.
         </p>
@@ -515,7 +515,7 @@ export function AdminBulkUploadPanel() {
       <button
         type="button"
         onClick={handleUpload}
-        className="min-h-[42px] rounded-md bg-[#0F2447] px-5 text-sm font-semibold text-white hover:bg-[#173566]"
+        className="min-h-[42px] rounded-md bg-[#15803D] px-5 text-sm font-semibold text-white hover:bg-[#166534]"
       >
         Import Questions
       </button>
@@ -596,7 +596,7 @@ export function AdminExamsAndMocksPanel({ mode }: { mode: 'practice' | 'mocks' }
   return (
     <div className="space-y-5">
       <form onSubmit={handleCreate} className="rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">
+        <h2 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">
           {mode === 'practice' ? 'Create Practice Examination' : 'Schedule Mock Examination'}
         </h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -657,7 +657,7 @@ export function AdminExamsAndMocksPanel({ mode }: { mode: 'practice' | 'mocks' }
               onClick={() => toggleSub(s.id)}
               className={`min-h-[34px] rounded-md border px-2.5 text-xs font-semibold ${
                 selectedIds.includes(s.id)
-                  ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                  ? 'border-[#15803D] bg-[#15803D] text-white'
                   : 'border-slate-300 text-slate-700 dark:border-slate-700 dark:text-slate-300'
               }`}
             >
@@ -665,7 +665,7 @@ export function AdminExamsAndMocksPanel({ mode }: { mode: 'practice' | 'mocks' }
             </button>
           ))}
         </div>
-        <button type="submit" className="mt-4 min-h-[40px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white">
+        <button type="submit" className="mt-4 min-h-[40px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">
           {mode === 'practice' ? 'Save Practice Exam' : 'Schedule Mock'}
         </button>
       </form>
@@ -745,7 +745,7 @@ export function AdminMaterialsPanel() {
   return (
     <div className="space-y-5">
       <form onSubmit={handleUpload} className="rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <h2 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">Upload Study Material</h2>
+        <h2 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">Upload Study Material</h2>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <select value={subjectId} onChange={(e) => setSubjectId(e.target.value)} className="h-10 rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800">
             {subjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
@@ -761,14 +761,14 @@ export function AdminMaterialsPanel() {
           <input type="file" required accept=".pdf,.txt,.doc,.docx" onChange={(e) => setFile(e.target.files?.[0] || null)} className="text-xs sm:col-span-2" />
         </div>
         {msg && <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-emerald-700"><CheckCircle2 className="h-4 w-4" />{msg}</p>}
-        <button type="submit" className="mt-4 min-h-[40px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white">Upload File</button>
+        <button type="submit" className="mt-4 min-h-[40px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">Upload File</button>
       </form>
 
       <div className="divide-y divide-slate-200 rounded-lg border border-slate-300 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
         {materials.map((m) => (
           <div key={m.id} className="flex items-center justify-between p-4">
             <div>
-              <p className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">{m.subjectName} · {m.category}</p>
+              <p className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">{m.subjectName} · {m.category}</p>
               <p className="text-sm font-bold text-slate-900 dark:text-white">{m.title}</p>
               <p className="text-xs text-slate-500">{m.fileName} · {m.downloadCount} downloads</p>
             </div>

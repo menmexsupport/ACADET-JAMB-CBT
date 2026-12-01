@@ -171,14 +171,14 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
   };
 
   return (
-    <div className="flex min-h-[100dvh] bg-[#F1F5F9] text-slate-900 lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
-      {/* Admin Deep Royal Navy Sidebar */}
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-[#07275B] bg-[#0B3578] text-blue-50 lg:flex">
+    <div className="flex min-h-[100dvh] bg-[#F3F6F4] text-slate-900 lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
+      {/* Admin Deep Institutional Green Sidebar */}
+      <aside className="hidden w-60 shrink-0 flex-col border-r border-[#073B1C] bg-[#0B5E2E] text-emerald-50 lg:flex">
         <div className="flex h-14 items-center gap-2.5 border-b border-white/15 px-4">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0B3578]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0B5E2E]">
             <GraduationCap className="h-4 w-4" />
           </span>
-          <span className="font-display text-sm font-bold text-white">Acadet CBT Admin</span>
+          <span className="truncate font-display text-sm font-bold text-white">ACADET PRE JAMB CBT</span>
         </div>
 
         <nav className="flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3">
@@ -192,7 +192,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                   type="button"
                   onClick={() => selectSection(item.id)}
                   className={`flex min-h-[38px] w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-xs font-semibold transition-colors ${
-                    section === item.id ? 'bg-white text-[#0B3578] shadow-xs' : 'text-blue-100 hover:bg-[#082B62] hover:text-white'
+                    section === item.id ? 'bg-white text-[#0B5E2E] shadow-xs' : 'text-emerald-100 hover:bg-[#084722] hover:text-white'
                   }`}
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -206,7 +206,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
           <button
             type="button"
             onClick={onLogout}
-            className="flex min-h-[38px] w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#082B62]"
+            className="flex min-h-[38px] w-full items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#084722]"
           >
             <LogOut className="h-4 w-4" />
             <span>Log Out</span>
@@ -217,13 +217,13 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
-          <div className="flex w-72 flex-col bg-[#0B3578] text-blue-50">
+          <div className="flex w-72 flex-col bg-[#0B5E2E] text-emerald-50">
             <div className="flex h-14 items-center justify-between border-b border-white/15 px-4">
-              <span className="font-display text-sm font-bold text-white">Acadet CBT Admin</span>
+              <span className="font-display text-sm font-bold text-white">ACADET PRE JAMB CBT Admin</span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-blue-100"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-emerald-100"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -237,7 +237,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                     type="button"
                     onClick={() => selectSection(item.id)}
                     className={`flex min-h-[42px] w-full items-center gap-2.5 rounded-lg px-3 text-left text-xs font-semibold ${
-                      section === item.id ? 'bg-white text-[#0B3578]' : 'text-blue-100'
+                      section === item.id ? 'bg-white text-[#0B5E2E]' : 'text-emerald-100'
                     }`}
                   >
                     <item.icon className="h-4 w-4" />
@@ -257,7 +257,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col lg:overflow-hidden">
-        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#DCE5F2] bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-[#DCE5DF] bg-white px-4 sm:px-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center gap-2.5">
             <button
               type="button"
@@ -267,13 +267,13 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
             >
               <Menu className="h-5 w-5" />
             </button>
-            <h1 className="font-display text-base font-bold text-[#0B3578] dark:text-blue-300">
+            <h1 className="font-display text-base font-bold text-[#0B5E2E] dark:text-emerald-300">
               {navItems.find((n) => n.id === section)?.label}
             </h1>
           </div>
           <div className="text-right">
             <p className="text-xs font-bold text-slate-900 dark:text-white">{admin.fullName}</p>
-            <p className="text-[11px] font-medium text-[#0A58ED] dark:text-blue-400">{admin.role}</p>
+            <p className="text-[11px] font-medium text-[#15803D] dark:text-emerald-400">{admin.role}</p>
           </div>
         </header>
 
@@ -290,20 +290,20 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                 ].map(([label, val]) => (
                   <div key={String(label)} className="p-4">
                     <p className="text-xs font-medium text-slate-500">{String(label)}</p>
-                    <p className="mt-1 font-mono text-2xl font-bold text-[#0F2447] tabular-nums dark:text-white">{val}</p>
+                    <p className="mt-1 font-mono text-2xl font-bold text-[#0B5E2E] tabular-nums dark:text-white">{val}</p>
                   </div>
                 ))}
               </div>
 
               <div className="rounded-lg border border-slate-300 bg-white dark:border-slate-800 dark:bg-slate-900">
                 <div className="border-b border-slate-200 px-4 py-3 dark:border-slate-800">
-                  <h2 className="font-display text-sm font-bold text-[#0F2447] dark:text-white">Recent Completed Examinations</h2>
+                  <h2 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-white">Recent Completed Examinations</h2>
                 </div>
                 <div className="divide-y divide-slate-200 dark:divide-slate-800">
                   {overview.recentResults.map((r) => (
                     <div key={r.id} className="flex items-center justify-between px-4 py-3 text-sm">
                       <span className="font-medium">{r.examTitle}</span>
-                      <span className="font-mono text-xs font-bold text-[#1D4ED8]">{r.scoreOutOf400}/400 ({r.percentage}%)</span>
+                      <span className="font-mono text-xs font-bold text-[#15803D]">{r.scoreOutOf400}/400 ({r.percentage}%)</span>
                     </div>
                   ))}
                 </div>
@@ -337,7 +337,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                   <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
                     {students.map((s) => (
                       <tr key={s.id}>
-                        <td className="px-4 py-3 font-mono text-xs font-bold text-[#1D4ED8]">{s.registrationNumber}</td>
+                        <td className="px-4 py-3 font-mono text-xs font-bold text-[#0B5E2E] dark:text-emerald-400">{s.registrationNumber}</td>
                         <td className="px-4 py-3">
                           <p className="font-semibold">{s.fullName}</p>
                           <p className="text-xs text-slate-500">{s.email}</p>
@@ -394,7 +394,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                       <h3 className="font-display text-lg font-bold">{selectedStudentDetail.student.fullName}</h3>
                       <button type="button" onClick={() => setSelectedStudentDetail(null)}><X className="h-5 w-5" /></button>
                     </div>
-                    <p className="mt-1 font-mono text-xs text-[#1D4ED8]">{selectedStudentDetail.student.registrationNumber}</p>
+                    <p className="mt-1 font-mono text-xs text-[#15803D]">{selectedStudentDetail.student.registrationNumber}</p>
                     <p className="mt-2 text-xs text-slate-600 dark:text-slate-400">
                       {selectedStudentDetail.student.email} · {selectedStudentDetail.student.phoneNumber} · {selectedStudentDetail.student.preferredInstitution}
                     </p>
@@ -458,7 +458,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
               <div className="flex justify-end">
                 <a
                   href="/api/admin/results/export"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#0A58ED] px-4 text-xs font-semibold text-white hover:bg-[#0847C4]"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]"
                 >
                   <Download className="h-4 w-4" /> Export CSV Report
                 </a>
@@ -480,7 +480,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                         <td className="px-4 py-3 font-mono text-xs">{r.registrationNumber}</td>
                         <td className="px-4 py-3 text-xs font-semibold">{r.studentName}</td>
                         <td className="px-4 py-3 text-xs">{r.examTitle}</td>
-                        <td className="px-4 py-3 text-right font-mono text-xs font-bold text-[#1D4ED8]">{r.scoreOutOf400}</td>
+                        <td className="px-4 py-3 text-right font-mono text-xs font-bold text-[#0B5E2E] dark:text-emerald-400">{r.scoreOutOf400}</td>
                         <td className="px-4 py-3 text-right font-mono text-xs font-bold text-emerald-700">{r.percentage}%</td>
                       </tr>
                     ))}
@@ -503,7 +503,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                 }}
                 className="space-y-3 rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
               >
-                <h2 className="font-display text-base font-bold text-[#0F2447] dark:text-white">Publish Notice</h2>
+                <h2 className="font-display text-base font-bold text-[#0B5E2E] dark:text-white">Publish Notice</h2>
                 <input
                   required
                   placeholder="Notice Title"
@@ -523,7 +523,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                   <input type="checkbox" checked={annForm.isPinned} onChange={(e) => setAnnForm((f) => ({ ...f, isPinned: e.target.checked }))} />
                   Show on student home screen
                 </label>
-                <button type="submit" className="min-h-[40px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white">Publish Notice</button>
+                <button type="submit" className="min-h-[40px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">Publish Notice</button>
               </form>
 
               <div className="divide-y divide-slate-200 rounded-lg border border-slate-300 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
@@ -567,7 +567,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                 }}
                 className="space-y-3 rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
               >
-                <h2 className="font-display text-base font-bold text-[#0F2447] dark:text-white">Send Message</h2>
+                <h2 className="font-display text-base font-bold text-[#0B5E2E] dark:text-white">Send Message</h2>
                 <select
                   value={notifForm.targetUserId}
                   onChange={(e) => setNotifForm((f) => ({ ...f, targetUserId: e.target.value }))}
@@ -593,7 +593,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                   onChange={(e) => setNotifForm((f) => ({ ...f, message: e.target.value }))}
                   className="w-full rounded-md border border-slate-300 p-3 text-sm dark:border-slate-700 dark:bg-slate-800"
                 />
-                <button type="submit" className="min-h-[40px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white">Send Message</button>
+                <button type="submit" className="min-h-[40px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534]">Send Message</button>
               </form>
 
               <div className="divide-y divide-slate-200 rounded-lg border border-slate-300 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
@@ -616,7 +616,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                 </div>
                 <div className="p-5">
                   <p className="text-xs text-slate-500">Average UTME Score</p>
-                  <p className="mt-1 font-mono text-2xl font-bold text-[#1D4ED8]">{reports.averageScoreOutOf400}/400</p>
+                  <p className="mt-1 font-mono text-2xl font-bold text-[#15803D]">{reports.averageScoreOutOf400}/400</p>
                 </div>
               </div>
               <div className="overflow-x-auto rounded-lg border border-slate-300 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -658,7 +658,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                 <input required type="email" placeholder="Email" value={newAdminForm.email} onChange={(e) => setNewAdminForm((f) => ({ ...f, email: e.target.value }))} className="h-11 rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800" />
                 <input required placeholder="Username" value={newAdminForm.username} onChange={(e) => setNewAdminForm((f) => ({ ...f, username: e.target.value }))} className="h-11 rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800" />
                 <input required type="password" minLength={8} placeholder="Password" value={newAdminForm.password} onChange={(e) => setNewAdminForm((f) => ({ ...f, password: e.target.value }))} className="h-11 rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800" />
-                <button type="submit" className="min-h-[42px] rounded-md bg-[#0F2447] px-4 text-xs font-semibold text-white sm:col-span-2">Create Admin</button>
+                <button type="submit" className="min-h-[42px] rounded-md bg-[#15803D] px-4 text-xs font-semibold text-white hover:bg-[#166534] sm:col-span-2">Create Admin</button>
               </form>
 
               <div className="divide-y divide-slate-200 rounded-lg border border-slate-300 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
@@ -700,7 +700,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                     <tr key={l.id}>
                       <td className="px-4 py-2.5 font-mono text-slate-500">{new Date(l.createdAt).toLocaleString()}</td>
                       <td className="px-4 py-2.5">{l.actorEmail} ({l.actorRole})</td>
-                      <td className="px-4 py-2.5 font-mono font-semibold text-[#1D4ED8]">{l.action}</td>
+                      <td className="px-4 py-2.5 font-mono font-semibold text-[#15803D]">{l.action}</td>
                       <td className="px-4 py-2.5">{l.entityType}</td>
                     </tr>
                   ))}
@@ -723,7 +723,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
               }}
               className="max-w-2xl space-y-4 rounded-lg border border-slate-300 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
             >
-              <h2 className="font-display text-lg font-bold text-[#0F2447] dark:text-white">Application Settings</h2>
+              <h2 className="font-display text-lg font-bold text-[#0B5E2E] dark:text-white">Application Settings</h2>
               <div>
                 <label className="mb-1 block text-xs font-semibold">Application Name</label>
                 <input value={settings.siteName} onChange={(e) => setSettings({ ...settings, siteName: e.target.value })} className="h-11 w-full rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800" />
@@ -751,7 +751,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
                 Allow students to review answers after submission
               </label>
               {settingsMsg && <p className="text-xs font-semibold text-emerald-700">{settingsMsg}</p>}
-              <button type="submit" className="min-h-[42px] rounded-md bg-[#0F2447] px-5 text-sm font-semibold text-white">Save Settings</button>
+              <button type="submit" className="min-h-[42px] rounded-md bg-[#15803D] px-5 text-sm font-semibold text-white hover:bg-[#166534]">Save Settings</button>
             </form>
           )}
           </main>

@@ -7,7 +7,7 @@ interface SendEmailParams {
 
 export async function sendTransactionalEmail(params: SendEmailParams): Promise<{ sent: boolean; provider: string }> {
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const from = process.env.SMTP_FROM_EMAIL?.trim() || 'Acadet JAMB CBT <no-reply@acadetjamb.com>';
+  const from = process.env.SMTP_FROM_EMAIL?.trim() || 'ACADET PRE JAMB CBT <no-reply@acadetjamb.com>';
 
   if (!apiKey) {
     console.log(`[email:dev-preview] To=${params.to} | Subject="${params.subject}" (RESEND_API_KEY not configured)`);

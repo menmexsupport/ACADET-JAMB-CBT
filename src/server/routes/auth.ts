@@ -114,9 +114,9 @@ router.post('/auth/register', async (req, res) => {
     const verifyUrl = `${appBase}/verify-email?token=${raw}`;
     await sendTransactionalEmail({
       to: created.email,
-      subject: 'Verify your Acadet JAMB CBT student account',
-      html: `<p>Welcome to Acadet JAMB CBT, ${created.fullName}!</p><p>Your Student Registration Number is <strong>${created.registrationNumber}</strong>.</p><p><a href="${verifyUrl}">Click here to verify your email address</a></p>`,
-      text: `Welcome to Acadet JAMB CBT! Reg No: ${created.registrationNumber}. Verify your email: ${verifyUrl}`,
+      subject: 'Verify your ACADET PRE JAMB CBT student account',
+      html: `<p>Welcome to ACADET PRE JAMB CBT, ${created.fullName}!</p><p>Your Student Registration Number is <strong>${created.registrationNumber}</strong>.</p><p><a href="${verifyUrl}">Click here to verify your email address</a></p>`,
+      text: `Welcome to ACADET PRE JAMB CBT! Reg No: ${created.registrationNumber}. Verify your email: ${verifyUrl}`,
     });
 
     const token = signAuthToken({
@@ -502,9 +502,9 @@ router.post('/auth/resend-verification', requireStudentAuth, async (req: AuthReq
   const verifyUrl = `${appBase}/verify-email?token=${raw}`;
   const result = await sendTransactionalEmail({
     to: student.email,
-    subject: 'Verify your Acadet JAMB CBT email address',
+    subject: 'Verify your ACADET PRE JAMB CBT email address',
     html: `<p>Hello ${student.fullName},</p><p><a href="${verifyUrl}">Verify my email address</a></p>`,
-    text: `Verify your Acadet JAMB CBT email: ${verifyUrl}`,
+    text: `Verify your ACADET PRE JAMB CBT email: ${verifyUrl}`,
   });
 
   res.json({
@@ -576,9 +576,9 @@ router.post('/auth/forgot-password', async (req, res) => {
     const resetUrl = `${appBase}/reset-password?token=${raw}`;
     await sendTransactionalEmail({
       to: student.email,
-      subject: 'Acadet JAMB CBT Password Reset (Expires in 20 minutes)',
+      subject: 'ACADET PRE JAMB CBT Password Reset (Expires in 20 minutes)',
       html: `<p>Hello ${student.fullName},</p><p><a href="${resetUrl}">Reset your password</a> (valid for 20 minutes).</p>`,
-      text: `Reset your Acadet JAMB CBT password: ${resetUrl}`,
+      text: `Reset your ACADET PRE JAMB CBT password: ${resetUrl}`,
     });
   }
 

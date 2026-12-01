@@ -125,7 +125,7 @@ const CORE_FEATURES = [
 
 const ROUTE_TITLES: Record<PublicRoute, string> = {
   '/': 'CBT Examination Workstation',
-  '/about': 'About Pre-JAMB Academy CBT',
+  '/about': 'About ACADET PRE JAMB CBT',
   '/how-it-works': 'How the CBT App Works',
   '/subjects': 'UTME Subjects & Combinations',
   '/features': 'CBT Application Modules',
@@ -377,9 +377,9 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
     ['/register', '/how-it-works', '/features', '/faq', '/about', '/contact', '/forgot-password'].includes(route);
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#F1F5F9] text-[#0F172A]">
-      {/* Deep Royal Navy Top Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#07275B] bg-[#0B3578] text-white shadow-xs">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F3F6F4] text-[#0F172A]">
+      {/* Deep Institutional Green Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[#073B1C] bg-[#0B5E2E] text-white shadow-xs">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-16">
           <div className="flex min-w-0 items-center gap-3">
             {route !== '/' ? (
@@ -406,9 +406,9 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               className="min-w-0 text-left"
             >
               <span className="block truncate font-display text-[16px] font-bold tracking-tight text-white sm:text-[17px]">
-                Acadet CBT
+                ACADET PRE JAMB CBT
               </span>
-              <span className="hidden text-[11px] italic text-blue-200 sm:block">
+              <span className="hidden text-[11px] italic text-emerald-200 sm:block">
                 ...Learn, Practice, Excel
               </span>
             </button>
@@ -424,8 +424,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   onClick={() => go(item.path)}
                   className={`whitespace-nowrap shrink-0 text-[13px] transition-colors ${
                     active
-                      ? 'font-bold text-white underline decoration-[#60A5FA] decoration-2 underline-offset-4'
-                      : 'font-medium text-blue-100 hover:text-white'
+                      ? 'font-bold text-white underline decoration-[#6EE7B7] decoration-2 underline-offset-4'
+                      : 'font-medium text-emerald-100 hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -447,7 +447,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
             <button
               type="button"
               onClick={() => go('/register')}
-              className="hidden h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#0A58ED] px-3.5 text-xs sm:text-[13px] font-bold text-white whitespace-nowrap shadow-xs transition-colors hover:bg-[#0847C4] sm:inline-flex"
+              className="hidden h-10 shrink-0 items-center gap-1.5 rounded-lg bg-[#15803D] px-3.5 text-xs sm:text-[13px] font-bold text-white whitespace-nowrap shadow-xs transition-colors hover:bg-[#166534] sm:inline-flex"
             >
               <UserPlus className="h-3.5 w-3.5" />
               <span>Create Account</span>
@@ -470,12 +470,12 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
             className="w-full rounded-t-2xl border-t border-[#CBD5E1] bg-white pb-[env(safe-area-inset-bottom)] shadow-lg"
           >
             <div className="p-3.5 pb-2">
-              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#CFE0FA] bg-[#EEF4FF] p-3">
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-[#C5E5D1] bg-[#ECFDF5] p-3">
                 <div className="flex min-w-0 items-center gap-2.5">
                   <BrandEmblem sizeClass="h-9 w-9" />
                   <div className="min-w-0">
-                    <p className="truncate font-display text-[15px] font-bold text-[#0B3578]">
-                      Acadet CBT Portal
+                    <p className="truncate font-display text-[15px] font-bold text-[#0B5E2E]">
+                      ACADET PRE JAMB CBT
                     </p>
                     <p className="text-xs text-[#475569]">UTME Practice &amp; Mock System</p>
                   </div>
@@ -484,7 +484,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   type="button"
                   onClick={() => setMobileMoreOpen(false)}
                   aria-label="Close menu"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#CFE0FA] bg-white text-[#334155] hover:bg-blue-50"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#C5E5D1] bg-white text-[#334155] hover:bg-emerald-50"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -510,15 +510,15 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       onClick={() => go(item.path)}
                       className={`flex min-h-[54px] items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-[13px] transition-colors ${
                         active
-                          ? 'border-[#0A58ED] bg-[#EEF4FF] font-bold text-[#0A58ED]'
+                          ? 'border-[#15803D] bg-[#ECFDF5] font-bold text-[#15803D]'
                           : 'border-[#E2E8F0] bg-white font-semibold text-[#1E293B] hover:bg-[#F8FAFC]'
                       }`}
                     >
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           active
-                            ? 'bg-[#0A58ED] text-white'
-                            : 'border border-[#CFE0FA] bg-[#EEF4FF] text-[#0A58ED]'
+                            ? 'bg-[#15803D] text-white'
+                            : 'border border-[#C5E5D1] bg-[#ECFDF5] text-[#15803D]'
                         }`}
                       >
                         <Icon className="h-4 w-4" strokeWidth={1.9} />
@@ -530,7 +530,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">
-                <div className="flex items-center gap-3 text-xs font-semibold text-[#0B3578]">
+                <div className="flex items-center gap-3 text-xs font-semibold text-[#0B5E2E]">
                   <button
                     type="button"
                     onClick={() => {
@@ -562,14 +562,14 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
       <main className="flex-1 pb-20 lg:pb-8">
         {route === '/' && (
           <div className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6 sm:py-6">
-            {/* Soft Sky-Blue Welcome Hero Card */}
-            <section className="overflow-hidden rounded-xl border border-[#CFE0FA] bg-gradient-to-r from-[#EBF2FF] via-[#F4F8FF] to-[#E5EEFE] px-5 py-5 shadow-xs sm:px-7 sm:py-6">
+            {/* Soft Mint-Green Welcome Hero Card */}
+            <section className="overflow-hidden rounded-xl border border-[#C5E5D1] bg-gradient-to-r from-[#EAF7EF] via-[#F3FBF6] to-[#E2F4E9] px-5 py-5 shadow-xs sm:px-7 sm:py-6">
               <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2.5">
                     <BrandEmblem sizeClass="h-8 w-8" />
                     <h1 className="font-display text-[22px] leading-snug font-bold tracking-tight text-[#0F172A] sm:text-[26px]">
-                      Welcome to Acadet CBT
+                      Welcome to ACADET PRE JAMB CBT
                     </h1>
                   </div>
                   <p className="mt-1.5 max-w-xl text-sm sm:text-[15px] leading-relaxed text-[#334155]">
@@ -579,7 +579,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     <button
                       type="button"
                       onClick={() => setShowSampleCbt(true)}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#0A58ED] px-4.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#0847C4]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg bg-[#15803D] px-4.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-[#166534]"
                     >
                       <Play className="h-4 w-4" />
                       <span>Launch Sample CBT</span>
@@ -587,7 +587,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     <button
                       type="button"
                       onClick={() => go('/register')}
-                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#0B3578]/25 bg-white px-4 text-sm font-bold text-[#0B3578] shadow-2xs transition-colors hover:bg-[#EEF4FF]"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#0B5E2E]/25 bg-white px-4 text-sm font-bold text-[#0B5E2E] shadow-2xs transition-colors hover:bg-[#ECFDF5]"
                     >
                       <UserPlus className="h-4 w-4" />
                       <span>Create Account</span>
@@ -597,7 +597,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       onClick={() => go('/login')}
                       className="inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-[#CBD5E1] bg-white px-4 text-sm font-semibold text-[#0F172A] transition-colors hover:bg-slate-50"
                     >
-                      <LogIn className="h-4 w-4 text-[#0A58ED]" />
+                      <LogIn className="h-4 w-4 text-[#15803D]" />
                       <span>Candidate Login</span>
                     </button>
                   </div>
@@ -614,16 +614,16 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               <button
                 type="button"
                 onClick={() => setShowSampleCbt(true)}
-                className="group flex flex-col items-center justify-between rounded-xl bg-[#0A58ED] p-5 text-center text-white shadow-xs transition-colors hover:bg-[#0847C4]"
+                className="group flex flex-col items-center justify-between rounded-xl bg-[#15803D] p-5 text-center text-white shadow-xs transition-colors hover:bg-[#166534]"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/15 text-white">
                   <Monitor className="h-5 w-5" strokeWidth={2} />
                 </span>
                 <div className="mt-3.5">
                   <h2 className="font-display text-base font-bold text-white">Start Sample CBT</h2>
-                  <p className="mt-1 text-xs sm:text-[13px] text-blue-100">Try the live 4-subject UTME interface</p>
+                  <p className="mt-1 text-xs sm:text-[13px] text-emerald-100">Try the live 4-subject UTME interface</p>
                 </div>
-                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#0A58ED] transition-transform group-hover:translate-x-0.5">
+                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#15803D] transition-transform group-hover:translate-x-0.5">
                   <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                 </span>
               </button>
@@ -631,9 +631,9 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               <button
                 type="button"
                 onClick={() => go('/subjects')}
-                className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#0A58ED]/50 hover:bg-[#F8FAFF]"
+                className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#15803D]/50 hover:bg-[#F3FBF6]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0A58ED]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D]">
                   <BookOpen className="h-5 w-5" strokeWidth={2} />
                 </span>
                 <div className="mt-3.5">
@@ -642,7 +642,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     Explore {overview?.stats.subjectsCount ?? 25} JAMB subjects &amp; combos
                   </p>
                 </div>
-                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B3578] text-white transition-transform group-hover:translate-x-0.5">
+                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B5E2E] text-white transition-transform group-hover:translate-x-0.5">
                   <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                 </span>
               </button>
@@ -650,16 +650,16 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               <button
                 type="button"
                 onClick={() => go('/register')}
-                className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#0A58ED]/50 hover:bg-[#F8FAFF]"
+                className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#15803D]/50 hover:bg-[#F3FBF6]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0A58ED]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D]">
                   <UserPlus className="h-5 w-5" strokeWidth={2} />
                 </span>
                 <div className="mt-3.5">
                   <h2 className="font-display text-base font-bold text-[#0F172A]">Create Account</h2>
                   <p className="mt-1 text-xs sm:text-[13px] text-[#475569]">Get your candidate registration code</p>
                 </div>
-                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B3578] text-white transition-transform group-hover:translate-x-0.5">
+                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B5E2E] text-white transition-transform group-hover:translate-x-0.5">
                   <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                 </span>
               </button>
@@ -667,31 +667,31 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               <button
                 type="button"
                 onClick={() => go('/login')}
-                className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5F2] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#0A58ED]/50 hover:bg-[#F8FAFF]"
+                className="group flex flex-col items-center justify-between rounded-xl border border-[#DCE5DF] bg-white p-5 text-center shadow-xs transition-colors hover:border-[#15803D]/50 hover:bg-[#F3FBF6]"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EEF4FF] text-[#0A58ED]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#ECFDF5] text-[#15803D]">
                   <LogIn className="h-5 w-5" strokeWidth={2} />
                 </span>
                 <div className="mt-3.5">
                   <h2 className="font-display text-base font-bold text-[#0F172A]">Candidate Login</h2>
                   <p className="mt-1 text-xs sm:text-[13px] text-[#475569]">Access mocks, results &amp; study notes</p>
                 </div>
-                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B3578] text-white transition-transform group-hover:translate-x-0.5">
+                <span className="mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-[#0B5E2E] text-white transition-transform group-hover:translate-x-0.5">
                   <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
                 </span>
               </button>
             </section>
 
             {/* Interactive 4-Subject CBT Simulator Setup */}
-            <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0B3578] px-5 py-3.5 text-white">
+            <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0B5E2E] px-5 py-3.5 text-white">
                 <div className="flex items-center gap-2.5">
-                  <Monitor className="h-4.5 w-4.5 shrink-0 text-blue-200" strokeWidth={1.9} />
+                  <Monitor className="h-4.5 w-4.5 shrink-0 text-emerald-200" strokeWidth={1.9} />
                   <div>
                     <h2 className="font-display text-[15px] sm:text-base font-bold">
                       Quick CBT Exam Configuration
                     </h2>
-                    <p className="text-xs text-blue-200">
+                    <p className="text-xs text-emerald-200">
                       Use of English is compulsory. Pick a course preset or three electives.
                     </p>
                   </div>
@@ -699,7 +699,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 <button
                   type="button"
                   onClick={() => setShowSampleCbt(true)}
-                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#0A58ED] px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-colors hover:bg-[#0847C4]"
+                  className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg bg-[#15803D] px-4 text-xs sm:text-[13px] font-bold text-white shadow-xs transition-colors hover:bg-[#166534]"
                 >
                   <Monitor className="h-4 w-4" />
                   <span>Open Exam Hall ({resolvedSampleSubjects.length}/4)</span>
@@ -711,10 +711,10 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   {resolvedSampleSubjects.map((sub, idx) => (
                     <div
                       key={sub.code}
-                      className="flex min-h-[44px] items-center justify-between rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3.5 py-2"
+                      className="flex min-h-[44px] items-center justify-between rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] px-3.5 py-2"
                     >
                       <span className="truncate text-[13px] sm:text-sm font-semibold text-[#0F172A]">{sub.name}</span>
-                      <span className="ml-2 shrink-0 rounded border border-[#CFE0FA] bg-white px-1.5 py-0.5 font-mono text-xs font-bold text-[#0B3578]">
+                      <span className="ml-2 shrink-0 rounded border border-[#C5E5D1] bg-white px-1.5 py-0.5 font-mono text-xs font-bold text-[#0B5E2E]">
                         {idx === 0 ? 'COMP' : sub.code}
                       </span>
                     </div>
@@ -730,7 +730,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                           key={combo.id}
                           type="button"
                           onClick={() => applyCombination(combo.subjectCodes)}
-                          className="min-h-[36px] rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs sm:text-[13px] font-semibold text-[#0F172A] transition-colors hover:border-[#0A58ED] hover:bg-[#EEF4FF] hover:text-[#0B3578]"
+                          className="min-h-[36px] rounded-lg border border-[#CBD5E1] bg-[#F8FAFC] px-3 text-xs sm:text-[13px] font-semibold text-[#0F172A] transition-colors hover:border-[#15803D] hover:bg-[#ECFDF5] hover:text-[#0B5E2E]"
                         >
                           {combo.name}
                         </button>
@@ -747,7 +747,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     <button
                       type="button"
                       onClick={() => go('/subjects')}
-                      className="text-xs sm:text-[13px] font-bold text-[#0A58ED] hover:underline"
+                      className="text-xs sm:text-[13px] font-bold text-[#15803D] hover:underline"
                     >
                       Full Subject Directory
                     </button>
@@ -767,14 +767,14 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                             onClick={() => toggleSampleElective(sub.code)}
                             className={`flex min-h-[42px] items-center justify-between rounded-lg border px-3 py-2 text-left text-xs sm:text-[13px] transition-colors ${
                               selected
-                                ? 'border-[#0A58ED] bg-[#0A58ED] font-bold text-white'
-                                : 'border-[#E2E8F0] bg-[#F8FAFC] font-medium text-[#0F172A] hover:border-[#0A58ED]'
+                                ? 'border-[#15803D] bg-[#15803D] font-bold text-white'
+                                : 'border-[#E2E8F0] bg-[#F8FAFC] font-medium text-[#0F172A] hover:border-[#15803D]'
                             }`}
                           >
                             <span className="truncate">{sub.name}</span>
                             <span
                               className={`ml-1.5 shrink-0 font-mono text-xs ${
-                                selected ? 'text-blue-100' : 'text-[#0B3578]'
+                                selected ? 'text-emerald-100' : 'text-[#0B5E2E]'
                               }`}
                             >
                               {sub.code}
@@ -788,18 +788,18 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               </div>
             </section>
 
-            {/* 2-Column Deep Navy Header Cards: Modules & Candidate Guide */}
+            {/* 2-Column Deep Institutional Green Header Cards: Modules & Candidate Guide */}
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <section className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-7">
-                <div className="flex items-center justify-between bg-[#0B3578] px-5 py-3 text-white">
+              <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-7">
+                <div className="flex items-center justify-between bg-[#0B5E2E] px-5 py-3 text-white">
                   <div className="flex items-center gap-2.5">
-                    <Sliders className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+                    <Sliders className="h-4 w-4 text-emerald-200" strokeWidth={1.9} />
                     <h2 className="font-display text-[15px] font-bold">CBT Application Modules</h2>
                   </div>
                   <button
                     type="button"
                     onClick={() => go('/features')}
-                    className="text-xs font-semibold text-blue-200 hover:text-white hover:underline"
+                    className="text-xs font-semibold text-emerald-200 hover:text-white hover:underline"
                   >
                     View Details
                   </button>
@@ -810,7 +810,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     return (
                       <div key={feat.title} className="p-4 sm:p-5">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#EEF4FF] text-[#0A58ED]">
+                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#15803D]">
                             <Icon className="h-4 w-4" strokeWidth={1.9} />
                           </span>
                           <h3 className="text-sm font-bold text-[#0F172A]">{feat.title}</h3>
@@ -822,17 +822,17 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 </div>
               </section>
 
-              <section className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:col-span-5">
+              <section className="flex flex-col justify-between overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:col-span-5">
                 <div>
-                  <div className="flex items-center justify-between bg-[#0B3578] px-5 py-3 text-white">
+                  <div className="flex items-center justify-between bg-[#0B5E2E] px-5 py-3 text-white">
                     <div className="flex items-center gap-2.5">
-                      <HelpCircle className="h-4 w-4 text-blue-200" strokeWidth={1.9} />
+                      <HelpCircle className="h-4 w-4 text-emerald-200" strokeWidth={1.9} />
                       <h2 className="font-display text-[15px] font-bold">Candidate Guide &amp; Support</h2>
                     </div>
                     <button
                       type="button"
                       onClick={() => go('/faq')}
-                      className="text-xs font-semibold text-blue-200 hover:text-white hover:underline"
+                      className="text-xs font-semibold text-emerald-200 hover:text-white hover:underline"
                     >
                       All FAQs
                     </button>
@@ -866,7 +866,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   <span className="font-medium text-[#475569]">
                     {overview?.settings.supportEmail || 'support@acadetjamb.com'}
                   </span>
-                  <div className="flex items-center gap-3 font-bold text-[#0B3578]">
+                  <div className="flex items-center gap-3 font-bold text-[#0B5E2E]">
                     <button type="button" onClick={() => setPolicyModal('privacy')} className="hover:underline">
                       Privacy
                     </button>
@@ -885,22 +885,22 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/about' && (
             <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
-                  <h2 className="font-display text-lg font-bold">About Acadet CBT</h2>
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
+                  <h2 className="font-display text-lg font-bold">About ACADET PRE JAMB CBT</h2>
                 </div>
                 <div className="p-6">
                   <p className="text-sm leading-relaxed text-[#334155]">
-                    Acadet CBT is a computer-based testing application designed to help UTME candidates prepare smart, practise well, and score higher under authentic JAMB examination conditions.
+                    ACADET PRE JAMB CBT is a computer-based testing application designed to help UTME candidates prepare smart, practise well, and score higher under authentic JAMB examination conditions.
                   </p>
                   <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                    <div className="rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-4">
+                    <div className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
                       <h3 className="text-sm font-bold text-[#0F172A]">Authentic CBT Format</h3>
                       <p className="mt-1 text-sm text-[#475569]">
                         Practise with four subjects (Use of English plus three electives), a colour-coded question palette, question marking, and an on-screen calculator.
                       </p>
                     </div>
-                    <div className="rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-4">
+                    <div className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
                       <h3 className="text-sm font-bold text-[#0F172A]">Fair Grading &amp; Clear Sources</h3>
                       <p className="mt-1 text-sm text-[#475569]">
                         Answers remain locked on the server until submission. Every question clearly states whether it is a Practice Question or a Verified Past Question.
@@ -914,15 +914,15 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/how-it-works' && (
             <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">How It Works</h2>
                 </div>
                 <div className="p-6">
                   <p className="text-sm text-[#475569]">
                     Follow these four steps to prepare for your UTME examination.
                   </p>
-                  <div className="mt-5 divide-y divide-[#E2E8F0] rounded-xl border border-[#DCE5F2]">
+                  <div className="mt-5 divide-y divide-[#E2E8F0] rounded-xl border border-[#DCE5DF]">
                     {[
                       ['1. Create Your Account', 'Register with your name, email, target year, and intended course to receive your candidate registration code.'],
                       ['2. Select Your Four Subjects', 'Use of English is included automatically. Pick three other subjects or choose a course combination.'],
@@ -930,7 +930,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       ['4. Check Your Results', 'Submit to see your total score out of 400, your subject-by-subject scores, and answer explanations.'],
                     ].map(([title, desc]) => (
                       <div key={title} className="p-4 sm:p-5">
-                        <h3 className="text-sm font-bold text-[#0B3578]">{title}</h3>
+                        <h3 className="text-sm font-bold text-[#0B5E2E]">{title}</h3>
                         <p className="mt-1 text-sm text-[#475569]">{desc}</p>
                       </div>
                     ))}
@@ -942,10 +942,10 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/subjects' && (
             <section className="mx-auto max-w-6xl space-y-5 px-4 py-6 sm:px-6">
-              <div className="rounded-xl border border-[#DCE5F2] bg-white p-5 sm:p-6 shadow-xs">
+              <div className="rounded-xl border border-[#DCE5DF] bg-white p-5 sm:p-6 shadow-xs">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div>
-                    <h2 className="font-display text-xl font-bold text-[#0B3578]">
+                    <h2 className="font-display text-xl font-bold text-[#0B5E2E]">
                       Available JAMB Subjects ({overview?.subjects.length ?? 25})
                     </h2>
                     <p className="mt-1 text-sm text-[#475569]">
@@ -960,8 +960,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         onClick={() => setSubjectCategory(cat)}
                         className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-semibold whitespace-nowrap transition-colors ${
                           subjectCategory === cat
-                            ? 'border-[#0A58ED] bg-[#0A58ED] text-white'
-                            : 'border-[#DCE5F2] bg-white text-[#334155] hover:bg-[#F8FAFC]'
+                            ? 'border-[#15803D] bg-[#15803D] text-white'
+                            : 'border-[#DCE5DF] bg-white text-[#334155] hover:bg-[#F8FAFC]'
                         }`}
                       >
                         {cat}
@@ -980,7 +980,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     <button
                       type="button"
                       onClick={() => loadOverview(2)}
-                      className="mt-3 rounded-lg bg-[#0A58ED] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0847C4]"
+                      className="mt-3 rounded-lg bg-[#15803D] px-4 py-2 text-xs font-semibold text-white hover:bg-[#166534]"
                     >
                       Try Again
                     </button>
@@ -990,8 +990,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     {(overview?.subjects || [])
                       .filter((s) => subjectCategory === 'All' || s.category === subjectCategory)
                       .map((s) => (
-                        <div key={s.id} className="rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-4">
-                          <p className="font-mono text-xs font-semibold text-[#0A58ED]">
+                        <div key={s.id} className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
+                          <p className="font-mono text-xs font-semibold text-[#15803D]">
                             {s.code} · {s.isCompulsory ? 'Compulsory' : s.category}
                           </p>
                           <h3 className="mt-1 text-base font-bold text-[#0F172A]">{s.name}</h3>
@@ -1002,14 +1002,14 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 )}
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-5 py-3 text-white sm:px-6">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-5 py-3 text-white sm:px-6">
                   <h2 className="font-display text-base font-bold">Common Course Combinations</h2>
                 </div>
                 <div className="grid grid-cols-1 gap-3 p-5 sm:p-6 md:grid-cols-2">
                   {(overview?.combinations || []).map((c) => (
-                    <div key={c.id} className="rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-4">
-                      <p className="text-xs font-semibold text-[#0A58ED]">{c.faculty}</p>
+                    <div key={c.id} className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
+                      <p className="text-xs font-semibold text-[#15803D]">{c.faculty}</p>
                       <h3 className="mt-0.5 text-sm font-bold text-[#0F172A]">{c.name}</h3>
                       <p className="mt-1 font-mono text-xs font-semibold text-[#334155]">
                         {c.subjectCodes.join(' · ')}
@@ -1024,13 +1024,13 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/features' && (
             <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">Portal Features</h2>
                 </div>
                 <div className="grid grid-cols-1 gap-4 p-6 sm:grid-cols-2 lg:grid-cols-3">
                   {CORE_FEATURES.map((feat) => (
-                    <div key={feat.title} className="rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] p-4">
+                    <div key={feat.title} className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
                       <h3 className="text-sm font-bold text-[#0F172A]">{feat.title}</h3>
                       <p className="mt-1 text-sm text-[#475569]">{feat.desc}</p>
                     </div>
@@ -1042,12 +1042,12 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/faq' && (
             <section className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">Frequently Asked Questions</h2>
                 </div>
                 <div className="p-6">
-                  <div className="divide-y divide-[#E2E8F0] rounded-xl border border-[#DCE5F2]">
+                  <div className="divide-y divide-[#E2E8F0] rounded-xl border border-[#DCE5DF]">
                     {FAQ_ITEMS.map((item, idx) => (
                       <div key={item.q}>
                         <button
@@ -1077,8 +1077,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/contact' && (
             <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">Contact Support</h2>
                 </div>
                 <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
@@ -1107,7 +1107,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                           required
                           value={contactForm.fullName}
                           onChange={(e) => setContactForm((f) => ({ ...f, fullName: e.target.value }))}
-                          className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                          className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                         />
                       </div>
                       <div>
@@ -1117,7 +1117,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                           required
                           value={contactForm.email}
                           onChange={(e) => setContactForm((f) => ({ ...f, email: e.target.value }))}
-                          className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                          className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1127,7 +1127,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         required
                         value={contactForm.subject}
                         onChange={(e) => setContactForm((f) => ({ ...f, subject: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1137,7 +1137,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         rows={4}
                         value={contactForm.message}
                         onChange={(e) => setContactForm((f) => ({ ...f, message: e.target.value }))}
-                        className="w-full rounded-lg border border-[#CBD5E1] p-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="w-full rounded-lg border border-[#CBD5E1] p-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     {contactStatus && (
@@ -1147,7 +1147,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     )}
                     <button
                       type="submit"
-                      className="min-h-[44px] rounded-lg bg-[#0A58ED] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#0847C4]"
+                      className="min-h-[44px] rounded-lg bg-[#15803D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#166534]"
                     >
                       Send Message
                     </button>
@@ -1159,12 +1159,12 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/login' && (
             <section className="mx-auto max-w-md px-4 py-8">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">
                     {loginMode === 'admin' ? 'Administrator Login' : 'Candidate Login'}
                   </h2>
-                  <p className="mt-0.5 text-xs text-blue-100">
+                  <p className="mt-0.5 text-xs text-emerald-100">
                     {loginMode === 'admin'
                       ? 'Log in to manage questions, subjects, and student records.'
                       : 'Log in with your email, username, or registration code.'}
@@ -1172,7 +1172,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 </div>
 
                 <div className="p-6">
-                  <div className="mb-5 grid grid-cols-2 gap-1 rounded-lg border border-[#DCE5F2] bg-[#F1F5F9] p-1">
+                  <div className="mb-5 grid grid-cols-2 gap-1 rounded-lg border border-[#DCE5DF] bg-[#F3F6F4] p-1">
                     <button
                       type="button"
                       onClick={() => {
@@ -1180,7 +1180,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         setAuthError(null);
                       }}
                       className={`min-h-[38px] rounded-md text-xs font-bold transition-colors ${
-                        loginMode === 'student' ? 'bg-[#0A58ED] text-white shadow-xs' : 'text-[#475569] hover:text-[#0F172A]'
+                        loginMode === 'student' ? 'bg-[#15803D] text-white shadow-xs' : 'text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       Student Login
@@ -1192,7 +1192,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         setAuthError(null);
                       }}
                       className={`min-h-[38px] rounded-md text-xs font-bold transition-colors ${
-                        loginMode === 'admin' ? 'bg-[#0A58ED] text-white shadow-xs' : 'text-[#475569] hover:text-[#0F172A]'
+                        loginMode === 'admin' ? 'bg-[#15803D] text-white shadow-xs' : 'text-[#475569] hover:text-[#0F172A]'
                       }`}
                     >
                       Administrator
@@ -1209,7 +1209,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={identifier}
                         onChange={(e) => setIdentifier(e.target.value)}
                         placeholder={loginMode === 'admin' ? 'Enter admin email or username' : 'Enter email or registration code'}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1220,7 +1220,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
 
@@ -1233,7 +1233,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                     <button
                       type="submit"
                       disabled={authLoading}
-                      className="min-h-[44px] w-full rounded-lg bg-[#0A58ED] py-2.5 text-sm font-bold text-white hover:bg-[#0847C4] disabled:opacity-60"
+                      className="min-h-[44px] w-full rounded-lg bg-[#15803D] py-2.5 text-sm font-bold text-white hover:bg-[#166534] disabled:opacity-60"
                     >
                       {authLoading ? 'Logging in...' : 'Login'}
                     </button>
@@ -1241,7 +1241,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
                   {loginMode === 'student' && (
                     <div className="mt-5 flex items-center justify-between border-t border-[#E2E8F0] pt-4 text-xs">
-                      <button type="button" onClick={() => go('/forgot-password')} className="font-semibold text-[#0A58ED] hover:underline">
+                      <button type="button" onClick={() => go('/forgot-password')} className="font-semibold text-[#15803D] hover:underline">
                         Forgot password?
                       </button>
                       <button type="button" onClick={() => go('/register')} className="font-semibold text-[#0F172A] hover:underline">
@@ -1256,11 +1256,11 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/register' && (
             <section className="mx-auto max-w-2xl px-4 py-6">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">Create Candidate Account</h2>
-                  <p className="mt-0.5 text-xs text-blue-100">
-                    Complete your registration details below to open your Acadet CBT student portal.
+                  <p className="mt-0.5 text-xs text-emerald-100">
+                    Complete your registration details below to open your ACADET PRE JAMB CBT student portal.
                   </p>
                 </div>
 
@@ -1273,7 +1273,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={regForm.fullName}
                         onChange={(e) => setRegForm((f) => ({ ...f, fullName: e.target.value }))}
                         placeholder="Enter your full name"
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1283,7 +1283,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         required
                         value={regForm.email}
                         onChange={(e) => setRegForm((f) => ({ ...f, email: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1293,7 +1293,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={regForm.username}
                         onChange={(e) => setRegForm((f) => ({ ...f, username: e.target.value }))}
                         placeholder="Choose a username"
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1303,7 +1303,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={regForm.phoneNumber}
                         onChange={(e) => setRegForm((f) => ({ ...f, phoneNumber: e.target.value }))}
                         placeholder="08012345678"
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1311,7 +1311,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       <select
                         value={regForm.jambYear}
                         onChange={(e) => setRegForm((f) => ({ ...f, jambYear: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] bg-white px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       >
                         <option value="2026">2026 UTME</option>
                         <option value="2027">2027 UTME</option>
@@ -1325,7 +1325,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={regForm.intendedCourse}
                         onChange={(e) => setRegForm((f) => ({ ...f, intendedCourse: e.target.value }))}
                         placeholder="e.g. Medicine & Surgery"
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div>
@@ -1335,7 +1335,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         value={regForm.preferredInstitution}
                         onChange={(e) => setRegForm((f) => ({ ...f, preferredInstitution: e.target.value }))}
                         placeholder="e.g. University of Ibadan"
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
                     <div className="sm:col-span-2">
@@ -1346,7 +1346,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                         minLength={8}
                         value={regForm.password}
                         onChange={(e) => setRegForm((f) => ({ ...f, password: e.target.value }))}
-                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                        className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                       />
                     </div>
 
@@ -1360,7 +1360,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       <button
                         type="submit"
                         disabled={authLoading}
-                        className="min-h-[44px] w-full rounded-lg bg-[#0A58ED] py-2.5 text-sm font-bold text-white hover:bg-[#0847C4] disabled:opacity-60"
+                        className="min-h-[44px] w-full rounded-lg bg-[#15803D] py-2.5 text-sm font-bold text-white hover:bg-[#166534] disabled:opacity-60"
                       >
                         {authLoading ? 'Creating Account...' : 'Create Account'}
                       </button>
@@ -1369,7 +1369,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
                   <p className="mt-5 border-t border-[#E2E8F0] pt-4 text-center text-xs text-[#475569]">
                     Already have an account?{' '}
-                    <button type="button" onClick={() => go('/login')} className="font-bold text-[#0A58ED] hover:underline">
+                    <button type="button" onClick={() => go('/login')} className="font-bold text-[#15803D] hover:underline">
                       Login here
                     </button>
                   </p>
@@ -1380,8 +1380,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/forgot-password' && (
             <section className="mx-auto max-w-md px-4 py-8">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">Reset Password</h2>
                 </div>
                 <div className="p-6">
@@ -1393,19 +1393,19 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       value={forgotEmail}
                       onChange={(e) => setForgotEmail(e.target.value)}
                       placeholder="Enter your email address"
-                      className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                      className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                     />
                     {authSuccess && <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{authSuccess}</p>}
                     {authError && <p className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{authError}</p>}
                     <button
                       type="submit"
                       disabled={authLoading}
-                      className="min-h-[44px] w-full rounded-lg bg-[#0A58ED] py-2.5 text-sm font-bold text-white hover:bg-[#0847C4]"
+                      className="min-h-[44px] w-full rounded-lg bg-[#15803D] py-2.5 text-sm font-bold text-white hover:bg-[#166534]"
                     >
                       Send Reset Link
                     </button>
                   </form>
-                  <button type="button" onClick={() => go('/login')} className="mt-4 text-xs font-bold text-[#0A58ED] hover:underline">
+                  <button type="button" onClick={() => go('/login')} className="mt-4 text-xs font-bold text-[#15803D] hover:underline">
                     Back to Login
                   </button>
                 </div>
@@ -1415,8 +1415,8 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/reset-password' && (
             <section className="mx-auto max-w-md px-4 py-8">
-              <div className="overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs">
-                <div className="bg-[#0B3578] px-6 py-4 text-white">
+              <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">Choose a New Password</h2>
                 </div>
                 <div className="p-6">
@@ -1426,7 +1426,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       value={resetToken}
                       onChange={(e) => setResetToken(e.target.value)}
                       placeholder="Reset code"
-                      className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                      className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                     />
                     <input
                       type="password"
@@ -1435,11 +1435,11 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                       value={resetNewPassword}
                       onChange={(e) => setResetNewPassword(e.target.value)}
                       placeholder="New password (minimum 8 characters)"
-                      className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#0A58ED] focus:outline-none"
+                      className="h-11 w-full rounded-lg border border-[#CBD5E1] px-3 text-sm focus:border-[#15803D] focus:outline-none"
                     />
                     {authSuccess && <p className="rounded-lg bg-emerald-50 p-3 text-xs text-emerald-800">{authSuccess}</p>}
                     {authError && <p className="rounded-lg bg-rose-50 p-3 text-xs text-rose-800">{authError}</p>}
-                    <button type="submit" className="min-h-[44px] w-full rounded-lg bg-[#0A58ED] py-2.5 text-sm font-bold text-white hover:bg-[#0847C4]">
+                    <button type="submit" className="min-h-[44px] w-full rounded-lg bg-[#15803D] py-2.5 text-sm font-bold text-white hover:bg-[#166534]">
                       Save New Password
                     </button>
                   </form>
@@ -1450,14 +1450,14 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
 
           {route === '/verify-email' && (
             <section className="mx-auto max-w-md px-4 py-10 text-center">
-              <div className="rounded-xl border border-[#DCE5F2] bg-white p-6 shadow-xs">
-                <CheckCircle2 className="mx-auto h-9 w-9 text-[#0A58ED]" />
-                <h2 className="mt-3 font-display text-xl font-bold text-[#0B3578]">Email Verification</h2>
+              <div className="rounded-xl border border-[#DCE5DF] bg-white p-6 shadow-xs">
+                <CheckCircle2 className="mx-auto h-9 w-9 text-[#15803D]" />
+                <h2 className="mt-3 font-display text-xl font-bold text-[#0B5E2E]">Email Verification</h2>
                 <p className="mt-2 text-sm text-[#475569]">{verifyStatus || 'Checking verification link...'}</p>
                 <button
                   type="button"
                   onClick={() => go('/login')}
-                  className="mt-5 min-h-[44px] rounded-lg bg-[#0A58ED] px-5 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
+                  className="mt-5 min-h-[44px] rounded-lg bg-[#15803D] px-5 py-2 text-sm font-bold text-white hover:bg-[#166534]"
                 >
                   Continue to Login
                 </button>
@@ -1466,16 +1466,16 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           )}
       </main>
 
-      {/* Deep Royal Navy Footer Bar (Desktop) */}
-      <footer className="hidden border-t border-[#07275B] bg-[#0B3578] text-white lg:block">
+      {/* Deep Institutional Green Footer Bar (Desktop) */}
+      <footer className="hidden border-t border-[#073B1C] bg-[#0B5E2E] text-white lg:block">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-4 text-xs">
           <div className="flex items-center gap-2.5">
             <BrandEmblem sizeClass="h-7 w-7" />
-            <span className="text-blue-100">
-              &copy; {new Date().getFullYear()} Acadet CBT. All rights reserved.
+            <span className="text-emerald-100">
+              &copy; {new Date().getFullYear()} ACADET PRE JAMB CBT. All rights reserved.
             </span>
           </div>
-          <div className="flex flex-wrap items-center gap-4 text-blue-100">
+          <div className="flex flex-wrap items-center gap-4 text-emerald-100">
             <button type="button" onClick={() => go('/about')} className="hover:text-white hover:underline">
               About
             </button>
@@ -1489,7 +1489,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               Contact
             </button>
             <span className="text-white/30" aria-hidden="true">|</span>
-            <span className="font-medium text-blue-200">Powered by Acadet Learning Hub</span>
+            <span className="font-medium text-emerald-200">Powered by Acadet Learning Hub</span>
           </div>
         </div>
       </footer>
@@ -1497,13 +1497,13 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
       {/* Mobile Fixed CBT Application Bottom Tab Bar */}
       <nav
         aria-label="Mobile app navigation"
-        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#DCE5F2] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(15,23,42,0.05)] lg:hidden"
+        className="fixed right-0 bottom-0 left-0 z-30 grid grid-cols-5 border-t border-[#DCE5DF] bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_8px_rgba(15,23,42,0.05)] lg:hidden"
       >
         <button
           type="button"
           onClick={() => go('/')}
           className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
-            !mobileMoreOpen && route === '/' ? 'border-[#0A58ED] bg-[#EEF4FF]/70 text-[#0A58ED]' : 'border-transparent text-[#475569]'
+            !mobileMoreOpen && route === '/' ? 'border-[#15803D] bg-[#ECFDF5]/70 text-[#15803D]' : 'border-transparent text-[#475569]'
           }`}
         >
           <Home className="h-5 w-5 shrink-0" />
@@ -1514,7 +1514,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           type="button"
           onClick={() => go('/subjects')}
           className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
-            !mobileMoreOpen && route === '/subjects' ? 'border-[#0A58ED] bg-[#EEF4FF]/70 text-[#0A58ED]' : 'border-transparent text-[#475569]'
+            !mobileMoreOpen && route === '/subjects' ? 'border-[#15803D] bg-[#ECFDF5]/70 text-[#15803D]' : 'border-transparent text-[#475569]'
           }`}
         >
           <BookOpen className="h-5 w-5 shrink-0" />
@@ -1524,7 +1524,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
         <button
           type="button"
           onClick={() => setShowSampleCbt(true)}
-          className="flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 border-transparent px-1 text-xs leading-none font-bold text-[#0A58ED]"
+          className="flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 border-transparent px-1 text-xs leading-none font-bold text-[#15803D]"
         >
           <Play className="h-5 w-5 shrink-0" />
           <span>Try CBT</span>
@@ -1534,7 +1534,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           type="button"
           onClick={() => go('/login')}
           className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
-            !mobileMoreOpen && route === '/login' ? 'border-[#0A58ED] bg-[#EEF4FF]/70 text-[#0A58ED]' : 'border-transparent text-[#475569]'
+            !mobileMoreOpen && route === '/login' ? 'border-[#15803D] bg-[#ECFDF5]/70 text-[#15803D]' : 'border-transparent text-[#475569]'
           }`}
         >
           <LogIn className="h-5 w-5 shrink-0" />
@@ -1546,7 +1546,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
           onClick={() => setMobileMoreOpen((prev) => !prev)}
           aria-expanded={mobileMoreOpen}
           className={`flex min-h-[56px] flex-col items-center justify-center gap-1 border-t-2 px-1 text-xs leading-none font-semibold ${
-            isMoreActive ? 'border-[#0A58ED] bg-[#EEF4FF]/70 text-[#0A58ED]' : 'border-transparent text-[#475569]'
+            isMoreActive ? 'border-[#15803D] bg-[#ECFDF5]/70 text-[#15803D]' : 'border-transparent text-[#475569]'
           }`}
         >
           <LayoutGrid className="h-5 w-5 shrink-0" />
@@ -1562,10 +1562,10 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-xl border border-[#DCE5F2] bg-white p-6 shadow-lg"
+            className="w-full max-w-lg rounded-xl border border-[#DCE5DF] bg-white p-6 shadow-lg"
           >
             <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
-              <h2 className="font-display text-base font-bold text-[#0B3578]">
+              <h2 className="font-display text-base font-bold text-[#0B5E2E]">
                 {policyModal === 'privacy' ? 'Candidate Privacy Notice' : 'Examination Portal Terms of Use'}
               </h2>
               <button
@@ -1581,7 +1581,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               {policyModal === 'privacy' ? (
                 <>
                   <p>
-                    Acadet CBT stores your registration profile, chosen UTME subjects, examination responses, and performance analytics solely to deliver realistic CBT practice and track your academic progress.
+                    ACADET PRE JAMB CBT stores your registration profile, chosen UTME subjects, examination responses, and performance analytics solely to deliver realistic CBT practice and track your academic progress.
                   </p>
                   <p>
                     Candidate passwords are encrypted, and examination answers are graded securely on the server without sharing personal details with third parties.
@@ -1602,7 +1602,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               <button
                 type="button"
                 onClick={() => setPolicyModal(null)}
-                className="min-h-[40px] rounded-lg bg-[#0A58ED] px-4 text-xs font-bold text-white hover:bg-[#0847C4]"
+                className="min-h-[40px] rounded-lg bg-[#15803D] px-4 text-xs font-bold text-white hover:bg-[#166534]"
               >
                 Close
               </button>

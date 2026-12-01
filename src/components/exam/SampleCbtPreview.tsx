@@ -520,8 +520,8 @@ export default function SampleCbtPreview({
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-[#F1F5F9] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100">
-        <header className="sticky top-0 z-30 border-b border-[#07275B] bg-[#0B3578] text-white">
+      <div className="min-h-screen bg-[#F3F6F4] text-[#0F172A] dark:bg-slate-950 dark:text-slate-100">
+        <header className="sticky top-0 z-30 border-b border-[#073B1C] bg-[#0B5E2E] text-white">
           <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
             <button
               type="button"
@@ -534,7 +534,7 @@ export default function SampleCbtPreview({
             <button
               type="button"
               onClick={handleRestart}
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/25 bg-[#082B62] px-3 text-xs font-bold text-white hover:bg-[#06214D]"
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/25 bg-[#084722] px-3 text-xs font-bold text-white hover:bg-[#073B1C]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Retake Sample</span>
@@ -543,8 +543,8 @@ export default function SampleCbtPreview({
         </header>
 
         <main className="mx-auto max-w-4xl space-y-4 px-4 py-5">
-          <div className="rounded-xl border border-[#DCE5F2] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <p className="text-xs font-bold tracking-wide text-[#0A58ED] uppercase dark:text-blue-400">
+          <div className="rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <p className="text-xs font-bold tracking-wide text-[#15803D] uppercase dark:text-emerald-400">
               Sample CBT Result Summary
             </p>
             <h1 className="mt-1 font-display text-xl font-bold text-[#0F172A] dark:text-white">
@@ -554,20 +554,20 @@ export default function SampleCbtPreview({
               {registrationNumber} · UTME Practice Preview
             </p>
 
-            <div className="mt-4 grid grid-cols-2 rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-950">
-              <div className="border-r border-b border-[#DCE5F2] p-3.5 sm:border-b-0 dark:border-slate-800">
+            <div className="mt-4 grid grid-cols-2 rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-950">
+              <div className="border-r border-b border-[#DCE5DF] p-3.5 sm:border-b-0 dark:border-slate-800">
                 <p className="text-xs font-medium text-[#475569] dark:text-slate-400">UTME Score</p>
-                <p className="mt-1 font-mono text-2xl font-bold text-[#0A58ED] tabular-nums dark:text-blue-400">
+                <p className="mt-1 font-mono text-2xl font-bold text-[#15803D] tabular-nums dark:text-emerald-400">
                   {scoreSummary.scoreOutOf400}/400
                 </p>
               </div>
-              <div className="border-b border-[#DCE5F2] p-3.5 sm:border-r sm:border-b-0 dark:border-slate-800">
+              <div className="border-b border-[#DCE5DF] p-3.5 sm:border-r sm:border-b-0 dark:border-slate-800">
                 <p className="text-xs font-medium text-[#475569] dark:text-slate-400">Accuracy</p>
                 <p className="mt-1 font-mono text-2xl font-bold text-[#0F172A] tabular-nums dark:text-white">
                   {scoreSummary.percentage.toFixed(0)}%
                 </p>
               </div>
-              <div className="border-r border-[#DCE5F2] p-3.5 dark:border-slate-800">
+              <div className="border-r border-[#DCE5DF] p-3.5 dark:border-slate-800">
                 <p className="text-xs font-medium text-[#475569] dark:text-slate-400">Correct</p>
                 <p className="mt-1 font-mono text-2xl font-bold text-[#16A34A] tabular-nums dark:text-emerald-400">
                   {scoreSummary.correct}/{scoreSummary.total}
@@ -581,9 +581,9 @@ export default function SampleCbtPreview({
               </div>
             </div>
 
-            <div className="mt-4 overflow-hidden rounded-xl border border-[#DCE5F2] dark:border-slate-800">
+            <div className="mt-4 overflow-hidden rounded-xl border border-[#DCE5DF] dark:border-slate-800">
               <table className="w-full text-left text-xs sm:text-sm">
-                <thead className="border-b border-[#DCE5F2] bg-[#F8FAFC] text-[#334155] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                <thead className="border-b border-[#DCE5DF] bg-[#F8FAFC] text-[#334155] dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                   <tr>
                     <th className="px-3.5 py-2.5 font-semibold">Subject</th>
                     <th className="px-3.5 py-2.5 text-right font-semibold">Correct</th>
@@ -597,7 +597,7 @@ export default function SampleCbtPreview({
                       <td className="px-3.5 py-2.5 text-right font-mono tabular-nums">
                         {b.correct}/{b.total}
                       </td>
-                      <td className="px-3.5 py-2.5 text-right font-mono font-bold text-[#0A58ED] tabular-nums dark:text-blue-400">
+                      <td className="px-3.5 py-2.5 text-right font-mono font-bold text-[#15803D] tabular-nums dark:text-emerald-400">
                         {b.percentage}%
                       </td>
                     </tr>
@@ -617,7 +617,7 @@ export default function SampleCbtPreview({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[#DCE5F2] bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+                  className="rounded-xl border border-[#DCE5DF] bg-white p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-2.5 dark:border-slate-800">
                     <span className="text-xs font-semibold text-[#475569] dark:text-slate-400">
@@ -639,8 +639,8 @@ export default function SampleCbtPreview({
                     Correct Option: {q.correctOption}.{' '}
                     {q.options.find((o) => o.label === q.correctOption)?.text}
                   </p>
-                  <p className="mt-2 rounded-lg border border-[#CFE0FA] bg-[#EEF4FF] px-3 py-2 text-xs leading-relaxed text-[#334155] dark:border-blue-900 dark:bg-slate-950 dark:text-slate-300">
-                    <strong className="text-[#0B3578] dark:text-white">Explanation:</strong> {q.explanation}
+                  <p className="mt-2 rounded-lg border border-[#C5E5D1] bg-[#ECFDF5] px-3 py-2 text-xs leading-relaxed text-[#334155] dark:border-emerald-900 dark:bg-slate-950 dark:text-slate-300">
+                    <strong className="text-[#0B5E2E] dark:text-white">Explanation:</strong> {q.explanation}
                   </p>
                 </div>
               );
@@ -652,18 +652,18 @@ export default function SampleCbtPreview({
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-[#F1F5F9] text-[#0F172A] lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
-      {/* Deep Royal Navy CBT Header */}
-      <header className="sticky top-0 z-30 shrink-0 border-b border-[#DCE5F2] bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="bg-[#0B3578] text-white">
+    <div className="flex min-h-[100dvh] flex-col bg-[#F3F6F4] text-[#0F172A] lg:h-[100dvh] lg:overflow-hidden dark:bg-slate-950 dark:text-slate-100">
+      {/* Deep Institutional Green CBT Header */}
+      <header className="sticky top-0 z-30 shrink-0 border-b border-[#DCE5DF] bg-white dark:border-slate-800 dark:bg-slate-900">
+        <div className="bg-[#0B5E2E] text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
               <BrandEmblem sizeClass="h-9 w-9" />
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-bold text-white sm:text-base">
-                  Acadet CBT
+                  ACADET PRE JAMB CBT
                 </p>
-                <p className="truncate text-[11px] font-medium text-blue-100">
+                <p className="truncate text-[11px] font-medium text-emerald-100">
                   UTME Practice Examination Preview
                 </p>
               </div>
@@ -672,14 +672,14 @@ export default function SampleCbtPreview({
             <div className="flex shrink-0 items-center gap-3 sm:gap-4">
               <div className="hidden text-right sm:block">
                 <p className="text-xs font-bold text-white uppercase">Candidate: {candidateName}</p>
-                <p className="font-mono text-[11px] text-blue-100 tabular-nums">
+                <p className="font-mono text-[11px] text-emerald-100 tabular-nums">
                   Reg. Code: {registrationNumber}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/25 bg-[#082B62] px-3 text-xs font-bold text-white hover:bg-[#06214D]"
+                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-white/25 bg-[#084722] px-3 text-xs font-bold text-white hover:bg-[#073B1C]"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Exit</span>
@@ -689,14 +689,14 @@ export default function SampleCbtPreview({
         </div>
 
         {/* Light Sub-Header */}
-        <div className="border-b border-[#DCE5F2] bg-[#F8FAFC] dark:border-slate-800 dark:bg-slate-900">
+        <div className="border-b border-[#DCE5DF] bg-[#F8FAFC] dark:border-slate-800 dark:bg-slate-900">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-5">
             <span className="font-display text-sm font-bold text-[#0F172A] sm:text-base dark:text-white">
               {currentQuestion?.subjectName}
             </span>
 
             <div className="flex shrink-0 items-center gap-2">
-              <div className="flex h-9 items-center gap-2 rounded-lg border border-[#DCE5F2] bg-white px-3 dark:border-slate-700 dark:bg-slate-800">
+              <div className="flex h-9 items-center gap-2 rounded-lg border border-[#DCE5DF] bg-white px-3 dark:border-slate-700 dark:bg-slate-800">
                 <span className="hidden text-xs font-semibold text-[#334155] sm:inline dark:text-slate-300">
                   Time Remaining:
                 </span>
@@ -710,19 +710,19 @@ export default function SampleCbtPreview({
                 onClick={() => void toggleFullscreen()}
                 title={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
                 aria-label={isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
-                className="hidden h-9 items-center gap-1 rounded-lg border border-[#DCE5F2] bg-white px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                className="hidden h-9 items-center gap-1 rounded-lg border border-[#DCE5DF] bg-white px-2.5 text-xs font-semibold text-[#0F172A] hover:bg-slate-50 sm:inline-flex dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {isFullscreen ? (
-                  <Minimize2 className="h-3.5 w-3.5 text-[#0A58ED]" />
+                  <Minimize2 className="h-3.5 w-3.5 text-[#15803D]" />
                 ) : (
-                  <Maximize2 className="h-3.5 w-3.5 text-[#0A58ED]" />
+                  <Maximize2 className="h-3.5 w-3.5 text-[#15803D]" />
                 )}
               </button>
 
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(true)}
-                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#0A58ED] px-3.5 text-xs font-bold text-white hover:bg-[#0847C4]"
+                className="inline-flex h-9 items-center justify-center rounded-lg bg-[#15803D] px-3.5 text-xs font-bold text-white hover:bg-[#166534]"
               >
                 Submit
               </button>
@@ -742,14 +742,14 @@ export default function SampleCbtPreview({
                   onClick={() => setCurrentIndex(sub.firstIndex)}
                   className={`flex min-h-[34px] shrink-0 items-center gap-2 rounded-lg border px-3 py-1 text-xs font-bold whitespace-nowrap ${
                     active
-                      ? 'border-[#0A58ED] bg-[#0A58ED] text-white'
-                      : 'border-[#DCE5F2] bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
+                      ? 'border-[#15803D] bg-[#15803D] text-white'
+                      : 'border-[#DCE5DF] bg-[#F8FAFC] text-[#0F172A] hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
                   }`}
                 >
                   <span>{sub.name}</span>
                   <span
                     className={`font-mono text-[11px] tabular-nums ${
-                      active ? 'text-blue-100' : 'text-[#475569] dark:text-slate-400'
+                      active ? 'text-emerald-100' : 'text-[#475569] dark:text-slate-400'
                     }`}
                   >
                     {sub.answered}/{sub.total}
@@ -765,11 +765,11 @@ export default function SampleCbtPreview({
       <main className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-4 px-4 py-4 pb-24 sm:px-5 lg:min-h-0 lg:grid-cols-12 lg:overflow-hidden lg:py-4 lg:pb-4">
         <section className="lg:col-span-8 lg:min-h-0">
           {currentQuestion && (
-            <div className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs lg:min-h-0 dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex h-full flex-col justify-between overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs lg:min-h-0 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex-1 lg:overflow-y-auto">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#CFE0FA] bg-[#EBF2FF] px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C5E5D1] bg-[#ECFDF5] px-4 py-2.5 dark:border-slate-700 dark:bg-slate-800">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h1 className="font-display text-sm font-bold text-[#0B3578] sm:text-base dark:text-white">
+                    <h1 className="font-display text-sm font-bold text-[#0B5E2E] sm:text-base dark:text-white">
                       Question {subjectPosition.pos} of {subjectPosition.total}
                     </h1>
                     <span className="text-xs font-medium text-[#334155] dark:text-slate-300">
@@ -807,8 +807,8 @@ export default function SampleCbtPreview({
                           key={opt.label}
                           className={`flex min-h-[48px] w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 ${
                             selected
-                              ? 'border-[#0A58ED] bg-[#EEF4FF] text-[#0F172A] dark:border-blue-500 dark:bg-blue-950/50 dark:text-white'
-                              : 'border-[#DCE5F2] bg-white text-[#0F172A] hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                              ? 'border-[#15803D] bg-[#ECFDF5] text-[#0F172A] dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-white'
+                              : 'border-[#DCE5DF] bg-white text-[#0F172A] hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
                           }`}
                         >
                           <input
@@ -821,7 +821,7 @@ export default function SampleCbtPreview({
                                 [currentQuestion.id]: opt.label,
                               }))
                             }
-                            className="h-4 w-4 shrink-0 accent-[#0A58ED]"
+                            className="h-4 w-4 shrink-0 accent-[#15803D]"
                           />
                           <span className="font-mono text-sm font-bold text-[#0F172A] dark:text-white">
                             {opt.label}.
@@ -840,7 +840,7 @@ export default function SampleCbtPreview({
                     type="button"
                     disabled={currentIndex === 0}
                     onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0B3578] px-5 py-2 text-sm font-bold text-white hover:bg-[#082B62] disabled:opacity-45"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0B5E2E] px-5 py-2 text-sm font-bold text-white hover:bg-[#084722] disabled:opacity-45"
                   >
                     &lt;&lt; Previous
                   </button>
@@ -868,7 +868,7 @@ export default function SampleCbtPreview({
                   <button
                     type="button"
                     onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0A58ED] px-6 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#15803D] px-6 py-2 text-sm font-bold text-white hover:bg-[#166534]"
                   >
                     Next &gt;&gt;
                   </button>
@@ -876,7 +876,7 @@ export default function SampleCbtPreview({
                   <button
                     type="button"
                     onClick={() => setShowConfirmModal(true)}
-                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#0A58ED] px-6 py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
+                    className="inline-flex min-h-[42px] items-center justify-center rounded-lg bg-[#15803D] px-6 py-2 text-sm font-bold text-white hover:bg-[#166534]"
                   >
                     Submit Examination
                   </button>
@@ -888,10 +888,10 @@ export default function SampleCbtPreview({
 
         {/* Question Palette (Desktop right column + Mobile/Tablet inline below question) */}
         <aside className="lg:col-span-4 lg:min-h-0">
-          <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE5F2] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center justify-between bg-[#0B3578] px-4 py-2.5 text-white">
+          <div className="flex h-full flex-col overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-center justify-between bg-[#0B5E2E] px-4 py-2.5 text-white">
               <h2 className="font-display text-sm font-bold">Question Palette</h2>
-              <span className="font-mono text-xs font-semibold text-blue-100 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-emerald-100 tabular-nums">
                 {answeredCount}/{questions.length}
               </span>
             </div>
@@ -904,7 +904,7 @@ export default function SampleCbtPreview({
                   const isMarked = Boolean(marked[q.id]);
                   let cls =
                     'border-[#CBD5E1] bg-white text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
-                  if (isCurrent) cls = 'border-[#0A58ED] bg-[#0A58ED] text-white';
+                  if (isCurrent) cls = 'border-[#1D4ED8] bg-[#1D4ED8] text-white';
                   else if (isMarked) cls = 'border-[#D97706] bg-[#D97706] text-white';
                   else if (isAnswered) cls = 'border-[#16A34A] bg-[#16A34A] text-white';
                   return (
@@ -922,7 +922,7 @@ export default function SampleCbtPreview({
 
               <div className="mt-4 space-y-1.5 border-t border-[#E2E8F0] pt-3 text-xs dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="h-3.5 w-3.5 rounded-xs bg-[#0A58ED]" />
+                  <span className="h-3.5 w-3.5 rounded-xs bg-[#1D4ED8]" />
                   <span className="text-[#334155] dark:text-slate-300">Current</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -944,7 +944,7 @@ export default function SampleCbtPreview({
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(true)}
-                className="mt-4 min-h-[42px] w-full rounded-lg bg-[#0A58ED] py-2 text-sm font-bold text-white hover:bg-[#0847C4]"
+                className="mt-4 min-h-[42px] w-full rounded-lg bg-[#15803D] py-2 text-sm font-bold text-white hover:bg-[#166534]"
               >
                 Submit Examination
               </button>
@@ -953,24 +953,24 @@ export default function SampleCbtPreview({
         </aside>
       </main>
 
-      <footer className="hidden shrink-0 border-t border-[#07275B] bg-[#0B3578] px-5 py-2 text-xs text-blue-100 lg:block">
+      <footer className="hidden shrink-0 border-t border-[#073B1C] bg-[#0B5E2E] px-5 py-2 text-xs text-emerald-100 lg:block">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <span className="font-semibold">JAMB UTME CBT Examination</span>
-          <span className="font-semibold text-white">Acadet CBT</span>
+          <span className="font-semibold text-white">ACADET PRE JAMB CBT</span>
         </div>
       </footer>
 
       {/* Mobile Fixed Controls */}
       <nav
         aria-label="Exam navigation controls"
-        className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#DCE5F2] bg-white px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden dark:border-slate-800 dark:bg-slate-900"
+        className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#DCE5DF] bg-white px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:hidden dark:border-slate-800 dark:bg-slate-900"
       >
         <div className="mx-auto grid max-w-4xl grid-cols-4 gap-2">
           <button
             type="button"
             disabled={currentIndex === 0}
             onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-            className="flex min-h-[44px] items-center justify-center rounded-lg border border-[#DCE5F2] bg-white text-xs font-bold text-[#0F172A] disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="flex min-h-[44px] items-center justify-center rounded-lg border border-[#DCE5DF] bg-white text-xs font-bold text-[#0F172A] disabled:opacity-40 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
             &lt;&lt; Prev
           </button>
@@ -987,7 +987,7 @@ export default function SampleCbtPreview({
             className={`flex min-h-[44px] items-center justify-center gap-1 rounded-lg border text-xs font-bold ${
               currentQuestion && marked[currentQuestion.id]
                 ? 'border-[#D97706] bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300'
-                : 'border-[#DCE5F2] bg-white text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                : 'border-[#DCE5DF] bg-white text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" />
@@ -997,9 +997,9 @@ export default function SampleCbtPreview({
           <button
             type="button"
             onClick={() => setShowGridDrawer(true)}
-            className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[#DCE5F2] bg-[#F8FAFC] text-xs font-bold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+            className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg border border-[#DCE5DF] bg-[#F8FAFC] text-xs font-bold text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            <Grid className="h-3.5 w-3.5 text-[#0A58ED]" />
+            <Grid className="h-3.5 w-3.5 text-[#15803D]" />
             <span>Palette</span>
           </button>
 
@@ -1007,7 +1007,7 @@ export default function SampleCbtPreview({
             <button
               type="button"
               onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A58ED] text-xs font-bold text-white hover:bg-[#0847C4]"
+              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#15803D] text-xs font-bold text-white hover:bg-[#166534]"
             >
               Next &gt;&gt;
             </button>
@@ -1015,7 +1015,7 @@ export default function SampleCbtPreview({
             <button
               type="button"
               onClick={() => setShowConfirmModal(true)}
-              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A58ED] text-xs font-bold text-white hover:bg-[#0847C4]"
+              className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#15803D] text-xs font-bold text-white hover:bg-[#166534]"
             >
               Submit
             </button>
@@ -1031,10 +1031,10 @@ export default function SampleCbtPreview({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-t-2xl border-t border-[#DCE5F2] bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900"
+            className="w-full max-w-lg rounded-t-2xl border-t border-[#DCE5DF] bg-white p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-2.5 dark:border-slate-800">
-              <h3 className="font-display text-sm font-bold text-[#0B3578] dark:text-blue-400">
+              <h3 className="font-display text-sm font-bold text-[#0B5E2E] dark:text-emerald-400">
                 Question Palette ({answeredCount}/{questions.length} Answered)
               </h3>
               <button
@@ -1054,7 +1054,7 @@ export default function SampleCbtPreview({
                 const isMarked = Boolean(marked[q.id]);
                 let cls =
                   'border-[#CBD5E1] bg-white text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200';
-                if (isCurrent) cls = 'border-[#0A58ED] bg-[#0A58ED] text-white';
+                if (isCurrent) cls = 'border-[#1D4ED8] bg-[#1D4ED8] text-white';
                 else if (isMarked) cls = 'border-[#D97706] bg-[#D97706] text-white';
                 else if (isAnswered) cls = 'border-[#16A34A] bg-[#16A34A] text-white';
                 return (
@@ -1075,7 +1075,7 @@ export default function SampleCbtPreview({
 
             <div className="mt-3 flex flex-wrap gap-3 border-t border-[#E2E8F0] pt-3 text-xs text-[#334155] dark:border-slate-800 dark:text-slate-400">
               <span className="flex items-center gap-1.5">
-                <span className="h-3 w-3 rounded-xs bg-[#0A58ED]" /> Current
+                <span className="h-3 w-3 rounded-xs bg-[#1D4ED8]" /> Current
               </span>
               <span className="flex items-center gap-1.5">
                 <span className="h-3 w-3 rounded-xs bg-[#16A34A]" /> Answered ({answeredCount})
@@ -1094,7 +1094,7 @@ export default function SampleCbtPreview({
       {/* Submission Confirmation Modal */}
       {showConfirmModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
-          <div className="w-full max-w-md rounded-xl border border-[#DCE5F2] bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-slate-900">
+          <div className="w-full max-w-md rounded-xl border border-[#DCE5DF] bg-white p-5 shadow-lg dark:border-slate-800 dark:bg-slate-900">
             <h3 className="font-display text-lg font-bold text-[#0F172A] dark:text-white">
               Submit Sample Examination?
             </h3>
@@ -1102,12 +1102,12 @@ export default function SampleCbtPreview({
               Review your progress below before viewing your sample UTME score.
             </p>
 
-            <div className="mt-4 grid grid-cols-3 rounded-xl border border-[#DCE5F2] bg-[#F8FAFC] text-center dark:border-slate-800 dark:bg-slate-950">
-              <div className="border-r border-[#DCE5F2] p-3 dark:border-slate-800">
+            <div className="mt-4 grid grid-cols-3 rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] text-center dark:border-slate-800 dark:bg-slate-950">
+              <div className="border-r border-[#DCE5DF] p-3 dark:border-slate-800">
                 <p className="font-mono text-lg font-bold text-[#16A34A] tabular-nums">{answeredCount}</p>
                 <p className="text-xs text-[#475569] dark:text-slate-400">Answered</p>
               </div>
-              <div className="border-r border-[#DCE5F2] p-3 dark:border-slate-800">
+              <div className="border-r border-[#DCE5DF] p-3 dark:border-slate-800">
                 <p className="font-mono text-lg font-bold text-[#0F172A] tabular-nums dark:text-white">
                   {unansweredCount}
                 </p>
@@ -1123,7 +1123,7 @@ export default function SampleCbtPreview({
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
-                className="min-h-[44px] rounded-lg border border-[#DCE5F2] bg-white px-3 text-xs font-bold text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                className="min-h-[44px] rounded-lg border border-[#DCE5DF] bg-white px-3 text-xs font-bold text-[#0F172A] hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
                 Continue Exam
               </button>
@@ -1133,7 +1133,7 @@ export default function SampleCbtPreview({
                   setShowConfirmModal(false);
                   setSubmitted(true);
                 }}
-                className="min-h-[44px] rounded-lg bg-[#0A58ED] px-3 text-xs font-bold text-white hover:bg-[#0847C4]"
+                className="min-h-[44px] rounded-lg bg-[#15803D] px-3 text-xs font-bold text-white hover:bg-[#166534]"
               >
                 Submit Exam
               </button>
