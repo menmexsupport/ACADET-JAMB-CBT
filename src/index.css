@@ -10,7 +10,14 @@
 
   html {
     font-family: var(--font-sans);
+    font-size: 16.5px;
     scroll-behavior: auto;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 17.5px;
+    }
   }
 
   h1, h2, h3, h4, .font-display {

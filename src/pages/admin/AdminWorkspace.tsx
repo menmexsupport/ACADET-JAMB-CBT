@@ -9,7 +9,6 @@ import {
   FileQuestion,
   FileSpreadsheet,
   FileText,
-  GraduationCap,
   History,
   LayoutDashboard,
   LogOut,
@@ -20,14 +19,17 @@ import {
   Shield,
   Sliders,
   UploadCloud,
+  UserCheck,
   Users,
   X,
 } from 'lucide-react';
+import BrandEmblem from '../../components/common/BrandEmblem.tsx';
 import { apiFetch } from '../../lib/api.ts';
 import { AuthUser, PlatformSettings } from '../../types/index.ts';
 import {
   AdminBulkUploadPanel,
   AdminExamsAndMocksPanel,
+  AdminFoundersPanel,
   AdminMaterialsPanel,
   AdminQuestionsPanel,
   AdminSubjectsPanel,
@@ -47,6 +49,7 @@ type AdminSection =
   | 'announcements'
   | 'notifications'
   | 'reports'
+  | 'founders'
   | 'admin-accounts'
   | 'audit-logs'
   | 'settings';
@@ -160,6 +163,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
     { id: 'announcements', label: 'Notices', icon: Megaphone },
     { id: 'notifications', label: 'Messages', icon: Bell },
     { id: 'reports', label: 'Reports', icon: BarChart3 },
+    { id: 'founders', label: 'Founders Profile', icon: UserCheck },
     { id: 'admin-accounts', label: 'Admin Accounts', icon: Shield, superOnly: true },
     { id: 'audit-logs', label: 'Activity Logs', icon: FileSpreadsheet },
     { id: 'settings', label: 'Settings', icon: Settings },
@@ -175,9 +179,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
       {/* Admin Deep Institutional Green Sidebar */}
       <aside className="hidden w-60 shrink-0 flex-col border-r border-[#073B1C] bg-[#0B5E2E] text-emerald-50 lg:flex">
         <div className="flex h-14 items-center gap-2.5 border-b border-white/15 px-4">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white text-[#0B5E2E]">
-            <GraduationCap className="h-4 w-4" />
-          </span>
+          <BrandEmblem sizeClass="h-9 w-9" />
           <span className="truncate font-display text-sm font-bold text-white">ACADET PRE JAMB CBT</span>
         </div>
 
@@ -491,6 +493,7 @@ export default function AdminWorkspace({ admin, onLogout }: AdminWorkspaceProps)
           )}
 
           {section === 'materials' && <AdminMaterialsPanel />}
+          {section === 'founders' && <AdminFoundersPanel />}
 
           {section === 'announcements' && (
             <div className="space-y-5">

@@ -1,9 +1,10 @@
 import { Router } from 'express';
-import { eq, sql, desc } from 'drizzle-orm';
+import { asc, eq, sql, desc } from 'drizzle-orm';
 import { z } from 'zod';
 import { db, getDatabaseMode } from '../../db/index.ts';
 import {
   examinationResults,
+  founders,
   platformSettings,
   questions,
   studyMaterials,
@@ -62,6 +63,12 @@ router.get('/public/overview', async (_req, res) => {
       .from(studyMaterials)
       .where(eq(studyMaterials.isActive, true));
 
+    const activeFounders = await db
+      .select()
+      .from(founders)
+      .where(eq(founders.isActive, true))
+      .orderBy(asc(founders.displayOrder), desc(founders.createdAt));
+
     res.json({
       settings: settingsRow || {
         siteName: 'ACADET PRE JAMB CBT',
@@ -75,6 +82,7 @@ router.get('/public/overview', async (_req, res) => {
       },
       subjects: activeSubjects,
       combinations: combos,
+      founders: activeFounders,
       stats: {
         subjectsCount: activeSubjects.length,
         questionsCount: questionCount,

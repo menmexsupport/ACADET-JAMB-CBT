@@ -2,12 +2,14 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import {
   CheckCircle2,
   FileUp,
+  Pencil,
   Plus,
   Trash2,
   Upload,
+  User,
 } from 'lucide-react';
 import { apiFetch } from '../../lib/api.ts';
-import { SubjectCombinationItem, SubjectItem } from '../../types/index.ts';
+import { FounderProfile, SubjectCombinationItem, SubjectItem } from '../../types/index.ts';
 
 interface AdminQuestionRow {
   id: string;
@@ -777,6 +779,333 @@ export function AdminMaterialsPanel() {
             </button>
           </div>
         ))}
+      </div>
+    </div>
+  );
+}
+
+export function AdminFoundersPanel() {
+  const [founders, setFounders] = useState<FounderProfile[]>([]);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [form, setForm] = useState({
+    fullName: '',
+    roleTitle: 'Founder & Chief Academic Director',
+    qualifications: '',
+    bio: '',
+    photoUrl: '',
+    displayOrder: '1',
+    isActive: true,
+  });
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const res = await apiFetch<{ founders: FounderProfile[] }>('/api/admin/founders');
+    setFounders(res.founders);
+  }, []);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const resetForm = () => {
+    setEditingId(null);
+    setForm({
+      fullName: '',
+      roleTitle: 'Founder & Chief Academic Director',
+      qualifications: '',
+      bio: '',
+      photoUrl: '',
+      displayOrder: String(founders.length + 1),
+      isActive: true,
+    });
+  };
+
+  const handlePhotoUpload = async (file: File) => {
+    setError(null);
+    setUploadingPhoto(true);
+    try {
+      const fd = new FormData();
+      fd.append('photo', file);
+      const res = await apiFetch<{ url: string }>('/api/admin/founders/upload-photo', {
+        method: 'POST',
+        body: fd,
+      });
+      setForm((f) => ({ ...f, photoUrl: res.url }));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to upload founder photo.');
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setMsg(null);
+    setSaving(true);
+    try {
+      const payload = {
+        fullName: form.fullName,
+        roleTitle: form.roleTitle,
+        qualifications: form.qualifications,
+        bio: form.bio,
+        photoUrl: form.photoUrl || null,
+        displayOrder: Number(form.displayOrder) || 0,
+        isActive: form.isActive,
+      };
+      if (editingId) {
+        await apiFetch(`/api/admin/founders/${editingId}`, {
+          method: 'PATCH',
+          body: JSON.stringify(payload),
+        });
+        setMsg('Founder profile updated successfully.');
+      } else {
+        await apiFetch('/api/admin/founders', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        setMsg('Founder profile uploaded and published.');
+      }
+      resetForm();
+      void load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not save founder profile.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const startEdit = (f: FounderProfile) => {
+    setEditingId(f.id);
+    setMsg(null);
+    setError(null);
+    setForm({
+      fullName: f.fullName,
+      roleTitle: f.roleTitle,
+      qualifications: f.qualifications,
+      bio: f.bio,
+      photoUrl: f.photoUrl || '',
+      displayOrder: String(f.displayOrder),
+      isActive: f.isActive,
+    });
+  };
+
+  const toggleActive = async (f: FounderProfile) => {
+    await apiFetch(`/api/admin/founders/${f.id}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isActive: !f.isActive }),
+    });
+    void load();
+  };
+
+  const deleteFounder = async (id: string) => {
+    await apiFetch(`/api/admin/founders/${id}`, { method: 'DELETE' });
+    if (editingId === id) resetForm();
+    void load();
+  };
+
+  return (
+    <div className="space-y-5">
+      <form onSubmit={handleSubmit} className="rounded-lg border border-slate-300 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-base font-bold text-[#0B5E2E] dark:text-white">
+              {editingId ? 'Edit Founder Profile' : 'Upload Founder Profile'}
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
+              Published founder profiles appear on the public portal and About page.
+            </p>
+          </div>
+          {editingId && (
+            <button
+              type="button"
+              onClick={resetForm}
+              className="rounded-md border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+            >
+              Cancel Edit
+            </button>
+          )}
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-12">
+          {/* Portrait Upload */}
+          <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-slate-300 bg-slate-50 p-4 text-center sm:col-span-4 dark:border-slate-700 dark:bg-slate-950">
+            {form.photoUrl ? (
+              <img
+                src={form.photoUrl}
+                alt={form.fullName || 'Founder preview'}
+                className="h-28 w-28 rounded-full border-2 border-[#0B5E2E] object-cover shadow-xs"
+              />
+            ) : (
+              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-400 dark:border-slate-700 dark:bg-slate-900">
+                <User className="h-12 w-12" />
+              </div>
+            )}
+            <label className="mt-3 inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-md bg-[#0B5E2E] px-3 text-xs font-semibold text-white hover:bg-[#084722]">
+              <Upload className="h-3.5 w-3.5" />
+              <span>{uploadingPhoto ? 'Uploading...' : form.photoUrl ? 'Change Photo' : 'Upload Photo'}</span>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void handlePhotoUpload(file);
+                }}
+              />
+            </label>
+            {form.photoUrl && (
+              <button
+                type="button"
+                onClick={() => setForm((f) => ({ ...f, photoUrl: '' }))}
+                className="mt-1.5 text-xs font-medium text-rose-600 hover:underline"
+              >
+                Remove Photo
+              </button>
+            )}
+            <p className="mt-1.5 text-[11px] text-slate-500">PNG, JPG or WEBP portrait</p>
+          </div>
+
+          {/* Profile Fields */}
+          <div className="grid grid-cols-1 gap-3 sm:col-span-8 sm:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Full Name *</label>
+              <input
+                required
+                placeholder="e.g. Dr. Adewale Ogunleye"
+                value={form.fullName}
+                onChange={(e) => setForm((f) => ({ ...f, fullName: e.target.value }))}
+                className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Role / Title *</label>
+              <input
+                required
+                placeholder="e.g. Founder & Lead Director"
+                value={form.roleTitle}
+                onChange={(e) => setForm((f) => ({ ...f, roleTitle: e.target.value }))}
+                className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Qualifications</label>
+              <input
+                placeholder="e.g. B.Sc, M.Ed — Academic Specialist"
+                value={form.qualifications}
+                onChange={(e) => setForm((f) => ({ ...f, qualifications: e.target.value }))}
+                className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Display Order</label>
+              <input
+                type="number"
+                min={0}
+                value={form.displayOrder}
+                onChange={(e) => setForm((f) => ({ ...f, displayOrder: e.target.value }))}
+                className="h-10 w-full rounded-md border border-slate-300 px-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="mb-1 block text-xs font-semibold text-slate-700 dark:text-slate-300">Biography / Vision Statement</label>
+              <textarea
+                rows={3}
+                placeholder="Write a brief profile and vision message for candidates..."
+                value={form.bio}
+                onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
+                className="w-full rounded-md border border-slate-300 p-3 text-sm dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-xs font-semibold sm:col-span-2">
+              <input
+                type="checkbox"
+                checked={form.isActive}
+                onChange={(e) => setForm((f) => ({ ...f, isActive: e.target.checked }))}
+              />
+              Display on public portal
+            </label>
+          </div>
+        </div>
+
+        {error && <p className="mt-3 text-xs font-semibold text-rose-700">{error}</p>}
+        {msg && (
+          <p className="mt-3 flex items-center gap-1 text-xs font-semibold text-emerald-700">
+            <CheckCircle2 className="h-4 w-4" />
+            {msg}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={saving || uploadingPhoto}
+          className="mt-4 inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#15803D] px-5 text-xs font-semibold text-white hover:bg-[#166534] disabled:opacity-60"
+        >
+          <Plus className="h-4 w-4" />
+          <span>{saving ? 'Saving...' : editingId ? 'Update Founder Profile' : 'Save Founder Profile'}</span>
+        </button>
+      </form>
+
+      <div className="divide-y divide-slate-200 rounded-lg border border-slate-300 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
+        {founders.length === 0 ? (
+          <p className="p-5 text-sm text-slate-500">No founder profiles uploaded yet.</p>
+        ) : (
+          founders.map((f) => (
+            <div key={f.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-3.5">
+                {f.photoUrl ? (
+                  <img
+                    src={f.photoUrl}
+                    alt={f.fullName}
+                    className="h-14 w-14 shrink-0 rounded-full border border-[#C5E5D1] object-cover"
+                  />
+                ) : (
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#ECFDF5] font-display text-lg font-bold text-[#0B5E2E]">
+                    {f.fullName.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-slate-900 dark:text-white">{f.fullName}</p>
+                  <p className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">
+                    {f.roleTitle}
+                    {f.qualifications ? ` · ${f.qualifications}` : ''}
+                  </p>
+                  {f.bio && <p className="mt-1 line-clamp-2 text-xs text-slate-600 dark:text-slate-400">{f.bio}</p>}
+                </div>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleActive(f)}
+                  className={`min-h-[32px] rounded-md px-2.5 text-xs font-semibold ${
+                    f.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600'
+                  }`}
+                >
+                  {f.isActive ? 'Visible' : 'Hidden'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => startEdit(f)}
+                  className="rounded-md border border-slate-300 p-2 text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+                  aria-label={`Edit ${f.fullName}`}
+                >
+                  <Pencil className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => deleteFounder(f.id)}
+                  className="rounded-md p-2 text-rose-700 hover:bg-rose-50"
+                  aria-label={`Delete ${f.fullName}`}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          ))
+        )}
       </div>
     </div>
   );

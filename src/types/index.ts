@@ -123,3 +123,15 @@ export interface PlatformSettings {
   allowStudentRegistration: boolean;
   defaultAllowReview: boolean;
 }
+
+export interface FounderProfile {
+  id: string;
+  fullName: string;
+  roleTitle: string;
+  qualifications: string;
+  bio: string;
+  photoUrl: string | null;
+  displayOrder: number;
+  isActive: boolean;
+  createdAt?: string;
+}

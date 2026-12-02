@@ -344,7 +344,7 @@ export default function ExamHall({
         <div className="bg-[#0B5E2E] text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
-              <BrandEmblem sizeClass="h-9 w-9" />
+              <BrandEmblem sizeClass="h-10 w-10" />
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-bold text-white sm:text-base">
                   ACADET PRE JAMB CBT
@@ -555,7 +555,7 @@ export default function ExamHall({
                 {/* Question Stem */}
                 <div
                   className={`mb-5 leading-[1.65] font-medium whitespace-pre-line text-[#0F172A] dark:text-slate-100 ${
-                    largeFont ? 'text-lg sm:text-xl' : 'text-base sm:text-[17px]'
+                    largeFont ? 'text-xl sm:text-[22px]' : 'text-[17px] sm:text-[18px]'
                   }`}
                 >
                   {currentQuestion.questionText}
@@ -595,7 +595,7 @@ export default function ExamHall({
                         <span className="font-mono text-sm font-bold text-[#0F172A] dark:text-white">
                           {opt.label}.
                         </span>
-                        <span className={`whitespace-pre-line ${largeFont ? 'text-base sm:text-lg' : 'text-sm sm:text-base'}`}>
+                        <span className={`whitespace-pre-line ${largeFont ? 'text-lg sm:text-[19px]' : 'text-[15px] sm:text-base'}`}>
                           {opt.text}
                         </span>
                       </label>

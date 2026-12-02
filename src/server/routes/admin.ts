@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import multer from 'multer';
-import { and, desc, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { db } from '../../db/index.ts';
 import {
@@ -12,6 +12,7 @@ import {
   examinations,
   examinationSessions,
   examinationSubjects,
+  founders,
   mockExaminations,
   notifications,
   platformSettings,
@@ -1224,6 +1225,138 @@ router.patch('/admin/settings', async (req: AuthRequest, res) => {
     ipAddress: req.ip || null,
   });
   res.json({ settings: updated });
+});
+
+// 14. Founders Profile Management & Photo Upload
+router.get('/admin/founders', async (_req, res) => {
+  const rows = await db
+    .select()
+    .from(founders)
+    .orderBy(asc(founders.displayOrder), desc(founders.createdAt));
+  res.json({ founders: rows });
+});
+
+router.post('/admin/founders/upload-photo', uploadMiddleware.single('photo'), (req, res) => {
+  if (!req.file) {
+    res.status(400).json({ error: 'Photo file is required.' });
+    return;
+  }
+  const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+  if (!allowed.includes(req.file.mimetype)) {
+    res.status(400).json({ error: 'Only PNG, JPG, WEBP, or GIF images are allowed.' });
+    return;
+  }
+  const saved = saveLocalUpload('founder-photos', req.file.originalname, req.file.buffer);
+  res.status(201).json({ url: `/uploads/${saved.storageKey}` });
+});
+
+const founderSchema = z.object({
+  fullName: z.string().trim().min(2).max(120),
+  roleTitle: z.string().trim().min(2).max(120).default('Founder'),
+  qualifications: z.string().trim().max(240).default(''),
+  bio: z.string().trim().max(3000).default(''),
+  photoUrl: z.string().trim().nullable().optional(),
+  displayOrder: z.coerce.number().int().min(0).max(999).default(0),
+  isActive: z.boolean().default(true),
+});
+
+router.post('/admin/founders', async (req: AuthRequest, res) => {
+  const parsed = founderSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid founder profile.' });
+    return;
+  }
+  const d = parsed.data;
+  const [created] = await db
+    .insert(founders)
+    .values({
+      fullName: d.fullName,
+      roleTitle: d.roleTitle,
+      qualifications: d.qualifications,
+      bio: d.bio,
+      photoUrl: d.photoUrl || null,
+      displayOrder: d.displayOrder,
+      isActive: d.isActive,
+      createdBy: req.actor!.id,
+    })
+    .returning();
+
+  await logAuditEvent({
+    actorId: req.actor!.id,
+    actorRole: req.actor!.role,
+    actorEmail: req.actor!.email,
+    action: 'admin.founder_created',
+    entityType: 'founder',
+    entityId: created.id,
+    details: { fullName: created.fullName },
+    ipAddress: req.ip || null,
+  });
+
+  res.status(201).json({ founder: created });
+});
+
+router.patch('/admin/founders/:id', async (req: AuthRequest, res) => {
+  const parsed = founderSchema.partial().safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid founder profile update.' });
+    return;
+  }
+  const id = String(req.params.id);
+  const d = parsed.data;
+  const [updated] = await db
+    .update(founders)
+    .set({
+      ...(d.fullName !== undefined ? { fullName: d.fullName } : {}),
+      ...(d.roleTitle !== undefined ? { roleTitle: d.roleTitle } : {}),
+      ...(d.qualifications !== undefined ? { qualifications: d.qualifications } : {}),
+      ...(d.bio !== undefined ? { bio: d.bio } : {}),
+      ...(d.photoUrl !== undefined ? { photoUrl: d.photoUrl || null } : {}),
+      ...(d.displayOrder !== undefined ? { displayOrder: d.displayOrder } : {}),
+      ...(d.isActive !== undefined ? { isActive: d.isActive } : {}),
+      updatedAt: new Date(),
+    })
+    .where(eq(founders.id, id))
+    .returning();
+
+  if (!updated) {
+    res.status(404).json({ error: 'Founder profile not found.' });
+    return;
+  }
+
+  await logAuditEvent({
+    actorId: req.actor!.id,
+    actorRole: req.actor!.role,
+    actorEmail: req.actor!.email,
+    action: 'admin.founder_updated',
+    entityType: 'founder',
+    entityId: id,
+    details: { fullName: updated.fullName },
+    ipAddress: req.ip || null,
+  });
+
+  res.json({ founder: updated });
+});
+
+router.delete('/admin/founders/:id', async (req: AuthRequest, res) => {
+  const id = String(req.params.id);
+  const [existing] = await db.select().from(founders).where(eq(founders.id, id));
+  if (existing) {
+    if (existing.photoUrl && existing.photoUrl.startsWith('/uploads/')) {
+      deleteLocalUpload(existing.photoUrl.replace(/^\/uploads\//, ''));
+    }
+    await db.delete(founders).where(eq(founders.id, id));
+    await logAuditEvent({
+      actorId: req.actor!.id,
+      actorRole: req.actor!.role,
+      actorEmail: req.actor!.email,
+      action: 'admin.founder_deleted',
+      entityType: 'founder',
+      entityId: id,
+      details: { fullName: existing.fullName },
+      ipAddress: req.ip || null,
+    });
+  }
+  res.json({ deleted: true });
 });
 
 export default router;

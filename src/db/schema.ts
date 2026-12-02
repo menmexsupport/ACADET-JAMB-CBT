@@ -454,3 +454,18 @@ export const platformSettings = pgTable('platform_settings', {
   defaultAllowReview: boolean('default_allow_review').notNull().default(true),
   updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
 });
+
+// 24. Founders & Academic Leadership Profiles
+export const founders = pgTable('founders', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  fullName: text('full_name').notNull(),
+  roleTitle: text('role_title').notNull().default('Founder'),
+  qualifications: text('qualifications').notNull().default(''),
+  bio: text('bio').notNull().default(''),
+  photoUrl: text('photo_url'),
+  displayOrder: integer('display_order').notNull().default(0),
+  isActive: boolean('is_active').notNull().default(true),
+  createdBy: uuid('created_by'),
+  createdAt: timestamp('created_at', { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
+});

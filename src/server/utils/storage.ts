@@ -4,7 +4,7 @@ import crypto from 'crypto';
 
 const BASE_UPLOAD_DIR = path.resolve(process.cwd(), process.env.UPLOAD_DIR || './uploads');
 
-export function ensureUploadSubdir(subdir: 'materials' | 'question-images'): string {
+export function ensureUploadSubdir(subdir: 'materials' | 'question-images' | 'founder-photos'): string {
   const target = path.join(BASE_UPLOAD_DIR, subdir);
   if (!fs.existsSync(target)) {
     fs.mkdirSync(target, { recursive: true });
@@ -18,7 +18,7 @@ export function sanitizeFilename(name: string): string {
 }
 
 export function saveLocalUpload(
-  subdir: 'materials' | 'question-images',
+  subdir: 'materials' | 'question-images' | 'founder-photos',
   originalName: string,
   buffer: Buffer
 ): { storageKey: string; fileName: string; storageProvider: 'local' } {

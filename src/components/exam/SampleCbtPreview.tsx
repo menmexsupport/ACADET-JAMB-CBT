@@ -658,7 +658,7 @@ export default function SampleCbtPreview({
         <div className="bg-[#0B5E2E] text-white">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-5">
             <div className="flex min-w-0 items-center gap-3">
-              <BrandEmblem sizeClass="h-9 w-9" />
+              <BrandEmblem sizeClass="h-10 w-10" />
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-bold text-white sm:text-base">
                   ACADET PRE JAMB CBT
@@ -795,7 +795,7 @@ export default function SampleCbtPreview({
                 </div>
 
                 <div className="p-4 sm:p-6">
-                  <p className="mb-5 text-base leading-[1.65] font-medium whitespace-pre-line text-[#0F172A] sm:text-[17px] dark:text-slate-100">
+                  <p className="mb-5 text-[17px] leading-[1.65] font-medium whitespace-pre-line text-[#0F172A] sm:text-[18px] dark:text-slate-100">
                     {currentQuestion.questionText}
                   </p>
 
@@ -826,7 +826,7 @@ export default function SampleCbtPreview({
                           <span className="font-mono text-sm font-bold text-[#0F172A] dark:text-white">
                             {opt.label}.
                           </span>
-                          <span className="text-sm whitespace-pre-line sm:text-base">{opt.text}</span>
+                          <span className="text-[15px] whitespace-pre-line sm:text-base">{opt.text}</span>
                         </label>
                       );
                     })}

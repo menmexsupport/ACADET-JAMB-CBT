@@ -25,7 +25,7 @@ import HeroTabletVisual from '../../components/common/HeroTabletVisual.tsx';
 import PWAInstallButton from '../../components/common/PWAInstallButton.tsx';
 import SampleCbtPreview, { SampleSubject } from '../../components/exam/SampleCbtPreview.tsx';
 import { apiFetch, setSessionToken } from '../../lib/api.ts';
-import { AuthUser, PlatformSettings, SubjectCombinationItem, SubjectItem } from '../../types/index.ts';
+import { AuthUser, FounderProfile, PlatformSettings, SubjectCombinationItem, SubjectItem } from '../../types/index.ts';
 
 export type PublicRoute =
   | '/'
@@ -51,6 +51,7 @@ interface OverviewData {
   settings: PlatformSettings;
   subjects: SubjectItem[];
   combinations: SubjectCombinationItem[];
+  founders?: FounderProfile[];
   stats: {
     subjectsCount: number;
     questionsCount: number;
@@ -397,7 +398,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 onClick={() => go('/')}
                 className="flex shrink-0 items-center gap-2.5 text-left"
               >
-                <BrandEmblem sizeClass="h-9 w-9" />
+                <BrandEmblem sizeClass="h-10 w-10" />
               </button>
             )}
             <button
@@ -405,10 +406,10 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
               onClick={() => go('/')}
               className="min-w-0 text-left"
             >
-              <span className="block truncate font-display text-[16px] font-bold tracking-tight text-white sm:text-[17px]">
+              <span className="block truncate font-display text-[17px] font-bold tracking-tight text-white sm:text-[18px]">
                 ACADET PRE JAMB CBT
               </span>
-              <span className="hidden text-[11px] italic text-emerald-200 sm:block">
+              <span className="hidden text-xs italic text-emerald-200 sm:block">
                 ...Learn, Practice, Excel
               </span>
             </button>
@@ -422,7 +423,7 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   key={item.path}
                   type="button"
                   onClick={() => go(item.path)}
-                  className={`whitespace-nowrap shrink-0 text-[13px] transition-colors ${
+                  className={`whitespace-nowrap shrink-0 text-sm transition-colors ${
                     active
                       ? 'font-bold text-white underline decoration-[#6EE7B7] decoration-2 underline-offset-4'
                       : 'font-medium text-emerald-100 hover:text-white'
@@ -566,13 +567,13 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
             <section className="overflow-hidden rounded-xl border border-[#C5E5D1] bg-gradient-to-r from-[#EAF7EF] via-[#F3FBF6] to-[#E2F4E9] px-5 py-5 shadow-xs sm:px-7 sm:py-6">
               <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2.5">
-                    <BrandEmblem sizeClass="h-8 w-8" />
-                    <h1 className="font-display text-[22px] leading-snug font-bold tracking-tight text-[#0F172A] sm:text-[26px]">
+                  <div className="flex items-center gap-3">
+                    <BrandEmblem sizeClass="h-11 w-11" />
+                    <h1 className="font-display text-[24px] leading-snug font-bold tracking-tight text-[#0F172A] sm:text-[28px]">
                       Welcome to ACADET PRE JAMB CBT
                     </h1>
                   </div>
-                  <p className="mt-1.5 max-w-xl text-sm sm:text-[15px] leading-relaxed text-[#334155]">
+                  <p className="mt-2 max-w-xl text-[15px] sm:text-base leading-relaxed text-[#334155]">
                     Prepare smart. Practice well. Score higher with realistic JAMB UTME 4-subject examinations, verified past questions, and instant /400 analytics.
                   </p>
                   <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -813,9 +814,9 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                           <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#ECFDF5] text-[#15803D]">
                             <Icon className="h-4 w-4" strokeWidth={1.9} />
                           </span>
-                          <h3 className="text-sm font-bold text-[#0F172A]">{feat.title}</h3>
+                          <h3 className="text-[15px] font-bold text-[#0F172A]">{feat.title}</h3>
                         </div>
-                        <p className="mt-2 text-[13px] leading-relaxed text-[#475569]">{feat.desc}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-[#475569]">{feat.desc}</p>
                       </div>
                     );
                   })}
@@ -880,28 +881,73 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                 </div>
               </section>
             </div>
+
+            {(overview?.founders || []).length > 0 && (
+              <section className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                <div className="flex items-center justify-between bg-[#0B5E2E] px-5 py-3 text-white">
+                  <h2 className="font-display text-base font-bold">Founder &amp; Academic Leadership</h2>
+                  <button
+                    type="button"
+                    onClick={() => go('/about')}
+                    className="text-xs font-semibold text-emerald-200 hover:text-white hover:underline"
+                  >
+                    About Portal
+                  </button>
+                </div>
+                <div className="grid grid-cols-1 gap-5 p-5 md:grid-cols-2">
+                  {overview!.founders!.map((founder) => (
+                    <div
+                      key={founder.id}
+                      className="flex flex-col items-start gap-4 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:flex-row"
+                    >
+                      {founder.photoUrl ? (
+                        <img
+                          src={founder.photoUrl}
+                          alt={founder.fullName}
+                          className="h-20 w-20 shrink-0 rounded-full border-2 border-[#0B5E2E] object-cover shadow-2xs"
+                        />
+                      ) : (
+                        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#0B5E2E] font-display text-2xl font-bold text-white">
+                          {founder.fullName.charAt(0).toUpperCase()}
+                        </div>
+                      )}
+                      <div className="min-w-0 flex-1">
+                        <h3 className="font-display text-base font-bold text-[#0F172A]">{founder.fullName}</h3>
+                        <p className="text-sm font-semibold text-[#15803D]">{founder.roleTitle}</p>
+                        {founder.qualifications && (
+                          <p className="mt-0.5 text-xs font-medium text-[#475569]">{founder.qualifications}</p>
+                        )}
+                        {founder.bio && (
+                          <p className="mt-2 text-sm leading-relaxed text-[#334155]">{founder.bio}</p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         )}
 
           {route === '/about' && (
-            <section className="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+            <section className="mx-auto max-w-4xl space-y-5 px-4 py-6 sm:px-6">
               <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
                 <div className="bg-[#0B5E2E] px-6 py-4 text-white">
                   <h2 className="font-display text-lg font-bold">About ACADET PRE JAMB CBT</h2>
                 </div>
                 <div className="p-6">
-                  <p className="text-sm leading-relaxed text-[#334155]">
+                  <p className="text-[15px] leading-relaxed text-[#334155]">
                     ACADET PRE JAMB CBT is a computer-based testing application designed to help UTME candidates prepare smart, practise well, and score higher under authentic JAMB examination conditions.
                   </p>
                   <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
-                      <h3 className="text-sm font-bold text-[#0F172A]">Authentic CBT Format</h3>
+                      <h3 className="text-[15px] font-bold text-[#0F172A]">Authentic CBT Format</h3>
                       <p className="mt-1 text-sm text-[#475569]">
                         Practise with four subjects (Use of English plus three electives), a colour-coded question palette, question marking, and an on-screen calculator.
                       </p>
                     </div>
                     <div className="rounded-xl border border-[#DCE5DF] bg-[#F8FAFC] p-4">
-                      <h3 className="text-sm font-bold text-[#0F172A]">Fair Grading &amp; Clear Sources</h3>
+                      <h3 className="text-[15px] font-bold text-[#0F172A]">Fair Grading &amp; Clear Sources</h3>
                       <p className="mt-1 text-sm text-[#475569]">
                         Answers remain locked on the server until submission. Every question clearly states whether it is a Practice Question or a Verified Past Question.
                       </p>
@@ -909,6 +955,41 @@ export default function PublicSite({ route, onNavigate, onAuthenticated }: Publi
                   </div>
                 </div>
               </div>
+
+              {(overview?.founders || []).length > 0 && (
+                <div className="overflow-hidden rounded-xl border border-[#DCE5DF] bg-white shadow-xs">
+                  <div className="bg-[#0B5E2E] px-6 py-4 text-white">
+                    <h2 className="font-display text-lg font-bold">Founder &amp; Academic Leadership</h2>
+                  </div>
+                  <div className="divide-y divide-[#E2E8F0]">
+                    {overview!.founders!.map((founder) => (
+                      <div key={founder.id} className="flex flex-col items-start gap-5 p-6 sm:flex-row">
+                        {founder.photoUrl ? (
+                          <img
+                            src={founder.photoUrl}
+                            alt={founder.fullName}
+                            className="h-24 w-24 shrink-0 rounded-full border-2 border-[#0B5E2E] object-cover shadow-xs"
+                          />
+                        ) : (
+                          <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-[#0B5E2E] font-display text-2xl font-bold text-white">
+                            {founder.fullName.charAt(0).toUpperCase()}
+                          </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                          <h3 className="font-display text-lg font-bold text-[#0F172A]">{founder.fullName}</h3>
+                          <p className="text-sm font-semibold text-[#15803D]">{founder.roleTitle}</p>
+                          {founder.qualifications && (
+                            <p className="mt-1 text-xs font-medium text-[#475569]">{founder.qualifications}</p>
+                          )}
+                          {founder.bio && (
+                            <p className="mt-2.5 text-[15px] leading-relaxed text-[#334155]">{founder.bio}</p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           )}
 

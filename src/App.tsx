@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { GraduationCap } from 'lucide-react';
+import BrandEmblem from './components/common/BrandEmblem.tsx';
 import OfflineIndicator from './components/common/OfflineIndicator.tsx';
 import ExamHall from './components/exam/ExamHall.tsx';
 import { apiFetch, clearSessionToken } from './lib/api.ts';
@@ -138,10 +138,8 @@ export default function App() {
   if (!authChecked) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#F3F6F4] text-[#0F172A]">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B5E2E] text-white shadow-sm">
-          <GraduationCap className="h-6 w-6" />
-        </div>
-        <p className="mt-3 text-sm font-semibold text-[#334155]">Loading ACADET PRE JAMB CBT Portal...</p>
+        <BrandEmblem sizeClass="h-16 w-16" />
+        <p className="mt-3 text-base font-semibold text-[#334155]">Loading ACADET PRE JAMB CBT Portal...</p>
       </div>
     );
   }

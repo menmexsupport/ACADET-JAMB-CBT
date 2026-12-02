@@ -434,7 +434,7 @@ export default function StudentWorkspace({
                 onClick={() => selectTab('dashboard')}
                 className="flex shrink-0 items-center gap-2.5 text-left"
               >
-                <BrandEmblem sizeClass="h-9 w-9" />
+                <BrandEmblem sizeClass="h-10 w-10" />
               </button>
             )}
 
@@ -447,7 +447,7 @@ export default function StudentWorkspace({
                 <span className="block font-display text-[17px] font-bold tracking-tight text-white whitespace-nowrap">
                   ACADET PRE JAMB CBT
                 </span>
-                <span className="block text-[11px] italic text-emerald-200 whitespace-nowrap">
+                <span className="block text-xs italic text-emerald-200 whitespace-nowrap">
                   ...Learn, Practice, Excel
                 </span>
               </div>
@@ -644,13 +644,13 @@ export default function StudentWorkspace({
               <section className="overflow-hidden rounded-xl border border-[#C5E5D1] bg-gradient-to-r from-[#EAF7EF] via-[#F3FBF6] to-[#E2F4E9] px-5 py-5 shadow-xs sm:px-7 sm:py-6 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-slate-800">
                 <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2.5">
-                      <BrandEmblem sizeClass="h-8 w-8" />
-                      <h1 className="font-display text-[22px] leading-snug font-bold tracking-tight text-[#0F172A] sm:text-[26px] dark:text-white">
+                    <div className="flex items-center gap-3">
+                      <BrandEmblem sizeClass="h-10 w-10" />
+                      <h1 className="font-display text-[23px] leading-snug font-bold tracking-tight text-[#0F172A] sm:text-[28px] dark:text-white">
                         Welcome to ACADET PRE JAMB CBT, {firstName}
                       </h1>
                     </div>
-                    <p className="mt-1.5 text-sm sm:text-[15px] text-[#334155] dark:text-slate-300">
+                    <p className="mt-1.5 text-[15px] sm:text-base text-[#334155] dark:text-slate-300">
                       Prepare smart. Practice well. Score higher.
                     </p>
                     <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
